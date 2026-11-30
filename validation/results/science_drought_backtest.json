@@ -1,0 +1,1003 @@
+{
+ "generated_at": "2026-11-30T17:53:26+00:00",
+ "script": "validation/science/drought_backtest.py",
+ "purpose": "S2 drought detection backtest at DLG Bernburg 1991-2025 vs. independent references",
+ "versions": {
+  "python": "3.14.3",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.1",
+  "matplotlib": "3.11.2"
+ },
+ "data": {
+  "weather": {
+   "file": "tests/fixtures/weather_daily_dlg.csv",
+   "sha256": "fd6baf5132f733f790b956723f60a1893a4e56a0407b5458ac18946153fe1879"
+  },
+  "weather_source": "ERA5 / ERA5-Land via Open-Meteo (era5_seamless), DLG grid cell 51.80 N 11.70 E",
+  "field": "dlg-ww-01",
+  "season": "1 Apr - 31 Jul",
+  "years": [
+   1991,
+   2025
+  ],
+  "ndvi": "not used (Sentinel-2 archive of the Data Cube starts 2020)"
+ },
+ "method": {
+  "agroduet_classes": "B1 indicators (SPI-1, SPI-3, root-zone soil-moisture percentile) and the EDO-CDI decision table with B1's 10-day persistence chain, computed for every day by a replica of assess_drought (verified below)",
+  "decision_rule": ">= 30 days in warning or alert between 1 Apr and 31 Jul",
+  "decision_rule_note": "chosen before the first run of this script; not independently time-stamped (no version control at the time); see the sensitivity table",
+  "restricted_data": "per-year official yields (StaLa Sachsen-Anhalt) are not part of the committed per-season CSV or figure (publication needs prior consent); they are written to the local cache only: config.CACHE_DIR/science/science_drought_backtest_years_with_yields.csv",
+  "references": {
+   "R1": "documented drought years (see sources)",
+   "R2": "DWD AMBAV soil moisture at Bernburg, Apr-Jul mean < P20 of 1991-2020",
+   "R3": "DWD Saxony-Anhalt precipitation, Apr-Jul sum < P20 of 1991-2020",
+   "R4": "official winter-wheat yield, linear detrend, anomaly < -10%"
+  },
+  "caveat_1991": "1991 has no spin-up history before 1 Jan 1991 (SPI-3 from 31 Mar 1991, CDI chain from normal)"
+ },
+ "replica_check": {
+  "n_days_checked": 44,
+  "class_identical": 44,
+  "indicators_within_rounding": 44,
+  "max_abs_indicator_diff_after_rounding": 0.0,
+  "mismatches": []
+ },
+ "references": {
+  "r1": {
+   "file": "validation/science/reference_drought_years.json",
+   "years_broad": [
+    2003,
+    2015,
+    2018,
+    2019,
+    2020,
+    2022
+   ],
+   "years_strict": [
+    2003,
+    2015,
+    2018,
+    2019
+   ],
+   "sources": [
+    {
+     "id": "dwd_2019_04_23",
+     "publisher": "Deutscher Wetterdienst (DWD), press release",
+     "title": "Niederschlagsdefizite aus 2018 in vielen Regionen noch nicht ausgeglichen",
+     "date": "2019-04-23",
+     "url": "https://www.dwd.de/DE/presse/pressemitteilungen/DE/2019/20190423_niederschlagsdefizite_2018_news.html",
+     "years": [
+      2018
+     ]
+    },
+    {
+     "id": "dwd_2019_07_12",
+     "publisher": "Deutscher Wetterdienst (DWD), Abteilungen Klimaueberwachung, Agrar- und Hydrometeorologie",
+     "title": "Ursachen und Folgen der Trockenheit in Deutschland und Europa ab Juni 2019",
+     "date": "2019-07-12",
+     "url": "https://www.dwd.de/DE/leistungen/besondereereignisse/duerre/20190712_trockenheit_juni_juli_2019.pdf?__blob=publicationFile&v=1",
+     "years": [
+      2019
+     ]
+    },
+    {
+     "id": "dwd_2023_rueckblick_2022",
+     "publisher": "Deutscher Wetterdienst (DWD), Abteilungen fuer Klimaueberwachung, Agrarmeteorologie und Hydrometeorologie",
+     "title": "Klimatologischer Rueckblick auf 2022: Das sonnenscheinreichste und eines der beiden waermsten Jahre in Deutschland",
+     "date": "2023-01-19",
+     "url": "https://www.dwd.de/DE/klimaumwelt/aktuelle_meldungen/230123/download_jahresrueckblick-2022.pdf?__blob=publicationFile&v=1",
+     "years": [
+      2018,
+      2019,
+      2020,
+      2022
+     ]
+    },
+    {
+     "id": "pluntke_2019_dach",
+     "publisher": "Meteorologentagung DACH 2019, Garmisch-Partenkirchen (abstract DACH2019-335, CC BY 4.0)",
+     "title": "Duerre in Sachsen - ein zunehmend relevantes Phaenomen",
+     "date": "2019-03",
+     "url": "https://meetingorganizer.copernicus.org/DACH2019/DACH2019-335.pdf",
+     "years": [
+      2003,
+      2015,
+      2018
+     ]
+    }
+   ],
+   "considered_not_counted": [
+    {
+     "id": "dwd_2025_04_02",
+     "publisher": "Deutscher Wetterdienst (DWD), press release",
+     "title": "Trockenheit in Sicht?",
+     "date": "2025-04-02",
+     "url": "https://www.dwd.de/DE/presse/pressemitteilungen/DE/2025/20250402_pm_trockenheit_news.html",
+     "retrieved": "2026-11-30",
+     "years": [
+      2025
+     ],
+     "reason": "Documents a very dry March 2025 (soil moisture regionally below 2018) and gives an OUTLOOK naming Saxony-Anhalt; it does not document a growing-season drought with agricultural impact, so 2025 is not counted (inclusion rule chosen before the first backtest run)."
+    }
+   ]
+  },
+  "r4_trend_sachsen_anhalt": {
+   "years": [
+    1996,
+    2025
+   ],
+   "n": 30,
+   "slope_dt_ha_per_year": -0.026407119021132547
+  },
+  "r4_trend_salzlandkreis": {
+   "years": [
+    2006,
+    2025
+   ],
+   "n": 20,
+   "slope_dt_ha_per_year": -0.7136165413534037
+  },
+  "r2": {
+   "station": {
+    "station_id": 445,
+    "height_m": 85.0,
+    "lat": 51.82,
+    "lon": 11.71,
+    "name": "Bernburg/Saale (Nord)",
+    "state": "Sachsen-Anhalt"
+   },
+   "variable": "BFWL_AG (% nFK, 0-60 cm, winter cereals, loamy silt)",
+   "days_per_season_min": 122,
+   "threshold_p20_1991_2020": 50.96065573770492,
+   "source": {
+    "url": "https://opendata.dwd.de/climate_environment/CDC/derived_germany/soil/daily/historical/derived_germany_soil_daily_historical_v2_445.txt.gz",
+    "retrieved_at": "2026-11-30T13:22:51+00:00",
+    "bytes": 533516,
+    "sha256": "422af0d4bd8098a40a4a34aec6d08983d4814ac8c7684115e00262022df803b6",
+    "last_modified": "Sun, 01 Feb 2026 09:10:13 GMT",
+    "content_type": "application/octet-stream",
+    "name": "derived_germany_soil_daily_historical_v2_445.txt.gz"
+   },
+   "station_list": {
+    "url": "https://opendata.dwd.de/climate_environment/CDC/derived_germany/soil/daily/historical/derived_germany_soil_daily_historical_stations_list.txt",
+    "retrieved_at": "2026-11-30T13:22:52+00:00",
+    "bytes": 97970,
+    "sha256": "3d11f8491507864f8bf5617fb2c61f1e0100e994322ff92e14903764eca6dd42",
+    "last_modified": "Tue, 03 Mar 2026 14:30:09 GMT",
+    "content_type": "text/plain",
+    "name": "derived_germany_soil_daily_historical_stations_list.txt"
+   }
+  },
+  "r3": {
+   "region": "Sachsen-Anhalt (DWD regional area mean)",
+   "months": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "threshold_p20_1991_2020_mm": 168.96,
+   "files": [
+    {
+     "url": "https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/monthly/precipitation/regional_averages_rr_04.txt",
+     "retrieved_at": "2026-11-30T13:22:53+00:00",
+     "bytes": 24186,
+     "sha256": "77dac5072df7fe895b4d4f84e2ed2109c87af44e7f72e856231f0b49a7f1316c",
+     "last_modified": "Mon, 02 Nov 2026 06:20:11 GMT",
+     "content_type": "text/plain",
+     "name": "regional_averages_rr_04.txt"
+    },
+    {
+     "url": "https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/monthly/precipitation/regional_averages_rr_05.txt",
+     "retrieved_at": "2026-11-30T13:22:54+00:00",
+     "bytes": 24186,
+     "sha256": "1c55ac3e6e658e24c6d419f4439c7a300bbea9833010785238d9e20fc2d9bb80",
+     "last_modified": "Mon, 02 Nov 2026 06:20:11 GMT",
+     "content_type": "text/plain",
+     "name": "regional_averages_rr_05.txt"
+    },
+    {
+     "url": "https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/monthly/precipitation/regional_averages_rr_06.txt",
+     "retrieved_at": "2026-11-30T13:22:55+00:00",
+     "bytes": 24186,
+     "sha256": "1beec4b84c0dea82e0193e8c66ef3c2015df27e28d8d42ca3aecebb92e61c564",
+     "last_modified": "Mon, 02 Nov 2026 06:20:11 GMT",
+     "content_type": "text/plain",
+     "name": "regional_averages_rr_06.txt"
+    },
+    {
+     "url": "https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/monthly/precipitation/regional_averages_rr_07.txt",
+     "retrieved_at": "2026-11-30T13:22:56+00:00",
+     "bytes": 24186,
+     "sha256": "eef33d0bfe19ec42a64e6a2d01efd2f1afa41862eed61cd55370d69529754da3",
+     "last_modified": "Mon, 02 Nov 2026 06:20:11 GMT",
+     "content_type": "text/plain",
+     "name": "regional_averages_rr_07.txt"
+    }
+   ]
+  },
+  "r4": {
+   "tables_page": "https://statistik.sachsen-anhalt.de/themen/wirtschaftsbereiche/land-und-forstwirtschaft-fischerei/tabellen-wachstumsstand-und-ernte/page",
+   "by_year": {
+    "url": "https://statistik.sachsen-anhalt.de/fileadmin/Bibliothek/Landesaemter/StaLa/startseite/Themen/Land_und_Forstwirtschaft__Fischerei/Tabellen/Wachstumsstand_und_Ernte/Hektarertr%C3%A4ge-Feldfr%C3%BCchte_nach_Jahren_ab_2006.xlsx",
+    "retrieved_at": "2026-11-30T13:23:01+00:00",
+    "bytes": 24122,
+    "sha256": "e32cfc4a05e2f9ed491d73935a40ee0445333f44287274d1f60bb8cd1625631c",
+    "last_modified": "Wed, 20 May 2026 09:36:51 GMT",
+    "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "name": "stala_hektarertraege_nach_jahren_ab_2006.xlsx"
+   },
+   "by_district": {
+    "url": "https://statistik.sachsen-anhalt.de/fileadmin/Bibliothek/Landesaemter/StaLa/startseite/Themen/Land_und_Forstwirtschaft__Fischerei/Tabellen/Wachstumsstand_und_Ernte/Hektarertr%C3%A4ge-Feldfr%C3%BCchte_nach_Kreisen_ab_2006.xlsx",
+    "retrieved_at": "2026-11-30T13:23:02+00:00",
+    "bytes": 140531,
+    "sha256": "508a7dc23feaf60d107252f263c5c0cd5e90def79bfe199be2ccf91c2da07d87",
+    "last_modified": "Wed, 20 May 2026 09:36:51 GMT",
+    "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "name": "stala_hektarertraege_nach_kreisen_ab_2006.xlsx"
+   },
+   "consistency_state_value_in_both_tables": {
+    "years_compared": 20,
+    "max_abs_diff_dt_ha": 0.030000000000001137
+   }
+  }
+ },
+ "verification": {
+  "decision_rule": "days_warning_or_alert >= 30 (1 Apr - 31 Jul)",
+  "agroduet_drought_seasons": [
+   2000,
+   2003,
+   2011,
+   2012,
+   2014,
+   2015,
+   2018,
+   2019,
+   2020,
+   2022,
+   2023,
+   2025
+  ],
+  "contingency_primary": {
+   "R1_documented_broad": {
+    "years_observed_yes": [
+     2003,
+     2015,
+     2018,
+     2019,
+     2020,
+     2022
+    ],
+    "hits": 6,
+    "false_alarms": 6,
+    "misses": 0,
+    "correct_negatives": 23,
+    "hit_rate_pod": 1.0,
+    "false_alarm_rate_pofd": 0.20689655172413793,
+    "false_alarm_ratio_far": 0.5,
+    "peirce_skill_score": 0.7931034482758621,
+    "accuracy": 0.8285714285714286
+   },
+   "R1_documented_strict": {
+    "years_observed_yes": [
+     2003,
+     2015,
+     2018,
+     2019
+    ],
+    "hits": 4,
+    "false_alarms": 8,
+    "misses": 0,
+    "correct_negatives": 23,
+    "hit_rate_pod": 1.0,
+    "false_alarm_rate_pofd": 0.25806451612903225,
+    "false_alarm_ratio_far": 0.6666666666666666,
+    "peirce_skill_score": 0.7419354838709677,
+    "accuracy": 0.7714285714285715
+   },
+   "R2_dwd_soil_moisture_p20": {
+    "years_observed_yes": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2025
+    ],
+    "hits": 6,
+    "false_alarms": 6,
+    "misses": 3,
+    "correct_negatives": 20,
+    "hit_rate_pod": 0.6666666666666666,
+    "false_alarm_rate_pofd": 0.23076923076923078,
+    "false_alarm_ratio_far": 0.5,
+    "peirce_skill_score": 0.43589743589743585,
+    "accuracy": 0.7428571428571429
+   },
+   "R3_dwd_state_precip_p20": {
+    "years_observed_yes": [
+     1991,
+     2000,
+     2003,
+     2018,
+     2019,
+     2020,
+     2022
+    ],
+    "hits": 6,
+    "false_alarms": 6,
+    "misses": 1,
+    "correct_negatives": 22,
+    "hit_rate_pod": 0.8571428571428571,
+    "false_alarm_rate_pofd": 0.21428571428571427,
+    "false_alarm_ratio_far": 0.5,
+    "peirce_skill_score": 0.6428571428571428,
+    "accuracy": 0.8
+   },
+   "R4_yield_shortfall_state_1996_2025": {
+    "years_observed_yes": [
+     2002,
+     2003,
+     2018,
+     2019
+    ],
+    "hits": 3,
+    "false_alarms": 9,
+    "misses": 1,
+    "correct_negatives": 17,
+    "hit_rate_pod": 0.75,
+    "false_alarm_rate_pofd": 0.34615384615384615,
+    "false_alarm_ratio_far": 0.75,
+    "peirce_skill_score": 0.40384615384615385,
+    "accuracy": 0.6666666666666666
+   }
+  },
+  "sensitivity": {
+   "R1_documented_broad": {
+    "1": {
+     "hits": 6,
+     "false_alarms": 12,
+     "misses": 0,
+     "hit_rate_pod": 1.0,
+     "false_alarm_rate_pofd": 0.41379310344827586
+    },
+    "10": {
+     "hits": 6,
+     "false_alarms": 10,
+     "misses": 0,
+     "hit_rate_pod": 1.0,
+     "false_alarm_rate_pofd": 0.3448275862068966
+    },
+    "20": {
+     "hits": 6,
+     "false_alarms": 9,
+     "misses": 0,
+     "hit_rate_pod": 1.0,
+     "false_alarm_rate_pofd": 0.3103448275862069
+    },
+    "30": {
+     "hits": 6,
+     "false_alarms": 6,
+     "misses": 0,
+     "hit_rate_pod": 1.0,
+     "false_alarm_rate_pofd": 0.20689655172413793
+    },
+    "45": {
+     "hits": 6,
+     "false_alarms": 4,
+     "misses": 0,
+     "hit_rate_pod": 1.0,
+     "false_alarm_rate_pofd": 0.13793103448275862
+    },
+    "60": {
+     "hits": 4,
+     "false_alarms": 3,
+     "misses": 2,
+     "hit_rate_pod": 0.6666666666666666,
+     "false_alarm_rate_pofd": 0.10344827586206896
+    }
+   },
+   "R1_documented_strict": {
+    "1": {
+     "hits": 4,
+     "false_alarms": 14,
+     "misses": 0,
+     "hit_rate_pod": 1.0,
+     "false_alarm_rate_pofd": 0.45161290322580644
+    },
+    "10": {
+     "hits": 4,
+     "false_alarms": 12,
+     "misses": 0,
+     "hit_rate_pod": 1.0,
+     "false_alarm_rate_pofd": 0.3870967741935484
+    },
+    "20": {
+     "hits": 4,
+     "false_alarms": 11,
+     "misses": 0,
+     "hit_rate_pod": 1.0,
+     "false_alarm_rate_pofd": 0.3548387096774194
+    },
+    "30": {
+     "hits": 4,
+     "false_alarms": 8,
+     "misses": 0,
+     "hit_rate_pod": 1.0,
+     "false_alarm_rate_pofd": 0.25806451612903225
+    },
+    "45": {
+     "hits": 4,
+     "false_alarms": 6,
+     "misses": 0,
+     "hit_rate_pod": 1.0,
+     "false_alarm_rate_pofd": 0.1935483870967742
+    },
+    "60": {
+     "hits": 2,
+     "false_alarms": 5,
+     "misses": 2,
+     "hit_rate_pod": 0.5,
+     "false_alarm_rate_pofd": 0.16129032258064516
+    }
+   },
+   "R2_dwd_soil_moisture_p20": {
+    "1": {
+     "hits": 6,
+     "false_alarms": 12,
+     "misses": 3,
+     "hit_rate_pod": 0.6666666666666666,
+     "false_alarm_rate_pofd": 0.46153846153846156
+    },
+    "10": {
+     "hits": 6,
+     "false_alarms": 10,
+     "misses": 3,
+     "hit_rate_pod": 0.6666666666666666,
+     "false_alarm_rate_pofd": 0.38461538461538464
+    },
+    "20": {
+     "hits": 6,
+     "false_alarms": 9,
+     "misses": 3,
+     "hit_rate_pod": 0.6666666666666666,
+     "false_alarm_rate_pofd": 0.34615384615384615
+    },
+    "30": {
+     "hits": 6,
+     "false_alarms": 6,
+     "misses": 3,
+     "hit_rate_pod": 0.6666666666666666,
+     "false_alarm_rate_pofd": 0.23076923076923078
+    },
+    "45": {
+     "hits": 6,
+     "false_alarms": 4,
+     "misses": 3,
+     "hit_rate_pod": 0.6666666666666666,
+     "false_alarm_rate_pofd": 0.15384615384615385
+    },
+    "60": {
+     "hits": 4,
+     "false_alarms": 3,
+     "misses": 5,
+     "hit_rate_pod": 0.4444444444444444,
+     "false_alarm_rate_pofd": 0.11538461538461539
+    }
+   },
+   "R3_dwd_state_precip_p20": {
+    "1": {
+     "hits": 6,
+     "false_alarms": 12,
+     "misses": 1,
+     "hit_rate_pod": 0.8571428571428571,
+     "false_alarm_rate_pofd": 0.42857142857142855
+    },
+    "10": {
+     "hits": 6,
+     "false_alarms": 10,
+     "misses": 1,
+     "hit_rate_pod": 0.8571428571428571,
+     "false_alarm_rate_pofd": 0.35714285714285715
+    },
+    "20": {
+     "hits": 6,
+     "false_alarms": 9,
+     "misses": 1,
+     "hit_rate_pod": 0.8571428571428571,
+     "false_alarm_rate_pofd": 0.32142857142857145
+    },
+    "30": {
+     "hits": 6,
+     "false_alarms": 6,
+     "misses": 1,
+     "hit_rate_pod": 0.8571428571428571,
+     "false_alarm_rate_pofd": 0.21428571428571427
+    },
+    "45": {
+     "hits": 5,
+     "false_alarms": 5,
+     "misses": 2,
+     "hit_rate_pod": 0.7142857142857143,
+     "false_alarm_rate_pofd": 0.17857142857142858
+    },
+    "60": {
+     "hits": 4,
+     "false_alarms": 3,
+     "misses": 3,
+     "hit_rate_pod": 0.5714285714285714,
+     "false_alarm_rate_pofd": 0.10714285714285714
+    }
+   },
+   "R4_yield_shortfall_state_1996_2025": {
+    "1": {
+     "hits": 3,
+     "false_alarms": 13,
+     "misses": 1,
+     "hit_rate_pod": 0.75,
+     "false_alarm_rate_pofd": 0.5
+    },
+    "10": {
+     "hits": 3,
+     "false_alarms": 12,
+     "misses": 1,
+     "hit_rate_pod": 0.75,
+     "false_alarm_rate_pofd": 0.46153846153846156
+    },
+    "20": {
+     "hits": 3,
+     "false_alarms": 11,
+     "misses": 1,
+     "hit_rate_pod": 0.75,
+     "false_alarm_rate_pofd": 0.4230769230769231
+    },
+    "30": {
+     "hits": 3,
+     "false_alarms": 9,
+     "misses": 1,
+     "hit_rate_pod": 0.75,
+     "false_alarm_rate_pofd": 0.34615384615384615
+    },
+    "45": {
+     "hits": 3,
+     "false_alarms": 7,
+     "misses": 1,
+     "hit_rate_pod": 0.75,
+     "false_alarm_rate_pofd": 0.2692307692307692
+    },
+    "60": {
+     "hits": 2,
+     "false_alarms": 5,
+     "misses": 2,
+     "hit_rate_pod": 0.5,
+     "false_alarm_rate_pofd": 0.19230769230769232
+    }
+   }
+  },
+  "false_alarms_vs_R1_cross_check": {
+   "years": [
+    2000,
+    2011,
+    2012,
+    2014,
+    2023,
+    2025
+   ],
+   "supported_by_R2_or_R3": [
+    2000,
+    2025
+   ],
+   "supported_by_no_reference": [
+    2011,
+    2012,
+    2014,
+    2023
+   ],
+   "note": "R1 lists only documented years; an R1 false alarm can still be a real dry season (checked against R2/R3/R4)"
+  },
+  "spearman_vs_dwd_soil_bfwl": {
+   "days_warning_or_alert": {
+    "n": 35,
+    "rho": -0.6105955783015964,
+    "p": 9.80882527692525e-05
+   },
+   "days_watch_warning_alert": {
+    "n": 35,
+    "rho": -0.5976544976371888,
+    "p": 0.000150032004957771
+   },
+   "spi3_min": {
+    "n": 35,
+    "rho": 0.4759103641456583,
+    "p": 0.0038562324248526633
+   },
+   "spi3_mean": {
+    "n": 35,
+    "rho": 0.48571428571428577,
+    "p": 0.003097433852778615
+   },
+   "sm_pct_mean": {
+    "n": 35,
+    "rho": 0.7221288515406163,
+    "p": 9.739144602927814e-07
+   },
+   "bucket_max_depletion_mm": {
+    "n": 35,
+    "rho": -0.5467787114845939,
+    "p": 0.0006772667487477267
+   },
+   "era5_precip_apr_jul_mm": {
+    "n": 35,
+    "rho": 0.29637929899699933,
+    "p": 0.08384354197969239
+   }
+  },
+  "spearman_vs_dwd_state_precip": {
+   "days_warning_or_alert": {
+    "n": 35,
+    "rho": -0.41351402158016454,
+    "p": 0.01354242273944906
+   },
+   "days_watch_warning_alert": {
+    "n": 35,
+    "rho": -0.4548179322927985,
+    "p": 0.006050656324348995
+   },
+   "spi3_min": {
+    "n": 35,
+    "rho": 0.3291316526610644,
+    "p": 0.05352904650856466
+   },
+   "spi3_mean": {
+    "n": 35,
+    "rho": 0.4408963585434174,
+    "p": 0.008025326902984724
+   },
+   "sm_pct_mean": {
+    "n": 35,
+    "rho": 0.41960784313725485,
+    "p": 0.0120969753771763
+   },
+   "bucket_max_depletion_mm": {
+    "n": 35,
+    "rho": -0.6341736694677872,
+    "p": 4.30284675747489e-05
+   },
+   "era5_precip_apr_jul_mm": {
+    "n": 35,
+    "rho": 0.8583234141085122,
+    "p": 4.348398397707946e-11
+   }
+  },
+  "pearson_sm_pct_mean_vs_dwd_bfwl": {
+   "n": 35,
+   "r": 0.7494640612815907,
+   "p": 2.2116160884208666e-07
+  },
+  "yield_anomaly_correlations": {
+   "state_1996_2025": {
+    "days_warning_or_alert": {
+     "pearson": {
+      "n": 30,
+      "r": -0.3949812788765802,
+      "p": 0.030758749477231076
+     },
+     "spearman": {
+      "n": 30,
+      "rho": -0.4619881875655819,
+      "p": 0.01016574595393958
+     }
+    },
+    "days_watch_warning_alert": {
+     "pearson": {
+      "n": 30,
+      "r": -0.4107117617062336,
+      "p": 0.02416487359494264
+     },
+     "spearman": {
+      "n": 30,
+      "rho": -0.38497206073592466,
+      "p": 0.035665878752796865
+     }
+    },
+    "spi3_min": {
+     "pearson": {
+      "n": 30,
+      "r": 0.1511558358381421,
+      "p": 0.42525805125030963
+     },
+     "spearman": {
+      "n": 30,
+      "rho": 0.10834260289210233,
+      "p": 0.5687567157299825
+     }
+    },
+    "spi3_mean": {
+     "pearson": {
+      "n": 30,
+      "r": 0.24179446616966516,
+      "p": 0.19799325898340225
+     },
+     "spearman": {
+      "n": 30,
+      "rho": 0.2422691879866518,
+      "p": 0.19708696405477033
+     }
+    },
+    "sm_pct_mean": {
+     "pearson": {
+      "n": 30,
+      "r": 0.3127608885317645,
+      "p": 0.09241626740854439
+     },
+     "spearman": {
+      "n": 30,
+      "rho": 0.31790878754171303,
+      "p": 0.08689569231081333
+     }
+    },
+    "bucket_max_depletion_mm": {
+     "pearson": {
+      "n": 30,
+      "r": -0.30315879566631215,
+      "p": 0.103419364174888
+     },
+     "spearman": {
+      "n": 30,
+      "rho": -0.32858731924360396,
+      "p": 0.07624980782392135
+     }
+    },
+    "era5_precip_apr_jul_mm": {
+     "pearson": {
+      "n": 30,
+      "r": 0.3363987759797464,
+      "p": 0.06912114643651825
+     },
+     "spearman": {
+      "n": 30,
+      "rho": 0.3072644362099384,
+      "p": 0.0986002053601654
+     }
+    },
+    "dwd_bfwl_mean_pct_nfk": {
+     "pearson": {
+      "n": 30,
+      "r": 0.3012574529298085,
+      "p": 0.10571016507069378
+     },
+     "spearman": {
+      "n": 30,
+      "rho": 0.3041156840934371,
+      "p": 0.10228067785201173
+     }
+    },
+    "dwd_st_precip_apr_jul_mm": {
+     "pearson": {
+      "n": 30,
+      "r": 0.3786663127774784,
+      "p": 0.039068505390322264
+     },
+     "spearman": {
+      "n": 30,
+      "rho": 0.3753058954393771,
+      "p": 0.04098544618558151
+     }
+    }
+   },
+   "salzlandkreis_2006_2025": {
+    "days_warning_or_alert": {
+     "pearson": {
+      "n": 20,
+      "r": -0.36014169014043074,
+      "p": 0.11881392579736305
+     },
+     "spearman": {
+      "n": 20,
+      "rho": -0.4928936773414375,
+      "p": 0.027236250411847095
+     }
+    },
+    "days_watch_warning_alert": {
+     "pearson": {
+      "n": 20,
+      "r": -0.34347308296185897,
+      "p": 0.13815531662098202
+     },
+     "spearman": {
+      "n": 20,
+      "rho": -0.4579385937302087,
+      "p": 0.04231279644539345
+     }
+    },
+    "spi3_min": {
+     "pearson": {
+      "n": 20,
+      "r": 0.11161587246882715,
+      "p": 0.6394347803234064
+     },
+     "spearman": {
+      "n": 20,
+      "rho": 0.10526315789473684,
+      "p": 0.6587277693915812
+     }
+    },
+    "spi3_mean": {
+     "pearson": {
+      "n": 20,
+      "r": 0.13472807662960426,
+      "p": 0.5711771529902554
+     },
+     "spearman": {
+      "n": 20,
+      "rho": 0.17142857142857143,
+      "p": 0.46988617281087525
+     }
+    },
+    "sm_pct_mean": {
+     "pearson": {
+      "n": 20,
+      "r": 0.2482547057055038,
+      "p": 0.2912528648428266
+     },
+     "spearman": {
+      "n": 20,
+      "rho": 0.34285714285714286,
+      "p": 0.13891001088101343
+     }
+    },
+    "bucket_max_depletion_mm": {
+     "pearson": {
+      "n": 20,
+      "r": -0.2705026802179132,
+      "p": 0.2487067556366671
+     },
+     "spearman": {
+      "n": 20,
+      "rho": -0.3233082706766917,
+      "p": 0.1643897370386501
+     }
+    },
+    "era5_precip_apr_jul_mm": {
+     "pearson": {
+      "n": 20,
+      "r": 0.3351878684968139,
+      "p": 0.14855083017493848
+     },
+     "spearman": {
+      "n": 20,
+      "rho": 0.2646616541353383,
+      "p": 0.25946936992853764
+     }
+    },
+    "dwd_bfwl_mean_pct_nfk": {
+     "pearson": {
+      "n": 20,
+      "r": 0.4130234799745223,
+      "p": 0.07030153856346631
+     },
+     "spearman": {
+      "n": 20,
+      "rho": 0.5007518796992482,
+      "p": 0.024519268409476453
+     }
+    },
+    "dwd_st_precip_apr_jul_mm": {
+     "pearson": {
+      "n": 20,
+      "r": 0.4035197414835803,
+      "p": 0.0776800566952024
+     },
+     "spearman": {
+      "n": 20,
+      "rho": 0.4541353383458646,
+      "p": 0.044279104162894774
+     }
+    }
+   }
+  },
+  "yield_raw_spearman_sensitivity": {
+   "state_1996_2025": {
+    "days_warning_or_alert": {
+     "n": 30,
+     "rho": -0.47676614620661895,
+     "p": 0.0077281155905337285
+    },
+    "sm_pct_mean": {
+     "n": 30,
+     "rho": 0.3380062388977284,
+     "p": 0.06772059006561088
+    },
+    "dwd_bfwl_mean_pct_nfk": {
+     "n": 30,
+     "rho": 0.33266578482692816,
+     "p": 0.07246035214939654
+    },
+    "dwd_st_precip_apr_jul_mm": {
+     "n": 30,
+     "rho": 0.39096574176649684,
+     "p": 0.032657084153360195
+    }
+   },
+   "salzlandkreis_2006_2025": {
+    "days_warning_or_alert": {
+     "n": 20,
+     "rho": -0.5432424882823494,
+     "p": 0.013308611594492887
+    },
+    "sm_pct_mean": {
+     "n": 20,
+     "rho": 0.5054532136313415,
+     "p": 0.022999267769242774
+    },
+    "dwd_bfwl_mean_pct_nfk": {
+     "n": 20,
+     "rho": 0.7303498071964772,
+     "p": 0.00025570917286631226
+    },
+    "dwd_st_precip_apr_jul_mm": {
+     "n": 20,
+     "rho": 0.4919142882662163,
+     "p": 0.02759085219109945
+    }
+   }
+  }
+ },
+ "input_check_era5_vs_gauge": {
+  "station": {
+   "id": 445,
+   "file": "tageswerte_KL_00445_18980101_20251231_hist.zip",
+   "provenance": {
+    "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/historical/tageswerte_KL_00445_18980101_20251231_hist.zip",
+    "retrieved_at": "2026-11-30T13:23:00+00:00",
+    "bytes": 647201,
+    "sha256": "6200d937970f2784de65ef1ea6ce578b90b39b16575375f51dab847c9fe9585d",
+    "last_modified": "Wed, 17 Jun 2026 10:15:08 GMT",
+    "content_type": "application/zip",
+    "name": "tageswerte_KL_00445_18980101_20251231_hist.zip"
+   },
+   "missing_days_1991_2025": 10
+  },
+  "annual_mean_1991_2020_mm": {
+   "era5": 564.5933333333335,
+   "station": 515.2666666666667
+  },
+  "annual_bias_pct_1991_2020": 9.573036615344833,
+  "monthly_totals": {
+   "n_months": 417,
+   "n": 417,
+   "r": 0.8399484660541452,
+   "p": 3.1554360276969396e-112,
+   "mae_mm": 11.83285371702638
+  },
+  "apr_jul_totals": {
+   "n": 35,
+   "r": 0.720266755977273,
+   "p": 1.0706310169828172e-06,
+   "spearman_n": 35,
+   "spearman_rho": 0.7048112630212195,
+   "spearman_p": 2.284621439877862e-06,
+   "mean_era5_mm": 211.61428571428573,
+   "mean_station_mm": 203.57999999999998
+  },
+  "spi3_daily": {
+   "n_days": 12496,
+   "n": 12496,
+   "r": 0.8067587780628535,
+   "p": 0.0,
+   "mae": 0.5014862546826292,
+   "agreement_spi3_below_minus1": 0.8741997439180538,
+   "days_below_minus1": {
+    "era5": 1706,
+    "station": 2134
+   },
+   "note": "both SPI-3 series computed with agroduet.drought.spi.spi (gamma, calibration 1991-2020); the DWD daily total runs from morning to morning (observation-day convention) - a <= 1 day shift that is negligible for 90-day sums"
+  }
+ },
+ "per_year_file": "validation/results/science_drought_backtest_years.csv",
+ "figure": "validation/results/science_drought_backtest.png"
+}

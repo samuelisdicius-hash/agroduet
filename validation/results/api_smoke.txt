@@ -1,0 +1,85 @@
+# AgroDuet API smoke test against http://127.0.0.1:8000 (2026-11-30T17:56:15Z)
+GET /api/v1/health -> HTTP 200 0.002960 s
+{"status":"ok","version":"0.1.0"} 
+
+GET /api/v1/sites -> HTTP 200 0.003464 s
+[{"id":"dlg-bernburg","name":"DLG International Crop Production Center (IPZ), Bernburg-Strenzfeld","country":"DE","lat":51.812,"lon":11.707,"elevation_m":80.0,"timezone":"Europe/Berlin","role":"primary","notes":"Rain shadow of the Harz; 511 mm/yr; 10.1 C; loess black earth (Chernozem), FC ~250 mm."},{"id":"ari-acheleia","name":"ARI Acheleia Experimental Station (Morokampos), Paphos","country":"CY","lat":34.727,"lon":32.47,"elevation_m":60.0,"timezone":"Asia/Nicosia","role":"secondary","notes":"Mediterranean; 420 mm/yr (90% Oct-Mar); clay loam, alkaline; weak connectivity."}] 
+
+GET /api/v1/fields -> HTTP 200 0.004256 s
+{"type":"FeatureCollection","features":[{"type":"Feature","id":"dlg-ww-01","geometry":{"type":"Polygon","coordinates":[[[11.701,51.8095],[11.70536,51.8095],[11.70536,51.811749999999996],[11.701,51.811749999999996],[11.701,51.8095]]]},"properties":{"id":"dlg-ww-01","name":"Strenzfeld winter wheat (demo)","site_id":"dlg-bernburg","crop":"winter_wheat","sowing_date":"2025-10-08","area_ha":7.5,"irrigated":false,"expected_yield_t_ha":9.0,"soil_field_capacity_mm":250.0}},{"type":"Feature","id":"dlg-ww-02-irr","geometry":{"type":"Polygon","coordinates":[[[11.706,51.8125],[11.7089,51.8125],[11.7089,51
+
+GET /api/v1/fields/dlg-ww-01/riskcard?date=2018-06-20&lang=en -> HTTP 200 1.220113 s
+{"field_id":"dlg-ww-01","date":"2018-06-20","generated_at":"2026-11-30T17:56:18Z","growth_stage":{"date":"2018-06-20","zadoks":75,"label_key":"gs.grain_fill","gdd_since_sowing":2165.4,"source":"agroduet-gdd"},"drought":{"date":"2018-06-20","cdi_class":"warning","spi_1":-1.92,"spi_3":-1.21,"soil_moisture_percentile":9.8,"ndvi_anomaly_z":null,"water_deficit_mm":207.2,"outlook_7d":"stable","drivers":[{"key":"driver.spi_3","value":-1.21,"unit":"","weight":0.0,"source":"agroduet-indicators"},{"key":"driver.spi_1","value":-1.92,"unit":"","weight":0.0,"source":"agroduet-indicators"},{"key":"driver.so
+
+GET /api/v1/fields/dlg-ww-01/riskcard?date=2024-05-20&lang=de&price_eur_t=250&treatment_cost_eur_ha=50 -> HTTP 200 1.110426 s
+{"field_id":"dlg-ww-01","date":"2024-05-20","generated_at":"2026-11-30T17:56:19Z","growth_stage":{"date":"2024-05-20","zadoks":61,"label_key":"gs.flowering","gdd_since_sowing":1854.6,"source":"agroduet-gdd"},"drought":{"date":"2024-05-20","cdi_class":"normal","spi_1":-1.88,"spi_3":-0.49,"soil_moisture_percentile":21.1,"ndvi_anomaly_z":null,"water_deficit_mm":127.7,"outlook_7d":"improving","drivers":[{"key":"driver.spi_3","value":-0.49,"unit":"","weight":0.0,"source":"agroduet-indicators"},{"key":"driver.spi_1","value":-1.88,"unit":"","weight":0.0,"source":"agroduet-indicators"},{"key":"driver.
+
+GET /api/v1/fields/dlg-wb-01/riskcard?date=2024-04-25&lang=lt -> HTTP 200 0.674678 s
+{"field_id":"dlg-wb-01","date":"2024-04-25","generated_at":"2026-11-30T17:56:20Z","growth_stage":{"date":"2024-04-25","zadoks":45,"label_key":"gs.booting","gdd_since_sowing":1698.8,"source":"agroduet-gdd"},"drought":{"date":"2024-04-25","cdi_class":"normal","spi_1":0.78,"spi_3":1.4,"soil_moisture_percentile":56.5,"ndvi_anomaly_z":null,"water_deficit_mm":34.4,"outlook_7d":"worsening","drivers":[{"key":"driver.spi_3","value":1.4,"unit":"","weight":0.0,"source":"agroduet-indicators"},{"key":"driver.spi_1","value":0.78,"unit":"","weight":0.0,"source":"agroduet-indicators"},{"key":"driver.soil_mois
+
+GET /api/v1/fields/dlg-ww-02-irr/riskcard?date=2018-06-20&lang=el -> HTTP 200 0.257583 s
+{"field_id":"dlg-ww-02-irr","date":"2018-06-20","generated_at":"2026-11-30T17:56:21Z","growth_stage":{"date":"2018-06-20","zadoks":75,"label_key":"gs.grain_fill","gdd_since_sowing":2165.4,"source":"agroduet-gdd"},"drought":{"date":"2018-06-20","cdi_class":"warning","spi_1":-1.92,"spi_3":-1.21,"soil_moisture_percentile":9.8,"ndvi_anomaly_z":null,"water_deficit_mm":135.6,"outlook_7d":"stable","drivers":[{"key":"driver.spi_3","value":-1.21,"unit":"","weight":0.0,"source":"agroduet-indicators"},{"key":"driver.spi_1","value":-1.92,"unit":"","weight":0.0,"source":"agroduet-indicators"},{"key":"drive
+
+GET /api/v1/fields/ach-wb-01/riskcard?date=2025-02-20&lang=en -> HTTP 200 0.579014 s
+{"field_id":"ach-wb-01","date":"2025-02-20","generated_at":"2026-11-30T17:56:21Z","growth_stage":{"date":"2025-02-20","zadoks":25,"label_key":"gs.tillering","gdd_since_sowing":1401.7,"source":"agroduet-gdd"},"drought":{"date":"2025-02-20","cdi_class":"normal","spi_1":-0.09,"spi_3":-0.78,"soil_moisture_percentile":32.4,"ndvi_anomaly_z":null,"water_deficit_mm":64.9,"outlook_7d":"worsening","drivers":[{"key":"driver.spi_3","value":-0.78,"unit":"","weight":0.0,"source":"agroduet-indicators"},{"key":"driver.spi_1","value":-0.09,"unit":"","weight":0.0,"source":"agroduet-indicators"},{"key":"driver.s
+
+GET /api/v1/fields/dlg-ww-01/riskcard?lang=en -> HTTP 200 0.728861 s
+{"field_id":"dlg-ww-01","date":"2026-11-30","generated_at":"2026-11-30T17:56:22Z","growth_stage":{"date":"2026-11-30","zadoks":11,"label_key":"gs.emergence","gdd_since_sowing":380.0,"source":"agroduet-gdd"},"drought":{"date":"2026-11-30","cdi_class":"warning","spi_1":0.02,"spi_3":-0.57,"soil_moisture_percentile":9.0,"ndvi_anomaly_z":null,"water_deficit_mm":1.7,"outlook_7d":"stable","drivers":[{"key":"driver.spi_3","value":-0.57,"unit":"","weight":0.0,"source":"agroduet-indicators"},{"key":"driver.spi_1","value":0.02,"unit":"","weight":0.0,"source":"agroduet-indicators"},{"key":"driver.soil_moi
+
+GET /api/v1/fields/no-such-field/riskcard?date=2024-05-20 -> HTTP 404 0.003863 s
+{"detail":"unknown field 'no-such-field'"} 
+
+GET /api/v1/fields/dlg-ww-01/riskcard?date=2099-01-01 -> HTTP 422 0.002803 s
+{"detail":[{"loc":["query","date"],"msg":"date 2099-01-01 is in the future (today is 2026-11-30 at the site)","type":"value_error","input":"2099-01-01"}]} 
+
+GET /api/v1/fields/dlg-ww-01/timeseries?start=2018-04-01&end=2018-07-31 -> HTTP 200 0.183858 s
+{"field_id":"dlg-ww-01","dates":["2018-04-01","2018-04-02","2018-04-03","2018-04-04","2018-04-05","2018-04-06","2018-04-07","2018-04-08","2018-04-09","2018-04-10","2018-04-11","2018-04-12","2018-04-13","2018-04-14","2018-04-15","2018-04-16","2018-04-17","2018-04-18","2018-04-19","2018-04-20","2018-04-21","2018-04-22","2018-04-23","2018-04-24","2018-04-25","2018-04-26","2018-04-27","2018-04-28","2018-04-29","2018-04-30","2018-05-01","2018-05-02","2018-05-03","2018-05-04","2018-05-05","2018-05-06","2018-05-07","2018-05-08","2018-05-09","2018-05-10","2018-05-11","2018-05-12","2018-05-13","2018-05
+
+POST /api/v1/edge/events -> HTTP 200 0.061265 s
+{"accepted":2,"duplicates":0} 
+
+POST /api/v1/edge/events -> HTTP 200 0.011824 s
+{"accepted":0,"duplicates":2} 
+
+POST /api/v1/edge/alerts -> HTTP 200 0.013312 s
+{"accepted":1,"duplicates":0} 
+
+GET /api/v1/edge/alerts?device_id=smoke-1796061375 -> HTTP 200 0.009291 s
+[{"alert_id":"smoke-1796061375-frost-1","device_id":"smoke-1796061375","ts":"2026-11-30T17:56:15Z","kind":"frost","target":null,"level":"moderate","message_key":"alert.frost","triggered_locally":true}] 
+
+POST /api/v1/observations -> HTTP 200 0.014117 s
+{"stored":true,"duplicate":false} 
+
+POST /api/v1/observations -> HTTP 200 0.008478 s
+{"stored":true,"duplicate":true} 
+
+GET /api/v1/observations?field_id=dlg-ww-01&limit=5 -> HTTP 200 0.006687 s
+[{"client_id":"a23a65be-ca50-4834-8dad-f17db903b55b","field_id":"dlg-ww-01","observed_at":"2026-11-30T17:56:15Z","kind":"disease","disease":"septoria_tritici","severity":2,"zadoks":11,"note":"api smoke test","lat":null,"lon":null}] 
+
+GET /api/v1/datasources -> HTTP 200 0.003597 s
+[{"id":"open-meteo-era5","name":"ERA5 / ERA5-Land reanalysis (archive) and weather forecasts via Open-Meteo","provider":"Open-Meteo.com; reanalysis by ECMWF / Copernicus Climate Change Service (C3S)","url":"https://open-meteo.com/en/docs/historical-weather-api","license":"CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), Open-Meteo.com; contains modified Copernicus Climate Change Service information","retrieved_at":"2026-11-30T11:53:37Z","freshness_hours":0.0,"nostradamus_component":null},{"id":"nostradamus-cyprus-dc-s2_l2a","name":"Sentinel-2 L2A (s2_l2a) via NOSTRADAMUS Cyprus Data C
+
+GET /api/v1/eo/scenes?field_id=dlg-ww-01&start=2024-05-01&end=2024-05-31 -> HTTP 200 0.257159 s
+[{"id":"5f15b9dc-1c91-5570-b795-bc77e6afe6b4","datetime":"2024-05-05T10:15:59.024000Z","date":"2024-05-05","collection":"s2_l2a","title":"S2B_MSIL2A_20240505T101559_R065_T32UPC_20240505T141456","platform":"Sentinel-2B","mgrs_tile":"32UPC","relative_orbit":65,"cloud_cover":48.2052,"nodata_pixel_percentage":0.000023,"processing_baseline":"05.10","boa_add_offset":-1000,"boa_offset_basis":"processing_baseline","crs":"EPSG:32632","has_ndvi_bands":true,"stac_item_url":"https://germany-dc.nostradamus-platform.eu/explorer/stac/collections/s2_l2a/items/5f15b9dc-1c91-5570-b795-bc77e6afe6b4","canonical_u
+
+GET /api/v1/eo/scenes?field_id=dlg-ww-01 -> HTTP 200 0.306518 s
+[] 
+
+GET /api/v1/i18n/lt -> HTTP 200 0.002954 s
+{"lang":"lt","supported":["en","de","lt","el"],"messages":{"meta.language_name":"Lietuvių","level.low":"maža","level.moderate":"vidutinė","level.high":"didelė","decision.treat":"Purkšti","decision.do_not_treat":"Nepurkšti","decision.borderline":"Ribinis atvejis – pirmiausia apžiūrėkite pasėlį","drought.normal":"Normali","drought.watch":"Stebėjimas","drought.warning":"Įspėjimas","drought.alert":"Pavojus","drought.partial_recovery":"Dalinis atsigavimas","drought.recovery":"Atsigavimas","drought.outlook.improving":"gerėja","drought.outlook.stable":"nesikeičia","drought.outlook.w
+
+GET /openapi.json -> HTTP 200 0.043308 s
+{"openapi":"3.1.0","info":{"title":"AgroDuet API","summary":"Explainable drought x cereal-disease decision support (lab prototype, TRL 4)","description":"Fuses drought early warning (NOSTRADAMUS M1 CDI when available, AgroDuet indicators until then) and cereal disease risk (NOSTRADAMUS M4 when available, transparent AgroDuet rules until then) into one field risk card with economically optimised, explainable actions. Heuristic parameters are labelled as such in every explanation.","license":{"name":"Apache-2.0","url":"https://www.apache.org/licenses/LICENSE-2.0"},"version":"0.1.0"},"paths":{"/a
+
+GET /docs -> HTTP 200 0.004523 s
+     <!DOCTYPE html>     <html>     <head>     <meta name="viewport" content="width=device-width, initial-scale=1.0">     <link type="text/css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.17.14/swagger-ui.css" integrity="sha384-wxLW6kwyHktdDGr6Pv1zgm/VGJh99lfUbzSn6HNHBENZlCN7W602k9VkGdxuFvPn" crossorigin="anonymous">     <link rel="shortcut icon" href="/icons/icon-192.png">     <title>AgroDuet API - Swagger UI</title>     </head>     <body>     <div id="swagger-ui">     </div>     <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.17.14/swagger-ui-bundle.js" 
+
+GET / -> HTTP 200 0.122974 s
+<!-- SPDX-License-Identifier: Apache-2.0 --> <!doctype html> <html lang="en"> <head>   <meta charset="utf-8">   <meta name="viewport" content="width=device-width, initial-scale=1">   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">   <title>AgroDuet</title>   <meta name="description" content="AgroDuet: one field-level risk card that fuses drought earl
+
+GET /sw.js -> HTTP 200 0.004640 s
+// SPDX-License-Identifier: Apache-2.0 /*  * AgroDuet service worker (classic script).  *  *  - App shell: precached at install (versioned cache name), served cache-first.  *  - Navigations: network-first with a short timeout, falling back to the cached index.html.  *  - Data (GET /api/v1/* and the ?mock=1 files under mock/): stale-while-revalidate.  *    Every stored response gets an `X-AgroDuet-Fetched-At` header (time of the network fetch);  *    responses served from the cache get `X-AgroDuet-Cache: hit`, so the UI can show how old the  *    data is. When a background revalidation stored n
+
+GET /manifest.webmanifest -> HTTP 200 0.004668 s
+{   "name": "AgroDuet",   "short_name": "AgroDuet",   "description": "One field-level risk card that fuses drought early warning and cereal disease risk (lab prototype, TRL 4).",   "id": "./",   "start_url": "./#/",   "scope": "./",   "display": "standalone",   "orientation": "any",   "background_color": "#f4f6f3",   "theme_color": "#1f5f3a",   "lang": "en",   "dir": "ltr",   "categories": ["productivity", "utilities"],   "icons": [     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "ima
+

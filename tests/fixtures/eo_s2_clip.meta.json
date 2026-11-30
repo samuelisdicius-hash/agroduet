@@ -1,0 +1,13 @@
+{
+  "item_id": "23467406-632c-5fe6-bab9-5914f4e37a34",
+  "datetime": "2024-06-24T10:15:59.024000Z",
+  "field_id": "dlg-ww-01",
+  "pad_m": 40.0,
+  "item_json": "tests/fixtures/eo_stac_item_s2_l2a.json",
+  "clips": {
+    "B04": "tests/fixtures/eo_s2_clip_B04.tif",
+    "B08": "tests/fixtures/eo_s2_clip_B08.tif",
+    "SCL": "tests/fixtures/eo_s2_clip_SCL.tif"
+  },
+  "note": "Clips of the real scene at native resolution/grid for offline tests (unsigned item JSON)."
+}

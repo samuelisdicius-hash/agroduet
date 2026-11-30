@@ -1,0 +1,173 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "dlg-ww-01",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.701,
+              51.8095
+            ],
+            [
+              11.70536,
+              51.8095
+            ],
+            [
+              11.70536,
+              51.811749999999996
+            ],
+            [
+              11.701,
+              51.811749999999996
+            ],
+            [
+              11.701,
+              51.8095
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dlg-ww-01",
+        "name": "Strenzfeld winter wheat (demo)",
+        "site_id": "dlg-bernburg",
+        "crop": "winter_wheat",
+        "sowing_date": "2025-10-08",
+        "area_ha": 7.5,
+        "irrigated": false,
+        "expected_yield_t_ha": 9.0,
+        "soil_field_capacity_mm": 250.0
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "dlg-ww-02-irr",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.706,
+              51.8125
+            ],
+            [
+              11.7089,
+              51.8125
+            ],
+            [
+              11.7089,
+              51.8143
+            ],
+            [
+              11.706,
+              51.8143
+            ],
+            [
+              11.706,
+              51.8125
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dlg-ww-02-irr",
+        "name": "Strenzfeld winter wheat, irrigation trial (demo)",
+        "site_id": "dlg-bernburg",
+        "crop": "winter_wheat",
+        "sowing_date": "2025-10-08",
+        "area_ha": 4.0,
+        "irrigated": true,
+        "expected_yield_t_ha": 9.5,
+        "soil_field_capacity_mm": 250.0
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "dlg-wb-01",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.7,
+              51.815
+            ],
+            [
+              11.7036,
+              51.815
+            ],
+            [
+              11.7036,
+              51.817
+            ],
+            [
+              11.7,
+              51.817
+            ],
+            [
+              11.7,
+              51.815
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "dlg-wb-01",
+        "name": "Strenzfeld winter barley (demo)",
+        "site_id": "dlg-bernburg",
+        "crop": "winter_barley",
+        "sowing_date": "2025-09-24",
+        "area_ha": 5.6,
+        "irrigated": false,
+        "expected_yield_t_ha": 8.0,
+        "soil_field_capacity_mm": 250.0
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ach-wb-01",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              32.469,
+              34.726
+            ],
+            [
+              32.472,
+              34.726
+            ],
+            [
+              32.472,
+              34.7285
+            ],
+            [
+              32.469,
+              34.7285
+            ],
+            [
+              32.469,
+              34.726
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ach-wb-01",
+        "name": "Acheleia barley, replication context (demo)",
+        "site_id": "ari-acheleia",
+        "crop": "winter_barley",
+        "sowing_date": "2025-11-20",
+        "area_ha": 6.9,
+        "irrigated": false,
+        "expected_yield_t_ha": 2.8,
+        "soil_field_capacity_mm": 150.0
+      }
+    }
+  ]
+}

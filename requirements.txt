@@ -1,0 +1,33 @@
+# Runtime. The ">=" bounds are MINIMUM versions that were NOT tested at these bounds; AgroDuet v0.1.0
+# was tested only with the exact versions in constraints.txt (CPython 3.14.3, Windows 11, 2026-11-30;
+# e.g. numpy 2.5.5, pandas 3.1.1, fastapi 0.165.0, pydantic 2.14.4). Reproducible install:
+#   python -m pip install -r requirements.txt -c constraints.txt
+numpy>=2.3
+scipy>=1.15
+pandas>=2.2
+xarray>=2025.1
+rasterio>=1.4
+odc-stac>=0.4
+pystac-client>=0.8
+planetary-computer>=1.0
+pyproj>=3.7
+shapely>=2.0
+fastapi>=0.115
+uvicorn[standard]>=0.32
+httpx>=0.28
+requests>=2.32
+pydantic>=2.9
+paho-mqtt>=2.1
+# NOSTRADAMUS IoTO SDK (MIT, not on PyPI): pinned to the tested commit; the SDK receives the IoTO keys
+nostradamus-ioto-sdk @ git+https://github.com/robotics-4-all/nostradamus-ioto-sdk.git@068b4270c23b70ca06bc3d57538a12d353195d3a
+# Test
+pytest>=8.3
+amqtt>=0.12.2  # test-only (optional): in-process MQTT broker for tests/test_edge.py; pins websockets==15.0.1
+climate-indices>=3.3  # validation-only: independent SPI reference (validation/science/spi_reference_check.py)
+standard-precip>=2.1  # validation-only: independent SPI reference (validation/science/spi_reference_check.py)
+playwright>=1.45  # test-only: PWA end-to-end tests (pwa/tests) drive the INSTALLED Chrome/Edge; no browser download
+pillow>=10.0  # PWA icon generation (pwa/tools/make_icons.py) and icon checks (pwa/tests)
+pytest-cov>=7.0  # test-only: coverage report (validation/results/tech_t1_pytest_full.txt, tech_t1_tests.json)
+matplotlib>=3.8  # validation-only: PNG evidence charts of validation/science (S1-S6)
+openapi-spec-validator>=0.9  # validation and test: OpenAPI 3.1 document check (validation/tech/t5_interop.py); its dependency openapi-schema-validator checks the error bodies in tests/test_api.py (D2)
+psutil>=7.0  # validation-only: CPU time / peak memory of the footprint measurement (validation/tech/t6_footprint.py)

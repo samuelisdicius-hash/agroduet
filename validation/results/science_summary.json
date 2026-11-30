@@ -1,0 +1,444 @@
+{
+ "generated_at": "2026-11-30T17:53:05+00:00",
+ "script": "validation/science/run_all.py",
+ "purpose": "headline numbers of S1-S6 (copied from the evidence files)",
+ "versions": {
+  "python": "3.14.3",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.1",
+  "matplotlib": "3.11.2"
+ },
+ "analyses": {
+  "S1": {
+   "script": "validation/science/spi_reference_check.py",
+   "status": "ok",
+   "runtime_s": 1.4,
+   "evidence": "validation/results/science_spi_reference.json",
+   "spi_90d_vs_standard_precip": {
+    "pearson_r": 1.0,
+    "mae": 4.393950890752267e-15,
+    "max_abs_diff": 1.4521717162097048e-13,
+    "n_days": 12695
+   },
+   "spi_90d_vs_climate_indices": {
+    "pearson_r": 0.99047,
+    "mae": 0.10062458862598196,
+    "max_abs_diff": 1.0172482894084716,
+    "n_days": 12695
+   },
+   "spi_30d_vs_standard_precip": {
+    "pearson_r": 1.0,
+    "mae": 4.7389648449696204e-07,
+    "max_abs_diff": 0.0003326862661454655,
+    "n_days": 12755
+   },
+   "spi_30d_vs_climate_indices": {
+    "pearson_r": 0.98405,
+    "mae": 0.13333789045215233,
+    "max_abs_diff": 1.225222406909304,
+    "n_days": 12755
+   },
+   "spi3_share_below_minus1_calibration": 0.148
+  },
+  "S2": {
+   "script": "validation/science/drought_backtest.py",
+   "status": "ok",
+   "runtime_s": 19.3,
+   "evidence": "validation/results/science_drought_backtest.json",
+   "replica_check": "44/44 classes identical",
+   "false_alarms_vs_R1_cross_check": {
+    "years": [
+     2000,
+     2011,
+     2012,
+     2014,
+     2023,
+     2025
+    ],
+    "supported_by_R2_or_R3": [
+     2000,
+     2025
+    ],
+    "supported_by_no_reference": [
+     2011,
+     2012,
+     2014,
+     2023
+    ],
+    "note": "R1 lists only documented years; an R1 false alarm can still be a real dry season (checked against R2/R3/R4)"
+   },
+   "agroduet_drought_seasons": [
+    2000,
+    2003,
+    2011,
+    2012,
+    2014,
+    2015,
+    2018,
+    2019,
+    2020,
+    2022,
+    2023,
+    2025
+   ],
+   "R1_documented_broad": {
+    "observed_yes": [
+     2003,
+     2015,
+     2018,
+     2019,
+     2020,
+     2022
+    ],
+    "hit_rate": 1.0,
+    "false_alarm_rate": 0.207,
+    "false_alarm_ratio": 0.5
+   },
+   "R1_documented_strict": {
+    "observed_yes": [
+     2003,
+     2015,
+     2018,
+     2019
+    ],
+    "hit_rate": 1.0,
+    "false_alarm_rate": 0.258,
+    "false_alarm_ratio": 0.667
+   },
+   "R2_dwd_soil_moisture_p20": {
+    "observed_yes": [
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2025
+    ],
+    "hit_rate": 0.667,
+    "false_alarm_rate": 0.231,
+    "false_alarm_ratio": 0.5
+   },
+   "R3_dwd_state_precip_p20": {
+    "observed_yes": [
+     1991,
+     2000,
+     2003,
+     2018,
+     2019,
+     2020,
+     2022
+    ],
+    "hit_rate": 0.857,
+    "false_alarm_rate": 0.214,
+    "false_alarm_ratio": 0.5
+   },
+   "R4_yield_shortfall_state_1996_2025": {
+    "observed_yes": [
+     2002,
+     2003,
+     2018,
+     2019
+    ],
+    "hit_rate": 0.75,
+    "false_alarm_rate": 0.346,
+    "false_alarm_ratio": 0.75
+   },
+   "spearman_sm_pct_vs_dwd_soil": 0.722,
+   "yield_state_vs_days_warning_alert_spearman": -0.462,
+   "yield_state_vs_days_warning_alert_p": 0.0102,
+   "era5_vs_gauge_annual_bias_pct": 9.6,
+   "era5_vs_gauge_spi3_r": 0.807
+  },
+  "S3": {
+   "script": "validation/science/phenology_check.py",
+   "status": "ok",
+   "runtime_s": 7.8,
+   "evidence": "validation/results/science_phenology_dwd.json",
+   "stations_within_40km": 34,
+   "station_mode_independent_1992_2004": {
+    "gs31": {
+     "n": 195,
+     "mae": 10.4,
+     "bias": 0.1
+    },
+    "gs51": {
+     "n": 196,
+     "mae": 5.3,
+     "bias": -0.9
+    },
+    "gs87": {
+     "n": 188,
+     "mae": 7.3,
+     "bias": -6.2
+    }
+   },
+   "station_mode_b2_heldout": {
+    "gs31": {
+     "n": 17,
+     "mae": 12.8,
+     "bias": -2.4
+    },
+    "gs51": {
+     "n": 18,
+     "mae": 4.4,
+     "bias": -0.3
+    },
+    "gs87": {
+     "n": 18,
+     "mae": 5.1,
+     "bias": -0.1
+    }
+   },
+   "station_mode_in_sample": {
+    "gs31": {
+     "n": 144,
+     "mae": 9.9,
+     "bias": 1.4
+    },
+    "gs51": {
+     "n": 146,
+     "mae": 4.8,
+     "bias": 0.8
+    },
+    "gs87": {
+     "n": 145,
+     "mae": 5.7,
+     "bias": -3.2
+    }
+   },
+   "product_mode_independent_1992_2004": {
+    "gs31": {
+     "n": 13,
+     "mae": 2.5,
+     "bias": 2.3
+    },
+    "gs51": {
+     "n": 13,
+     "mae": 1.6,
+     "bias": -0.7
+    },
+    "gs87": {
+     "n": 13,
+     "mae": 5.4,
+     "bias": -5.4
+    }
+   },
+   "product_mode_all_years": {
+    "gs31": {
+     "n": 34,
+     "mae": 4.1,
+     "bias": 3.7
+    },
+    "gs51": {
+     "n": 34,
+     "mae": 2.2,
+     "bias": 1.0
+    },
+    "gs87": {
+     "n": 34,
+     "mae": 3.8,
+     "bias": -2.3
+    }
+   }
+  },
+  "S4": {
+   "script": "validation/science/disease_plausibility.py",
+   "status": "ok",
+   "runtime_s": 7.1,
+   "evidence": "validation/results/science_disease_plausibility.json",
+   "ranking": {
+    "septoria_tritici": [
+     2024,
+     2025,
+     2016,
+     2017,
+     2021,
+     2023,
+     2022,
+     2019,
+     2015,
+     2018,
+     2020
+    ],
+    "yellow_rust": [
+     2021,
+     2017,
+     2024,
+     2025,
+     2019,
+     2022,
+     2023,
+     2016,
+     2015,
+     2018,
+     2020
+    ]
+   },
+   "documented_summary": {
+    "scored": 9,
+    "consistent": 5,
+    "not_consistent": [
+     "septoria_tritici 2016",
+     "septoria_tritici 2017",
+     "yellow_rust 2018",
+     "yellow_rust 2019"
+    ]
+   },
+   "septoria_vs_leaf_wet_hours_spearman": 0.882,
+   "card_path_max_abs_diff": 0.0005000000000000004
+  },
+  "S5": {
+   "script": "validation/science/cyprus_dry_run.py",
+   "status": "ok",
+   "runtime_s": 29.2,
+   "evidence": "validation/results/science_cyprus_dry_run.json",
+   "era5_annual_mean_mm": 340.0,
+   "era5_oct_mar_share": 0.896,
+   "seasons": [
+    {
+     "season": "2019/20",
+     "precip_nov_may_mm": 442.79999999999995,
+     "days_watch": 0,
+     "days_warning": 0,
+     "gs51_date": "2020-04-04",
+     "gs87_date": "2020-05-12"
+    },
+    {
+     "season": "2020/21",
+     "precip_nov_may_mm": 239.7,
+     "days_watch": 48,
+     "days_warning": 0,
+     "gs51_date": "2021-04-19",
+     "gs87_date": "2021-05-21"
+    },
+    {
+     "season": "2021/22",
+     "precip_nov_may_mm": 384.20000000000005,
+     "days_watch": 35,
+     "days_warning": 0,
+     "gs51_date": "2022-04-08",
+     "gs87_date": "2022-05-14"
+    },
+    {
+     "season": "2022/23",
+     "precip_nov_may_mm": 265.8,
+     "days_watch": 4,
+     "days_warning": 0,
+     "gs51_date": "2023-04-12",
+     "gs87_date": "2023-05-17"
+    },
+    {
+     "season": "2023/24",
+     "precip_nov_may_mm": 291.40000000000003,
+     "days_watch": 2,
+     "days_warning": 0,
+     "gs51_date": "2024-04-23",
+     "gs87_date": "2024-05-24"
+    },
+    {
+     "season": "2024/25",
+     "precip_nov_may_mm": 246.90000000000003,
+     "days_watch": 17,
+     "days_warning": 47,
+     "gs51_date": "2025-04-08",
+     "gs87_date": "2025-05-14"
+    }
+   ],
+   "engine": {
+    "cards": 42,
+    "errors": 0,
+    "overall_levels": {
+     "low": 20,
+     "moderate": 13,
+     "high": 9
+    },
+    "cdi_classes": {
+     "normal": 34,
+     "recovery": 3,
+     "watch": 3,
+     "warning": 2
+    },
+    "recommendation_kinds": {
+     "no_action": 6,
+     "no_fungicide": 32,
+     "fungicide": 3,
+     "scouting": 5
+    },
+    "most_frequent_limitations": {
+     "limit.indicators_baseline": 42,
+     "limit.phenology_not_validated_site": 42,
+     "limit.replay_perfect_forecast": 42,
+     "limit.economics_defaults": 36,
+     "limit.expected_yield_assumption": 36,
+     "limit.loss_parameters_heuristic": 36,
+     "limit.per_disease_economics": 36,
+     "limit.rules_baseline": 36,
+     "limit.yield_potential_heuristic": 36,
+     "limit.replay_reference_period": 9,
+     "limitation.cdi_adapted_from_edo": 7,
+     "limitation.ndvi_unavailable": 7
+    }
+   }
+  },
+  "S6": {
+   "script": "validation/science/ndvi_summary.py",
+   "status": "ok",
+   "runtime_s": 0.6,
+   "evidence": "validation/results/science_ndvi_summary.json",
+   "acquisitions": 79,
+   "valid_scenes": 64,
+   "period": [
+    "2020-01-02",
+    "2024-12-31"
+   ],
+   "valid_scenes_per_year": {
+    "2020": 13,
+    "2021": 11,
+    "2022": 13,
+    "2023": 10,
+    "2024": 17
+   },
+   "anomaly_computable": 43,
+   "peaks": {
+    "2020": [
+     "2020-01-02",
+     0.8,
+     "undetermined"
+    ],
+    "2021": [
+     "2021-05-31",
+     0.9,
+     "green in Apr-mid May (consistent with a winter crop)"
+    ],
+    "2022": [
+     "2022-06-25",
+     0.73,
+     "bare in Apr-mid May, peak after 1 June (NOT consistent with a winter cereal)"
+    ],
+    "2023": [
+     "2023-04-21",
+     0.88,
+     "green in Apr-mid May (consistent with a winter crop)"
+    ],
+    "2024": [
+     "2024-05-15",
+     0.9,
+     "green in Apr-mid May (consistent with a winter crop)"
+    ]
+   },
+   "coverage": {
+    "data_cube_s2_l2a_period": [
+     "2020-01-01",
+     "2024-12-31"
+    ],
+    "drought_year_2018_covered": false,
+    "reason": "the NOSTRADAMUS Germany Data Cube s2_l2a collection starts in January 2020 and the B3 fixtures end on 2024-12-31; 2018 and 2025 are outside the archive used",
+    "anomaly_reference_years": "at most 5 (2020-2024); B1 flags limitation.ndvi_short_record (< 10 years)"
+   }
+  }
+ }
+}

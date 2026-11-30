@@ -1,0 +1,303 @@
+{
+  "generated_at": "2026-11-30T16:47:10+00:00",
+  "note": "compiled by validation/tech/summarize.py from the tech_t*.json result files",
+  "metrics": [
+    {
+      "id": "T1.full",
+      "name": "Full pytest run (tests/ + pwa/tests, online) with coverage",
+      "value": "428 passed, 0 failed, 0 errors, 1 skipped (428 passed, 1 skipped, 15 warnings in 91.61s); exit code 0",
+      "method": "python -m pytest -q --cov=agroduet --cov-report=term --cov-report=json:<tmp>\\coverage.json --junitxml=<tmp>\\junit_full.xml --durations=15",
+      "evidence_file": "validation/results/tech_t1_pytest_full.txt + tech_t1_tests.json",
+      "pass_criterion": "0 failed and 0 errors",
+      "passed": true
+    },
+    {
+      "id": "T1.coverage",
+      "name": "Statement coverage of agroduet/ (coverage.py)",
+      "value": "91.75 % (6,087 of 6,634 statements; 547 missed)",
+      "method": "pytest-cov --cov=agroduet, JSON report totals (line coverage, branch coverage off)",
+      "evidence_file": "validation/results/tech_t1_tests.json (runs.full_online_with_coverage.coverage)"
+    },
+    {
+      "id": "T1.network",
+      "name": "Network-marked tests only (live Open-Meteo, STAC, Planetary Computer)",
+      "value": "9 passed, 0 failed, 1 skipped; skip reasons: tests\\test_ioto.py:441: IoTO credentials not configured (issued at NOSTRADAMUS onboarding)",
+      "method": "python -m pytest -q -m network --junitxml=<tmp>\\junit_network.xml",
+      "evidence_file": "validation/results/tech_t1_pytest_network.txt + tech_t1_tests.json",
+      "pass_criterion": "0 failed",
+      "passed": true
+    },
+    {
+      "id": "T1.offline",
+      "name": "Full suite with AGRODUET_OFFLINE=1 (network tests skipped)",
+      "value": "419 passed, 0 failed, 10 skipped; skip reasons: tests\\test_api.py:741: offline mode (AGRODUET_OFFLINE=1); tests\\test_ioto.py:436: offline mode (AGRODUET_OFFLINE=1); tests\\test_stac_eo.py:871: offline mode (AGRODUET_OFFLINE=1); tests\\test_stac_eo.py:891: offline mode (AGRODUET_OFFLINE=1); tests\\test_stac_eo.py:903: offline mode (AGRODUET_OFFLINE=1",
+      "method": "python -m pytest -q --junitxml=<tmp>\\junit_offline.xml (env {'AGRODUET_OFFLINE': '1'})",
+      "evidence_file": "validation/results/tech_t1_pytest_offline.txt + tech_t1_tests.json",
+      "pass_criterion": "0 failed",
+      "passed": true
+    },
+    {
+      "id": "T1.tree",
+      "name": "Source tree unchanged by the test runs",
+      "value": "126 files hashed; changed 0, added 0, removed 0; 0 PWA screenshots re-written by the browser tests were restored",
+      "method": "SHA-256 of every file under agroduet/, tests/, pwa/, docs/ and pytest.ini (excluding __pycache__) before the first and after the last pytest run; validation/results/screenshots/ restored from a backup before the second snapshot",
+      "evidence_file": "validation/results/tech_t1_tests.json (source_tree_check)",
+      "pass_criterion": "no changed/added/removed files",
+      "passed": true
+    },
+    {
+      "id": "T2.lost",
+      "name": "Readings lost after 72 h outage + power loss (P1 15 % ack loss, P1 no ack loss, P2 kill during upload)",
+      "value": "P1: [0, 0, 0, 0, 0]; P1-clean: [0, 0, 0, 0, 0]; P2: [0, 0, 0, 0, 0] (3,456 readings per run, 5 seeds each)",
+      "method": "server SQLite store audited per (device, seq) against the deterministic stream; 15 runs",
+      "evidence_file": "validation/results/tech_t2_edge_resilience.json",
+      "pass_criterion": "0 lost in every run",
+      "passed": true
+    },
+    {
+      "id": "T2.dup",
+      "name": "Stored duplicates after re-delivery",
+      "value": "stored duplicates P1 [0, 0, 0, 0, 0], P1-clean [0, 0, 0, 0, 0], P2 [0, 0, 0, 0, 0]; re-deliveries the API reported as duplicates P1 [500, 1000, 1000, 1000, 456], P2 [1500, 1500, 1500, 1500, 500]; value mismatches 0",
+      "method": "rows - distinct (device, seq) in the API store; duplicates = sum of 'duplicates' in the API answers",
+      "evidence_file": "validation/results/tech_t2_edge_resilience.json",
+      "pass_criterion": "0 stored duplicates and 0 value mismatches",
+      "passed": true
+    },
+    {
+      "id": "T2.kill",
+      "name": "Durability and integrity after the hard kill",
+      "value": "kill points [39.75, 36.5, 36.0, 35.5, 36.0] h of data; all reported readings present: True; PRAGMA integrity_check ['ok']; counter invariant held: True; local alerts equal an uninterrupted run: True; cloud-recomputed alerts equal: True",
+      "method": "TerminateProcess of the gateway process 0.2-6 ms after it resumed writing (busy-wait); restart on the same file",
+      "evidence_file": "validation/results/tech_t2_edge_resilience.json",
+      "pass_criterion": "integrity ok, invariant held, every reported reading durable",
+      "passed": true
+    },
+    {
+      "id": "T2.drain_wall",
+      "name": "Backlog upload time (wall clock, 3,456 readings, localhost API, gzip)",
+      "value": "P1 (15 % ack loss): median 0.490 s (min 0.457, max 0.600) = median 7,047 events/s; P1-clean: median 0.552 s = 6,260 events/s",
+      "method": "sum of the wall time of the EdgeNode.sync() calls after the outage end (HTTP POST of 500-event gzip batches incl. server-side storage and cloud alert re-evaluation); simulated clock advanced through back-off waits",
+      "evidence_file": "validation/results/tech_t2_edge_resilience.json"
+    },
+    {
+      "id": "T2.drain_sim",
+      "name": "Time from uplink return to empty buffer (simulated clock)",
+      "value": "no ack loss: median 34 s (min 13, max 56); 15 % ack loss: median 617 s (min 328, max 663), [1, 2, 2, 2, 1] failed attempts",
+      "method": "EdgeNode back-off (2 s doubling, cap 300 s, +-10 % jitter) in simulated time; the upload itself is the wall time above",
+      "evidence_file": "validation/results/tech_t2_edge_resilience.json"
+    },
+    {
+      "id": "T2.ingest",
+      "name": "Edge ingest cost per reading (normalise + local rules + SQLite WAL commit)",
+      "value": "p50 [0.0803, 0.0807, 0.0791, 0.0944, 0.0828] ms, p95 [0.3482, 0.3434, 0.3344, 0.425, 0.3453] ms per EdgeNode.ingest() call (5 runs)",
+      "method": "perf_counter around every ingest call in the gateway process",
+      "evidence_file": "validation/results/tech_t2_edge_resilience.json"
+    },
+    {
+      "id": "T2.bytes",
+      "name": "gzip JSON bytes per device-day",
+      "value": "11-variable station: 35,015 B (500-event batches), 34,432 B (one daily batch), 60,479 B (one request per 15-min record) vs 217,016 B raw JSON; leaf-wetness device 2,922 B; measured wire bytes incl. re-deliveries 24,257 B per device-day (15 % ack loss) vs 18,877 B (no ack loss)",
+      "method": "agroduet.edge.simulate.payload_sizes() on the events stored by the API (3 full UTC days per device, median of 5 runs); wire bytes = HttpTransport gzip body bytes / 6 device-days",
+      "evidence_file": "validation/results/tech_t2_edge_resilience.json"
+    },
+    {
+      "id": "T2.d7",
+      "name": "7-day outage: ring-buffer headroom",
+      "value": "8,064 readings buffered = 8.06 % of capacity 100,000 (headroom x12.4, capacity = 86.8 days of 12-ch 15-min data); main DB 392.1 B/reading; files at peak 7,343,752 B; extrapolated at capacity 43,394,338 B; lost 0, upload 1.77 s wall",
+      "method": "168 h outage, default capacity; main DB bytes per pending event (measured at the peak) x capacity + the WAL and SHM sizes measured at the peak (the WAL is bounded by SQLite's auto-checkpoint, see sqlite_pragmas); a linear extrapolation, not a measurement at 100,000 events",
+      "evidence_file": "validation/results/tech_t2_edge_resilience.json",
+      "pass_criterion": "0 lost, 0 dropped",
+      "passed": true
+    },
+    {
+      "id": "T2.cap",
+      "name": "Capacity overflow accounting (capacity 4,000, 7-day outage)",
+      "value": "dropped 4,064 oldest readings (counter), API received exactly the newest 4,000 (missing 0, unexpected 0); unaccounted loss 0",
+      "method": "FIFO oldest-drop with persistent counter vs. stream order",
+      "evidence_file": "validation/results/tech_t2_edge_resilience.json",
+      "pass_criterion": "every lost reading counted as dropped",
+      "passed": true
+    },
+    {
+      "id": "T3.seq_computed",
+      "name": "200 sequential risk cards, distinct replay dates (data cached, card computed)",
+      "value": "p50 0.414 s, p95 0.644 s, max 0.750 s; 2.48 req/s; 200/200 valid RiskCard JSON",
+      "method": "httpx client wall time per request against uvicorn (1 worker) on localhost, AGRODUET_OFFLINE=1",
+      "evidence_file": "validation/results/tech_t3_api_performance.json"
+    },
+    {
+      "id": "T3.con_computed",
+      "name": "20 concurrent risk cards, distinct replay dates",
+      "value": "p50 7.36 s, p95 7.55 s, max 7.56 s; all 20 done in 7.56 s (2.65 req/s)",
+      "method": "20 threads released by a barrier, one keep-alive connection each",
+      "evidence_file": "validation/results/tech_t3_api_performance.json"
+    },
+    {
+      "id": "T3.seq_hit",
+      "name": "200 sequential risk cards answered from the API's in-process cache",
+      "value": "p50 1.1 ms, p95 2.1 ms, max 20.5 ms; 20 concurrent: p95 19.0 ms",
+      "method": "same keys requested again (TTL cache 6 h for replay cards)",
+      "evidence_file": "validation/results/tech_t3_api_performance.json"
+    },
+    {
+      "id": "T3.errors",
+      "name": "Error rate of the load tests",
+      "value": "0 non-200 of 440",
+      "method": "HTTP status of every measured request",
+      "evidence_file": "validation/results/tech_t3_api_performance.json",
+      "pass_criterion": "0 errors",
+      "passed": true
+    },
+    {
+      "id": "T3.cold",
+      "name": "Cold start (5 server restarts)",
+      "value": "spawn -> /health 200 median 1.35 s; first card DE site (weather parsed from disk) median 1.63 s (max 1.67); first card CY site median 0.45 s; new field/date of an already loaded site median 0.54 s",
+      "method": "fresh uvicorn process per restart; data from the on-disk cache (no network)",
+      "evidence_file": "validation/results/tech_t3_api_performance.json"
+    },
+    {
+      "id": "T4.shell",
+      "name": "PWA app-shell size (service-worker precache list)",
+      "value": "37 files, 449,834 B raw (280,973 B own code + 168,861 B Leaflet), 158,168 B if gzip-6 compressed; the API serves them uncompressed (0 compressed responses)",
+      "method": "sizes of the files listed in pwa/sw.js SHELL (+ sw.js) on disk; gzip6 = Python gzip level 6 (what a compressing server/CDN could send; the API serves them uncompressed)",
+      "evidence_file": "validation/results/tech_t4_pwa.json"
+    },
+    {
+      "id": "T4.transfer",
+      "name": "Bytes transferred by Chrome, first and repeat visit (field list, no throttling)",
+      "value": "first visit 687,064 B (page 182,500 B shell + 51,860 B API JSON; service-worker precache 449,745 B); repeat visit: service worker fetched 26 requests / 57,560 B",
+      "method": "Resource Timing transferSize of the page and of the service worker",
+      "evidence_file": "validation/results/tech_t4_pwa.json"
+    },
+    {
+      "id": "T4.slow3g.field_list_mobile",
+      "name": "First visit on slow 3G (field list, 390x844)",
+      "value": "FCP median 5.15 s, DOMContentLoaded 12.40 s, LCP 19.49 s, content ready 22.02 s (n=3)",
+      "method": "CDP Network.emulateNetworkConditions latency 2,000 ms, 50,000 B/s down/up (Puppeteer 'Slow 3G'); fresh profile",
+      "evidence_file": "validation/results/tech_t4_pwa.json"
+    },
+    {
+      "id": "T4.slow3g.field_list_mobile_cpu4x",
+      "name": "First visit on slow 3G (field list, 4x CPU slowdown, 390x844)",
+      "value": "FCP median 5.24 s, DOMContentLoaded 12.50 s, LCP 19.60 s, content ready 22.17 s (n=3)",
+      "method": "CDP Network.emulateNetworkConditions latency 2,000 ms, 50,000 B/s down/up (Puppeteer 'Slow 3G'); fresh profile",
+      "evidence_file": "validation/results/tech_t4_pwa.json"
+    },
+    {
+      "id": "T4.slow3g.risk_card_mobile",
+      "name": "First visit on slow 3G (risk card, 390x844)",
+      "value": "FCP median 5.14 s, DOMContentLoaded 12.46 s, LCP 22.24 s, content ready 22.06 s (n=3)",
+      "method": "CDP Network.emulateNetworkConditions latency 2,000 ms, 50,000 B/s down/up (Puppeteer 'Slow 3G'); fresh profile",
+      "evidence_file": "validation/results/tech_t4_pwa.json"
+    },
+    {
+      "id": "T4.repeat_fixed",
+      "name": "Repeat visit on slow 3G with the shell served from the SW cache (counter-check server)",
+      "value": "FCP median 68 ms, content ready 74 ms",
+      "method": "same throttling; unchanged app behind validation/tech/t4_novary_app.py (Vary removed from static files)",
+      "evidence_file": "validation/results/tech_t4_pwa.json"
+    },
+    {
+      "id": "T4.offline_reload",
+      "name": "Offline reload of the risk card with the API as shipped",
+      "value": "FAILS: page stays 'Loading…', service worker answered 504 for ['/src/app.js']",
+      "method": "API process stopped + Chrome offline, page reload, 30 s wait",
+      "evidence_file": "validation/results/tech_t4_pwa.json",
+      "pass_criterion": "cached card rendered",
+      "passed": false
+    },
+    {
+      "id": "T4.outbox",
+      "name": "Outbox sync after reconnect (connection lost while the app is open, API as shipped)",
+      "value": "queued offline (1 to send); after API restart + online: stored after 0.27 s, outbox empty after 0.27 s, stored copies 1, content matches True",
+      "method": "IndexedDB outbox inspected; API store queried",
+      "evidence_file": "validation/results/tech_t4_pwa.json",
+      "pass_criterion": "exactly one stored copy, outbox empty",
+      "passed": true
+    },
+    {
+      "id": "T4.counter_check",
+      "name": "Root-cause counter-check: offline reload + outbox with Vary removed from static files",
+      "value": "offline reload works (0.49 s), start URL offline True, outbox stored after 0.25 s, copies 1",
+      "method": "unchanged app behind the test-only wrapper validation/tech/t4_novary_app.py",
+      "evidence_file": "validation/results/tech_t4_pwa.json",
+      "pass_criterion": "offline reload works once Vary is absent",
+      "passed": true
+    },
+    {
+      "id": "T4.axe",
+      "name": "axe-core 4.14.1 violations (field list + risk card EN/DE mobile/desktop, Why? drawer EN/DE)",
+      "value": "10 scans; rule violations by impact summed over scans: {'critical': 0, 'serious': 0, 'moderate': 4, 'minor': 0}; field_list/en/mobile: none; field_list/en/desktop: none; field_list/de/mobile: none; field_list/de/desktop: none; risk_card/en/mobile: landmark-unique (moderate, 1 nodes); risk_card/en/desktop: landmark-unique (moderate, 1 nodes); risk_card/de/mobile: landmark-unique (moderate, 1 nodes); risk_card/de/desktop: landmark-unique (moderate, 1 nodes); why_drawer/en/mobile: none; why_drawer/de/mobile: none",
+      "method": "axe.run(document) after the view rendered; incomplete (needs review) items listed in tech_t4_axe.json",
+      "evidence_file": "validation/results/tech_t4_pwa.json + tech_t4_axe.json",
+      "pass_criterion": "0 critical and 0 serious",
+      "passed": true
+    },
+    {
+      "id": "T5.stac.germany",
+      "name": "Live STAC: s2_l2a items over the dlg-bernburg demo fields, 2024",
+      "value": "146 items (numberMatched 146), 73 with footprint covering the site point, tiles {'32UPC': 146}, 35 with cloud <= 40 %; STAC 1.1.0; AgroDuet client returned the same ids: True",
+      "method": "GET https://germany-dc.nostradamus-platform.eu/explorer/stac/collections/s2_l2a/items?bbox=<demo fields>&datetime=2024 (limit 500, next links)",
+      "evidence_file": "validation/results/tech_t5_interop.json",
+      "pass_criterion": "> 0 items and identical ids from both clients",
+      "passed": true
+    },
+    {
+      "id": "T5.stac.cyprus",
+      "name": "Live STAC: s2_l2a items over the ari-acheleia demo fields, 2024",
+      "value": "144 items (numberMatched 144), 122 with footprint covering the site point, tiles {'36SVD': 144}, 108 with cloud <= 40 %; STAC 1.1.0; AgroDuet client returned the same ids: True",
+      "method": "GET https://cyprus-dc.nostradamus-platform.eu/explorer/stac/collections/s2_l2a/items?bbox=<demo fields>&datetime=2024 (limit 500, next links)",
+      "evidence_file": "validation/results/tech_t5_interop.json",
+      "pass_criterion": "> 0 items and identical ids from both clients",
+      "passed": true
+    },
+    {
+      "id": "T5.openapi",
+      "name": "OpenAPI document validity",
+      "value": "OpenAPI 3.1.0, 11 paths / 13 operations; valid: True; contract endpoints missing: []",
+      "method": "openapi-spec-validator 0.9.0 OpenAPIV31SpecValidator on /openapi.json",
+      "evidence_file": "validation/results/tech_t5_interop.json + tech_t5_openapi.json",
+      "pass_criterion": "valid and every contract API endpoint present",
+      "passed": true
+    },
+    {
+      "id": "T5.responses",
+      "name": "Real responses vs. schemas declared in the OpenAPI document",
+      "value": "success responses valid: True; undeclared error status: ['GET /api/v1/fields/no-such-field/riskcard?date=2024-05-20']; error body not matching declared schema: ['GET /api/v1/fields/dlg-ww-01/riskcard?date=2099-01-01']",
+      "method": "openapi-schema-validator OAS31Validator on 14 calls",
+      "evidence_file": "validation/results/tech_t5_interop.json",
+      "pass_criterion": "every response matches its declared status and schema",
+      "passed": false
+    },
+    {
+      "id": "T5.ioto",
+      "name": "IoTO adapter request shapes vs official SDK (mocked)",
+      "value": "push: 2 POST send_data ([500, 250] records), key ['write'], schema ok True, identical to direct SDK call True; query: key ['read'], params ['attributes', 'filters', 'order_by']; create: key ['master'], body valid vs SDK model True",
+      "method": "httpx.MockTransport under nostradamus_ioto_sdk 0.1.0; fake keys/ids",
+      "evidence_file": "validation/results/tech_t5_interop.json",
+      "pass_criterion": "all shape checks true",
+      "passed": true
+    },
+    {
+      "id": "T6.card",
+      "name": "CPU time and memory for one risk card (cached data)",
+      "value": "first card in a fresh process 1.62 s CPU (1.67 s wall); further cards median 0.52 s CPU; imports 0.44 s CPU; RSS 85 MiB after imports, 207 MiB after card 1, peak 241 MiB after 12 cards",
+      "method": "3 fresh processes, AGRODUET_OFFLINE=1; time.process_time() deltas; psutil RSS / Windows peak working set",
+      "evidence_file": "validation/results/tech_t6_footprint.json"
+    },
+    {
+      "id": "T6.edge",
+      "name": "Edge-node process footprint (this laptop, not a Pi)",
+      "value": "RSS 56 MiB after import, 97 MiB after 3,456 readings (pandas loaded by the shared infection rules), peak 103 MiB; ingest 0.104 ms CPU per reading; third-party packages loaded ['annotated-types', 'httpx', 'idna', 'numpy', 'pandas', 'pydantic', 'pydantic_core', 'python-dateutil', 'pytz', 'typing-inspection', 'typing_extensions', 'tzdata'] = 144 MB installed",
+      "method": "3 fresh processes: import agroduet.edge.node, 3,456 ingests into a new SQLite buffer, sync to an in-memory receiver",
+      "evidence_file": "validation/results/tech_t6_footprint.json"
+    },
+    {
+      "id": "T6.sizes",
+      "name": "Package and app-shell sizes",
+      "value": "agroduet 29 .py files / 596,323 B / 11,816 lines; PWA app shell 449,834 B raw, 158,168 B gzip-6; deployable PWA folder 475,226 B; runtime dependencies installed 426 MB (Windows x86-64 wheels)",
+      "method": "file sizes on disk; importlib.metadata RECORD sizes of each runtime distribution",
+      "evidence_file": "validation/results/tech_t6_footprint.json"
+    }
+  ]
+}

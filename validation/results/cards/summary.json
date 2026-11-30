@@ -1,0 +1,1574 @@
+{
+  "description": "Reference risk cards built with the real B1/B2/B3 implementations (see build_cards.py).",
+  "generated_at": "2026-11-30T17:54:31+00:00",
+  "agroduet_version": "0.1.0",
+  "python": "3.14.3",
+  "offline": false,
+  "env": {
+    "AGRODUET_OFFLINE": null,
+    "AGRODUET_RISKCARD_EO": null,
+    "AGRODUET_M1_TEMPLATE": null,
+    "AGRODUET_M4_TEMPLATE": null
+  },
+  "live_note": null,
+  "all_checks_passed": true,
+  "cards": [
+    {
+      "field_id": "dlg-ww-01",
+      "date": "2018-06-20",
+      "file": "cards/dlg-ww-01_2018-06-20.json",
+      "texts_file": "cards/dlg-ww-01_2018-06-20.texts.json",
+      "runtime_s_4_languages": 1.36,
+      "ndvi_input": null,
+      "mode": "replay",
+      "overall_level": "high",
+      "growth_stage": {
+        "zadoks": 75,
+        "label_key": "gs.grain_fill",
+        "gdd_since_sowing": 2165.4
+      },
+      "drought": {
+        "cdi_class": "warning",
+        "spi_1": -1.92,
+        "spi_3": -1.21,
+        "soil_moisture_percentile": 9.8,
+        "ndvi_anomaly_z": null,
+        "water_deficit_mm": 207.2,
+        "outlook_7d": "stable",
+        "source": "agroduet-indicators"
+      },
+      "diseases": [
+        {
+          "disease": "septoria_tritici",
+          "score": 0.024,
+          "level": "low",
+          "infection_events_14d": 0,
+          "forecast_scores": [
+            0.016,
+            0.054,
+            0.085
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "yellow_rust",
+          "score": 0.0,
+          "level": "low",
+          "infection_events_14d": 0,
+          "forecast_scores": [
+            0.0,
+            0.024,
+            0.044
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "brown_rust",
+          "score": 0.131,
+          "level": "low",
+          "infection_events_14d": 0,
+          "forecast_scores": [
+            0.057,
+            0.085,
+            0.094
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "powdery_mildew",
+          "score": 0.363,
+          "level": "moderate",
+          "infection_events_14d": 2,
+          "forecast_scores": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "fusarium_head_blight",
+          "score": 0.0,
+          "level": "low",
+          "infection_events_14d": 0,
+          "forecast_scores": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source": "agroduet-rules"
+        }
+      ],
+      "recommendations": [
+        {
+          "kind": "scouting",
+          "target": "drought",
+          "priority": 3,
+          "confidence": 0.8,
+          "amount": null,
+          "window": [
+            "2018-06-20",
+            "2018-06-22"
+          ],
+          "decision": null,
+          "net_benefit_eur_ha": null,
+          "yield_potential_t_ha": null,
+          "limitations": [
+            "limit.indicators_baseline",
+            "limit.replay_reference_period",
+            "limitation.reanalysis_not_insitu",
+            "limitation.cdi_adapted_from_edo",
+            "limitation.ndvi_unavailable",
+            "limitation.wb_initial_fc",
+            "limit.replay_perfect_forecast"
+          ],
+          "text_en": "Drought class: Warning. Check the crop for drought symptoms (leaf rolling, wilting, early senescence) and record them in the scouting form."
+        },
+        {
+          "kind": "no_fungicide",
+          "target": "powdery_mildew",
+          "priority": 3,
+          "confidence": 0.8,
+          "amount": null,
+          "window": [
+            null,
+            null
+          ],
+          "decision": "do_not_treat",
+          "net_benefit_eur_ha": -45.36,
+          "yield_potential_t_ha": 7.875,
+          "limitations": [
+            "limit.rules_baseline",
+            "limit.loss_parameters_heuristic",
+            "limit.per_disease_economics",
+            "limit.expected_yield_assumption",
+            "limit.yield_potential_heuristic",
+            "limit.indicators_baseline",
+            "limit.replay_reference_period",
+            "limit.economics_defaults",
+            "limit.replay_perfect_forecast"
+          ],
+          "text_en": "No fungicide needed now. Disease closest to the treatment threshold: Powdery mildew, risk 36% (moderate); growth stage: Grain filling (GS 75). At an attainable yield of 7.9 t/ha (drought class: Warning) a treatment would not pay off: net benefit -45 €/ha."
+        }
+      ],
+      "data_sources": [
+        "open-meteo-era5",
+        "agroduet-gdd",
+        "agroduet-indicators",
+        "agroduet-rules",
+        "agroduet-economics"
+      ],
+      "drought_effect_on_fungicide_decisions": [
+        {
+          "disease": "septoria_tritici",
+          "yield_factor": 0.875,
+          "net_with_drought_eur_ha": -59.92,
+          "net_without_drought_eur_ha": -59.91,
+          "decision_with_drought": "do_not_treat",
+          "decision_without_drought": "do_not_treat"
+        },
+        {
+          "disease": "yellow_rust",
+          "yield_factor": 0.875,
+          "net_with_drought_eur_ha": -60.0,
+          "net_without_drought_eur_ha": -60.0,
+          "decision_with_drought": "do_not_treat",
+          "decision_without_drought": "do_not_treat"
+        },
+        {
+          "disease": "brown_rust",
+          "yield_factor": 0.875,
+          "net_with_drought_eur_ha": -58.57,
+          "net_without_drought_eur_ha": -58.37,
+          "decision_with_drought": "do_not_treat",
+          "decision_without_drought": "do_not_treat"
+        },
+        {
+          "disease": "powdery_mildew",
+          "yield_factor": 0.875,
+          "net_with_drought_eur_ha": -45.36,
+          "net_without_drought_eur_ha": -43.26,
+          "decision_with_drought": "do_not_treat",
+          "decision_without_drought": "do_not_treat"
+        },
+        {
+          "disease": "fusarium_head_blight",
+          "yield_factor": 0.875,
+          "net_with_drought_eur_ha": -60.0,
+          "net_without_drought_eur_ha": -60.0,
+          "decision_with_drought": "do_not_treat",
+          "decision_without_drought": "do_not_treat"
+        }
+      ],
+      "checks": {
+        "passed": true,
+        "checks": {
+          "schema_round_trip": true,
+          "no_nan_or_inf": true,
+          "all_keys_in_all_catalogues": true,
+          "no_unresolved_placeholders": true,
+          "texts_translated": true,
+          "scores_within_0_1": true,
+          "has_recommendation": true
+        },
+        "detail": {
+          "non_finite": [],
+          "missing_keys": {},
+          "unresolved": [],
+          "untranslated": [],
+          "n_keys_checked": 48
+        },
+        "catalog_sizes": {
+          "en": 143,
+          "de": 143,
+          "lt": 143,
+          "el": 143
+        }
+      }
+    },
+    {
+      "field_id": "dlg-ww-01",
+      "date": "2024-05-20",
+      "file": "cards/dlg-ww-01_2024-05-20.json",
+      "texts_file": "cards/dlg-ww-01_2024-05-20.texts.json",
+      "runtime_s_4_languages": 3.29,
+      "ndvi_input": {
+        "origin": "cache",
+        "n_scenes": 66,
+        "n_valid": 51,
+        "last_scene": "2024-05-15",
+        "used_by_card": true
+      },
+      "mode": "replay",
+      "overall_level": "high",
+      "growth_stage": {
+        "zadoks": 61,
+        "label_key": "gs.flowering",
+        "gdd_since_sowing": 1854.6
+      },
+      "drought": {
+        "cdi_class": "normal",
+        "spi_1": -1.88,
+        "spi_3": -0.49,
+        "soil_moisture_percentile": 21.1,
+        "ndvi_anomaly_z": null,
+        "water_deficit_mm": 127.7,
+        "outlook_7d": "improving",
+        "source": "agroduet-indicators"
+      },
+      "diseases": [
+        {
+          "disease": "septoria_tritici",
+          "score": 0.144,
+          "level": "low",
+          "infection_events_14d": 0,
+          "forecast_scores": [
+            0.235,
+            0.724,
+            0.726
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "yellow_rust",
+          "score": 0.078,
+          "level": "low",
+          "infection_events_14d": 0,
+          "forecast_scores": [
+            0.078,
+            0.078,
+            0.078
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "brown_rust",
+          "score": 0.67,
+          "level": "high",
+          "infection_events_14d": 1,
+          "forecast_scores": [
+            0.898,
+            0.87,
+            0.839
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "powdery_mildew",
+          "score": 0.594,
+          "level": "moderate",
+          "infection_events_14d": 1,
+          "forecast_scores": [
+            0.331,
+            0.358,
+            0.443
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "fusarium_head_blight",
+          "score": 0.212,
+          "level": "low",
+          "infection_events_14d": 0,
+          "forecast_scores": [
+            0.293,
+            0.383,
+            0.383
+          ],
+          "source": "agroduet-rules"
+        }
+      ],
+      "recommendations": [
+        {
+          "kind": "fungicide",
+          "target": "brown_rust",
+          "priority": 1,
+          "confidence": 0.8,
+          "amount": null,
+          "window": [
+            "2024-05-20",
+            "2024-05-23"
+          ],
+          "decision": "treat",
+          "net_benefit_eur_ha": 42.63,
+          "yield_potential_t_ha": 9.0,
+          "limitations": [
+            "limit.rules_baseline",
+            "limit.loss_parameters_heuristic",
+            "limit.per_disease_economics",
+            "limit.expected_yield_assumption",
+            "limit.yield_potential_heuristic",
+            "limit.indicators_baseline",
+            "limit.economics_defaults",
+            "limit.replay_perfect_forecast"
+          ],
+          "text_en": "Fungicide application pays off. Disease: Brown (leaf) rust; risk 67% (high); growth stage: Flowering (GS 61). Avoidable loss 103 €/ha vs. treatment cost 60 €/ha: net benefit +43 €/ha at an attainable yield of 9.0 t/ha (drought class: Normal). Apply by 2024-05-23."
+        },
+        {
+          "kind": "fungicide",
+          "target": "powdery_mildew",
+          "priority": 1,
+          "confidence": 0.8,
+          "amount": null,
+          "window": [
+            "2024-05-20",
+            "2024-05-23"
+          ],
+          "decision": "treat",
+          "net_benefit_eur_ha": 47.55,
+          "yield_potential_t_ha": 9.0,
+          "limitations": [
+            "limit.rules_baseline",
+            "limit.loss_parameters_heuristic",
+            "limit.per_disease_economics",
+            "limit.expected_yield_assumption",
+            "limit.yield_potential_heuristic",
+            "limit.indicators_baseline",
+            "limit.economics_defaults",
+            "limit.replay_perfect_forecast"
+          ],
+          "text_en": "Fungicide application pays off. Disease: Powdery mildew; risk 59% (moderate); growth stage: Flowering (GS 61). Avoidable loss 108 €/ha vs. treatment cost 60 €/ha: net benefit +48 €/ha at an attainable yield of 9.0 t/ha (drought class: Normal). Apply by 2024-05-23."
+        }
+      ],
+      "data_sources": [
+        "open-meteo-era5",
+        "agroduet-gdd",
+        "agroduet-indicators",
+        "nostradamus-germany-dc-s2_l2a",
+        "agroduet-rules",
+        "agroduet-economics"
+      ],
+      "drought_effect_on_fungicide_decisions": [
+        {
+          "disease": "septoria_tritici",
+          "yield_factor": 1.0,
+          "net_with_drought_eur_ha": -52.1,
+          "net_without_drought_eur_ha": -52.1,
+          "decision_with_drought": "do_not_treat",
+          "decision_without_drought": "do_not_treat"
+        },
+        {
+          "disease": "yellow_rust",
+          "yield_factor": 1.0,
+          "net_with_drought_eur_ha": -57.68,
+          "net_without_drought_eur_ha": -57.68,
+          "decision_with_drought": "do_not_treat",
+          "decision_without_drought": "do_not_treat"
+        },
+        {
+          "disease": "brown_rust",
+          "yield_factor": 1.0,
+          "net_with_drought_eur_ha": 42.63,
+          "net_without_drought_eur_ha": 42.63,
+          "decision_with_drought": "treat",
+          "decision_without_drought": "treat"
+        },
+        {
+          "disease": "powdery_mildew",
+          "yield_factor": 1.0,
+          "net_with_drought_eur_ha": 47.55,
+          "net_without_drought_eur_ha": 47.55,
+          "decision_with_drought": "treat",
+          "decision_without_drought": "treat"
+        },
+        {
+          "disease": "fusarium_head_blight",
+          "yield_factor": 1.0,
+          "net_with_drought_eur_ha": -42.16,
+          "net_without_drought_eur_ha": -42.16,
+          "decision_with_drought": "do_not_treat",
+          "decision_without_drought": "do_not_treat"
+        }
+      ],
+      "checks": {
+        "passed": true,
+        "checks": {
+          "schema_round_trip": true,
+          "no_nan_or_inf": true,
+          "all_keys_in_all_catalogues": true,
+          "no_unresolved_placeholders": true,
+          "texts_translated": true,
+          "scores_within_0_1": true,
+          "has_recommendation": true
+        },
+        "detail": {
+          "non_finite": [],
+          "missing_keys": {},
+          "unresolved": [],
+          "untranslated": [],
+          "n_keys_checked": 43
+        },
+        "catalog_sizes": {
+          "en": 143,
+          "de": 143,
+          "lt": 143,
+          "el": 143
+        }
+      }
+    },
+    {
+      "field_id": "dlg-wb-01",
+      "date": "2024-04-25",
+      "file": "cards/dlg-wb-01_2024-04-25.json",
+      "texts_file": "cards/dlg-wb-01_2024-04-25.texts.json",
+      "runtime_s_4_languages": 2.39,
+      "ndvi_input": {
+        "origin": "cache",
+        "n_scenes": 63,
+        "n_valid": 48,
+        "last_scene": "2024-03-06",
+        "used_by_card": true
+      },
+      "mode": "replay",
+      "overall_level": "high",
+      "growth_stage": {
+        "zadoks": 45,
+        "label_key": "gs.booting",
+        "gdd_since_sowing": 1698.8
+      },
+      "drought": {
+        "cdi_class": "normal",
+        "spi_1": 0.78,
+        "spi_3": 1.4,
+        "soil_moisture_percentile": 56.5,
+        "ndvi_anomaly_z": null,
+        "water_deficit_mm": 34.4,
+        "outlook_7d": "worsening",
+        "source": "agroduet-indicators"
+      },
+      "diseases": [
+        {
+          "disease": "net_blotch",
+          "score": 0.28,
+          "level": "low",
+          "infection_events_14d": 0,
+          "forecast_scores": [
+            0.27,
+            0.199,
+            0.183
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "yellow_rust",
+          "score": 0.934,
+          "level": "high",
+          "infection_events_14d": 3,
+          "forecast_scores": [
+            0.911,
+            0.884,
+            0.805
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "brown_rust",
+          "score": 0.35,
+          "level": "moderate",
+          "infection_events_14d": 0,
+          "forecast_scores": [
+            0.35,
+            0.35,
+            0.311
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "powdery_mildew",
+          "score": 0.141,
+          "level": "low",
+          "infection_events_14d": 1,
+          "forecast_scores": [
+            0.124,
+            0.11,
+            0.096
+          ],
+          "source": "agroduet-rules"
+        }
+      ],
+      "recommendations": [
+        {
+          "kind": "fungicide",
+          "target": "yellow_rust",
+          "priority": 1,
+          "confidence": 0.8,
+          "amount": null,
+          "window": [
+            "2024-04-25",
+            "2024-04-28"
+          ],
+          "decision": "treat",
+          "net_benefit_eur_ha": 218.46,
+          "yield_potential_t_ha": 8.0,
+          "limitations": [
+            "limit.rules_baseline",
+            "limit.loss_parameters_heuristic",
+            "limit.per_disease_economics",
+            "limit.expected_yield_assumption",
+            "limit.yield_potential_heuristic",
+            "limit.indicators_baseline",
+            "limit.economics_defaults",
+            "limit.replay_perfect_forecast"
+          ],
+          "text_en": "Fungicide application pays off. Disease: Yellow (stripe) rust; risk 93% (high); growth stage: Booting (GS 45). Avoidable loss 278 €/ha vs. treatment cost 60 €/ha: net benefit +218 €/ha at an attainable yield of 8.0 t/ha (drought class: Normal). Apply by 2024-04-28."
+        }
+      ],
+      "data_sources": [
+        "open-meteo-era5",
+        "agroduet-gdd",
+        "agroduet-indicators",
+        "nostradamus-germany-dc-s2_l2a",
+        "agroduet-rules",
+        "agroduet-economics"
+      ],
+      "drought_effect_on_fungicide_decisions": [
+        {
+          "disease": "net_blotch",
+          "yield_factor": 1.0,
+          "net_with_drought_eur_ha": -39.98,
+          "net_without_drought_eur_ha": -39.98,
+          "decision_with_drought": "do_not_treat",
+          "decision_without_drought": "do_not_treat"
+        },
+        {
+          "disease": "yellow_rust",
+          "yield_factor": 1.0,
+          "net_with_drought_eur_ha": 218.46,
+          "net_without_drought_eur_ha": 218.46,
+          "decision_with_drought": "treat",
+          "decision_without_drought": "treat"
+        },
+        {
+          "disease": "brown_rust",
+          "yield_factor": 1.0,
+          "net_with_drought_eur_ha": -36.54,
+          "net_without_drought_eur_ha": -36.54,
+          "decision_with_drought": "do_not_treat",
+          "decision_without_drought": "do_not_treat"
+        },
+        {
+          "disease": "powdery_mildew",
+          "yield_factor": 1.0,
+          "net_with_drought_eur_ha": -54.92,
+          "net_without_drought_eur_ha": -54.92,
+          "decision_with_drought": "do_not_treat",
+          "decision_without_drought": "do_not_treat"
+        }
+      ],
+      "checks": {
+        "passed": true,
+        "checks": {
+          "schema_round_trip": true,
+          "no_nan_or_inf": true,
+          "all_keys_in_all_catalogues": true,
+          "no_unresolved_placeholders": true,
+          "texts_translated": true,
+          "scores_within_0_1": true,
+          "has_recommendation": true
+        },
+        "detail": {
+          "non_finite": [],
+          "missing_keys": {},
+          "unresolved": [],
+          "untranslated": [],
+          "n_keys_checked": 42
+        },
+        "catalog_sizes": {
+          "en": 143,
+          "de": 143,
+          "lt": 143,
+          "el": 143
+        }
+      }
+    },
+    {
+      "field_id": "dlg-ww-02-irr",
+      "date": "2018-06-20",
+      "file": "cards/dlg-ww-02-irr_2018-06-20.json",
+      "texts_file": "cards/dlg-ww-02-irr_2018-06-20.texts.json",
+      "runtime_s_4_languages": 0.86,
+      "ndvi_input": null,
+      "mode": "replay",
+      "overall_level": "high",
+      "growth_stage": {
+        "zadoks": 75,
+        "label_key": "gs.grain_fill",
+        "gdd_since_sowing": 2165.4
+      },
+      "drought": {
+        "cdi_class": "warning",
+        "spi_1": -1.92,
+        "spi_3": -1.21,
+        "soil_moisture_percentile": 9.8,
+        "ndvi_anomaly_z": null,
+        "water_deficit_mm": 135.6,
+        "outlook_7d": "stable",
+        "source": "agroduet-indicators"
+      },
+      "diseases": [
+        {
+          "disease": "septoria_tritici",
+          "score": 0.024,
+          "level": "low",
+          "infection_events_14d": 0,
+          "forecast_scores": [
+            0.016,
+            0.054,
+            0.085
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "yellow_rust",
+          "score": 0.0,
+          "level": "low",
+          "infection_events_14d": 0,
+          "forecast_scores": [
+            0.0,
+            0.024,
+            0.044
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "brown_rust",
+          "score": 0.131,
+          "level": "low",
+          "infection_events_14d": 0,
+          "forecast_scores": [
+            0.057,
+            0.085,
+            0.094
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "powdery_mildew",
+          "score": 0.363,
+          "level": "moderate",
+          "infection_events_14d": 2,
+          "forecast_scores": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "fusarium_head_blight",
+          "score": 0.0,
+          "level": "low",
+          "infection_events_14d": 0,
+          "forecast_scores": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source": "agroduet-rules"
+        }
+      ],
+      "recommendations": [
+        {
+          "kind": "scouting",
+          "target": "drought",
+          "priority": 3,
+          "confidence": 0.8,
+          "amount": null,
+          "window": [
+            "2018-06-20",
+            "2018-06-22"
+          ],
+          "decision": null,
+          "net_benefit_eur_ha": null,
+          "yield_potential_t_ha": null,
+          "limitations": [
+            "limit.indicators_baseline",
+            "limit.replay_reference_period",
+            "limitation.reanalysis_not_insitu",
+            "limitation.cdi_adapted_from_edo",
+            "limitation.ndvi_unavailable",
+            "limitation.wb_initial_fc",
+            "limit.replay_perfect_forecast"
+          ],
+          "text_en": "Drought class: Warning. Check the crop for drought symptoms (leaf rolling, wilting, early senescence) and record them in the scouting form."
+        },
+        {
+          "kind": "no_fungicide",
+          "target": "powdery_mildew",
+          "priority": 3,
+          "confidence": 0.8,
+          "amount": null,
+          "window": [
+            null,
+            null
+          ],
+          "decision": "do_not_treat",
+          "net_benefit_eur_ha": -42.33,
+          "yield_potential_t_ha": 9.5,
+          "limitations": [
+            "limit.rules_baseline",
+            "limit.loss_parameters_heuristic",
+            "limit.per_disease_economics",
+            "limit.expected_yield_assumption",
+            "limit.irrigated_no_drought_penalty",
+            "limit.irrigation_assumed_applied",
+            "limit.indicators_baseline",
+            "limit.replay_reference_period",
+            "limit.economics_defaults",
+            "limit.replay_perfect_forecast"
+          ],
+          "text_en": "No fungicide needed now. Disease closest to the treatment threshold: Powdery mildew, risk 36% (moderate); growth stage: Grain filling (GS 75). At an attainable yield of 9.5 t/ha (drought class: Warning) a treatment would not pay off: net benefit -42 €/ha."
+        }
+      ],
+      "data_sources": [
+        "open-meteo-era5",
+        "agroduet-gdd",
+        "agroduet-indicators",
+        "agroduet-rules",
+        "agroduet-economics"
+      ],
+      "drought_effect_on_fungicide_decisions": [],
+      "checks": {
+        "passed": true,
+        "checks": {
+          "schema_round_trip": true,
+          "no_nan_or_inf": true,
+          "all_keys_in_all_catalogues": true,
+          "no_unresolved_placeholders": true,
+          "texts_translated": true,
+          "scores_within_0_1": true,
+          "has_recommendation": true
+        },
+        "detail": {
+          "non_finite": [],
+          "missing_keys": {},
+          "unresolved": [],
+          "untranslated": [],
+          "n_keys_checked": 49
+        },
+        "catalog_sizes": {
+          "en": 143,
+          "de": 143,
+          "lt": 143,
+          "el": 143
+        }
+      }
+    },
+    {
+      "field_id": "ach-wb-01",
+      "date": "2025-02-20",
+      "file": "cards/ach-wb-01_2025-02-20.json",
+      "texts_file": "cards/ach-wb-01_2025-02-20.texts.json",
+      "runtime_s_4_languages": 2.23,
+      "ndvi_input": null,
+      "mode": "replay",
+      "overall_level": "low",
+      "growth_stage": {
+        "zadoks": 25,
+        "label_key": "gs.tillering",
+        "gdd_since_sowing": 1401.7
+      },
+      "drought": {
+        "cdi_class": "normal",
+        "spi_1": -0.09,
+        "spi_3": -0.78,
+        "soil_moisture_percentile": 32.4,
+        "ndvi_anomaly_z": null,
+        "water_deficit_mm": 64.9,
+        "outlook_7d": "worsening",
+        "source": "agroduet-indicators"
+      },
+      "diseases": [
+        {
+          "disease": "net_blotch",
+          "score": 0.313,
+          "level": "low",
+          "infection_events_14d": 1,
+          "forecast_scores": [
+            0.307,
+            0.303,
+            0.287
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "yellow_rust",
+          "score": 0.0,
+          "level": "low",
+          "infection_events_14d": 0,
+          "forecast_scores": [
+            0.019,
+            0.058,
+            0.058
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "brown_rust",
+          "score": 0.143,
+          "level": "low",
+          "infection_events_14d": 2,
+          "forecast_scores": [
+            0.144,
+            0.153,
+            0.144
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "powdery_mildew",
+          "score": 0.338,
+          "level": "low",
+          "infection_events_14d": 1,
+          "forecast_scores": [
+            0.323,
+            0.3,
+            0.264
+          ],
+          "source": "agroduet-rules"
+        }
+      ],
+      "recommendations": [
+        {
+          "kind": "no_fungicide",
+          "target": "powdery_mildew",
+          "priority": 3,
+          "confidence": 0.8,
+          "amount": null,
+          "window": [
+            null,
+            null
+          ],
+          "decision": "do_not_treat",
+          "net_benefit_eur_ha": -58.13,
+          "yield_potential_t_ha": 2.8,
+          "limitations": [
+            "limit.rules_baseline",
+            "limit.loss_parameters_heuristic",
+            "limit.per_disease_economics",
+            "limit.expected_yield_assumption",
+            "limit.yield_potential_heuristic",
+            "limit.indicators_baseline",
+            "limit.economics_defaults",
+            "limit.replay_perfect_forecast",
+            "limit.phenology_not_validated_site"
+          ],
+          "text_en": "No fungicide needed now. Disease closest to the treatment threshold: Powdery mildew, risk 34% (low); growth stage: Tillering (GS 25). At an attainable yield of 2.8 t/ha (drought class: Normal) a treatment would not pay off: net benefit -58 €/ha."
+        }
+      ],
+      "data_sources": [
+        "open-meteo-era5",
+        "agroduet-gdd",
+        "agroduet-indicators",
+        "agroduet-rules",
+        "agroduet-economics"
+      ],
+      "drought_effect_on_fungicide_decisions": [
+        {
+          "disease": "net_blotch",
+          "yield_factor": 1.0,
+          "net_with_drought_eur_ha": -58.39,
+          "net_without_drought_eur_ha": -58.39,
+          "decision_with_drought": "do_not_treat",
+          "decision_without_drought": "do_not_treat"
+        },
+        {
+          "disease": "yellow_rust",
+          "yield_factor": 1.0,
+          "net_with_drought_eur_ha": -60.0,
+          "net_without_drought_eur_ha": -60.0,
+          "decision_with_drought": "do_not_treat",
+          "decision_without_drought": "do_not_treat"
+        },
+        {
+          "disease": "brown_rust",
+          "yield_factor": 1.0,
+          "net_with_drought_eur_ha": -59.75,
+          "net_without_drought_eur_ha": -59.75,
+          "decision_with_drought": "do_not_treat",
+          "decision_without_drought": "do_not_treat"
+        },
+        {
+          "disease": "powdery_mildew",
+          "yield_factor": 1.0,
+          "net_with_drought_eur_ha": -58.13,
+          "net_without_drought_eur_ha": -58.13,
+          "decision_with_drought": "do_not_treat",
+          "decision_without_drought": "do_not_treat"
+        }
+      ],
+      "checks": {
+        "passed": true,
+        "checks": {
+          "schema_round_trip": true,
+          "no_nan_or_inf": true,
+          "all_keys_in_all_catalogues": true,
+          "no_unresolved_placeholders": true,
+          "texts_translated": true,
+          "scores_within_0_1": true,
+          "has_recommendation": true
+        },
+        "detail": {
+          "non_finite": [],
+          "missing_keys": {},
+          "unresolved": [],
+          "untranslated": [],
+          "n_keys_checked": 41
+        },
+        "catalog_sizes": {
+          "en": 143,
+          "de": 143,
+          "lt": 143,
+          "el": 143
+        }
+      }
+    },
+    {
+      "field_id": "dlg-ww-02-irr",
+      "date": "2018-06-21",
+      "file": "cards/dlg-ww-02-irr_2018-06-21.json",
+      "texts_file": "cards/dlg-ww-02-irr_2018-06-21.texts.json",
+      "runtime_s_4_languages": 1.11,
+      "ndvi_input": null,
+      "mode": "replay",
+      "overall_level": "high",
+      "growth_stage": {
+        "zadoks": 77,
+        "label_key": "gs.grain_fill",
+        "gdd_since_sowing": 2183.4
+      },
+      "drought": {
+        "cdi_class": "warning",
+        "spi_1": -1.88,
+        "spi_3": -1.19,
+        "soil_moisture_percentile": 9.3,
+        "ndvi_anomaly_z": null,
+        "water_deficit_mm": 140.2,
+        "outlook_7d": "stable",
+        "source": "agroduet-indicators"
+      },
+      "diseases": [
+        {
+          "disease": "septoria_tritici",
+          "score": 0.016,
+          "level": "low",
+          "infection_events_14d": 0,
+          "forecast_scores": [
+            0.054,
+            0.085,
+            0.122
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "yellow_rust",
+          "score": 0.0,
+          "level": "low",
+          "infection_events_14d": 0,
+          "forecast_scores": [
+            0.024,
+            0.044,
+            0.044
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "brown_rust",
+          "score": 0.057,
+          "level": "low",
+          "infection_events_14d": 0,
+          "forecast_scores": [
+            0.085,
+            0.094,
+            0.119
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "powdery_mildew",
+          "score": 0.0,
+          "level": "low",
+          "infection_events_14d": 2,
+          "forecast_scores": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "fusarium_head_blight",
+          "score": 0.0,
+          "level": "low",
+          "infection_events_14d": 0,
+          "forecast_scores": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source": "agroduet-rules"
+        }
+      ],
+      "recommendations": [
+        {
+          "kind": "irrigation",
+          "target": "root_zone",
+          "priority": 1,
+          "confidence": 0.8,
+          "amount": 30.0,
+          "window": [
+            "2018-06-21",
+            "2018-06-23"
+          ],
+          "decision": null,
+          "net_benefit_eur_ha": null,
+          "yield_potential_t_ha": null,
+          "limitations": [
+            "limit.irrigation_rule_heuristic",
+            "limit.irrigation_assumed_applied",
+            "limit.indicators_baseline",
+            "limit.replay_reference_period",
+            "limitation.reanalysis_not_insitu",
+            "limitation.cdi_adapted_from_edo",
+            "limitation.ndvi_unavailable",
+            "limitation.wb_initial_fc",
+            "limit.replay_perfect_forecast"
+          ],
+          "text_en": "Irrigate about 30 mm now (one application); start by 2018-06-23. The root-zone water deficit (140 mm) exceeds the readily available water (138 mm of 250 mm total available water), and only 7.2 mm of rain is forecast for the next 3 days. Refilling the root zone needs about 90 mm in total; AgroDuet checks again after 3 days."
+        },
+        {
+          "kind": "scouting",
+          "target": "drought",
+          "priority": 3,
+          "confidence": 0.8,
+          "amount": null,
+          "window": [
+            "2018-06-21",
+            "2018-06-23"
+          ],
+          "decision": null,
+          "net_benefit_eur_ha": null,
+          "yield_potential_t_ha": null,
+          "limitations": [
+            "limit.indicators_baseline",
+            "limit.replay_reference_period",
+            "limitation.reanalysis_not_insitu",
+            "limitation.cdi_adapted_from_edo",
+            "limitation.ndvi_unavailable",
+            "limitation.wb_initial_fc",
+            "limit.replay_perfect_forecast"
+          ],
+          "text_en": "Drought class: Warning. Check the crop for drought symptoms (leaf rolling, wilting, early senescence) and record them in the scouting form."
+        },
+        {
+          "kind": "no_fungicide",
+          "target": "brown_rust",
+          "priority": 3,
+          "confidence": 0.8,
+          "amount": null,
+          "window": [
+            null,
+            null
+          ],
+          "decision": "do_not_treat",
+          "net_benefit_eur_ha": -59.77,
+          "yield_potential_t_ha": 8.312,
+          "limitations": [
+            "limit.rules_baseline",
+            "limit.loss_parameters_heuristic",
+            "limit.per_disease_economics",
+            "limit.expected_yield_assumption",
+            "limit.irrigated_water_stress",
+            "limit.yield_potential_heuristic",
+            "limit.irrigation_assumed_applied",
+            "limit.indicators_baseline",
+            "limit.replay_reference_period",
+            "limit.economics_defaults",
+            "limit.replay_perfect_forecast"
+          ],
+          "text_en": "No fungicide needed now. Disease closest to the treatment threshold: Brown (leaf) rust, risk 6% (low); growth stage: Grain filling (GS 77). At an attainable yield of 8.3 t/ha (drought class: Warning) a treatment would not pay off: net benefit -60 €/ha."
+        }
+      ],
+      "data_sources": [
+        "open-meteo-era5",
+        "agroduet-gdd",
+        "agroduet-indicators",
+        "agroduet-rules",
+        "agroduet-economics"
+      ],
+      "drought_effect_on_fungicide_decisions": [],
+      "checks": {
+        "passed": true,
+        "checks": {
+          "schema_round_trip": true,
+          "no_nan_or_inf": true,
+          "all_keys_in_all_catalogues": true,
+          "no_unresolved_placeholders": true,
+          "texts_translated": true,
+          "scores_within_0_1": true,
+          "has_recommendation": true
+        },
+        "detail": {
+          "non_finite": [],
+          "missing_keys": {},
+          "unresolved": [],
+          "untranslated": [],
+          "n_keys_checked": 57
+        },
+        "catalog_sizes": {
+          "en": 143,
+          "de": 143,
+          "lt": 143,
+          "el": 143
+        }
+      }
+    },
+    {
+      "field_id": "dlg-ww-01",
+      "date": "2003-06-09",
+      "file": "cards/dlg-ww-01_2003-06-09.json",
+      "texts_file": "cards/dlg-ww-01_2003-06-09.texts.json",
+      "runtime_s_4_languages": 0.99,
+      "ndvi_input": null,
+      "mode": "replay",
+      "overall_level": "high",
+      "growth_stage": {
+        "zadoks": 67,
+        "label_key": "gs.flowering",
+        "gdd_since_sowing": 1544.7
+      },
+      "drought": {
+        "cdi_class": "warning",
+        "spi_1": -0.44,
+        "spi_3": -1.35,
+        "soil_moisture_percentile": 9.2,
+        "ndvi_anomaly_z": null,
+        "water_deficit_mm": 181.0,
+        "outlook_7d": "worsening",
+        "source": "agroduet-indicators"
+      },
+      "diseases": [
+        {
+          "disease": "septoria_tritici",
+          "score": 0.173,
+          "level": "low",
+          "infection_events_14d": 0,
+          "forecast_scores": [
+            0.176,
+            0.237,
+            0.223
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "yellow_rust",
+          "score": 0.0,
+          "level": "low",
+          "infection_events_14d": 0,
+          "forecast_scores": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "brown_rust",
+          "score": 0.62,
+          "level": "moderate",
+          "infection_events_14d": 2,
+          "forecast_scores": [
+            0.595,
+            0.591,
+            0.519
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "powdery_mildew",
+          "score": 0.338,
+          "level": "low",
+          "infection_events_14d": 2,
+          "forecast_scores": [
+            0.33,
+            0.335,
+            0.327
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "fusarium_head_blight",
+          "score": 0.256,
+          "level": "low",
+          "infection_events_14d": 0,
+          "forecast_scores": [
+            0.257,
+            0.283,
+            0.129
+          ],
+          "source": "agroduet-rules"
+        }
+      ],
+      "recommendations": [
+        {
+          "kind": "scouting",
+          "target": "brown_rust",
+          "priority": 2,
+          "confidence": 0.8,
+          "amount": null,
+          "window": [
+            "2003-06-09",
+            "2003-06-11"
+          ],
+          "decision": "borderline",
+          "net_benefit_eur_ha": 5.36,
+          "yield_potential_t_ha": 7.65,
+          "limitations": [
+            "limit.rules_baseline",
+            "limit.loss_parameters_heuristic",
+            "limit.per_disease_economics",
+            "limit.expected_yield_assumption",
+            "limit.yield_potential_heuristic",
+            "limit.indicators_baseline",
+            "limit.replay_reference_period",
+            "limit.economics_defaults",
+            "limit.replay_perfect_forecast"
+          ],
+          "text_en": "Borderline case – scout before deciding. Disease: Brown (leaf) rust; risk 62% (moderate). The net benefit of a treatment (+5 €/ha) is within 10 €/ha of break-even. Check the crop for symptoms by 2003-06-11."
+        },
+        {
+          "kind": "scouting",
+          "target": "drought",
+          "priority": 3,
+          "confidence": 0.8,
+          "amount": null,
+          "window": [
+            "2003-06-09",
+            "2003-06-11"
+          ],
+          "decision": null,
+          "net_benefit_eur_ha": null,
+          "yield_potential_t_ha": null,
+          "limitations": [
+            "limit.indicators_baseline",
+            "limit.replay_reference_period",
+            "limitation.reanalysis_not_insitu",
+            "limitation.cdi_adapted_from_edo",
+            "limitation.ndvi_unavailable",
+            "limitation.wb_initial_fc",
+            "limit.replay_perfect_forecast"
+          ],
+          "text_en": "Drought class: Warning. Check the crop for drought symptoms (leaf rolling, wilting, early senescence) and record them in the scouting form."
+        }
+      ],
+      "data_sources": [
+        "open-meteo-era5",
+        "agroduet-gdd",
+        "agroduet-indicators",
+        "agroduet-rules",
+        "agroduet-economics"
+      ],
+      "drought_effect_on_fungicide_decisions": [
+        {
+          "disease": "septoria_tritici",
+          "yield_factor": 0.85,
+          "net_with_drought_eur_ha": -51.52,
+          "net_without_drought_eur_ha": -50.02,
+          "decision_with_drought": "do_not_treat",
+          "decision_without_drought": "do_not_treat"
+        },
+        {
+          "disease": "yellow_rust",
+          "yield_factor": 0.85,
+          "net_with_drought_eur_ha": -60.0,
+          "net_without_drought_eur_ha": -60.0,
+          "decision_with_drought": "do_not_treat",
+          "decision_without_drought": "do_not_treat"
+        },
+        {
+          "disease": "brown_rust",
+          "yield_factor": 0.85,
+          "net_with_drought_eur_ha": 5.36,
+          "net_without_drought_eur_ha": 16.89,
+          "decision_with_drought": "borderline",
+          "decision_without_drought": "treat"
+        },
+        {
+          "disease": "powdery_mildew",
+          "yield_factor": 0.85,
+          "net_with_drought_eur_ha": -34.1,
+          "net_without_drought_eur_ha": -29.53,
+          "decision_with_drought": "do_not_treat",
+          "decision_without_drought": "do_not_treat"
+        },
+        {
+          "disease": "fusarium_head_blight",
+          "yield_factor": 0.85,
+          "net_with_drought_eur_ha": -37.89,
+          "net_without_drought_eur_ha": -33.99,
+          "decision_with_drought": "do_not_treat",
+          "decision_without_drought": "do_not_treat"
+        }
+      ],
+      "checks": {
+        "passed": true,
+        "checks": {
+          "schema_round_trip": true,
+          "no_nan_or_inf": true,
+          "all_keys_in_all_catalogues": true,
+          "no_unresolved_placeholders": true,
+          "texts_translated": true,
+          "scores_within_0_1": true,
+          "has_recommendation": true
+        },
+        "detail": {
+          "non_finite": [],
+          "missing_keys": {},
+          "unresolved": [],
+          "untranslated": [],
+          "n_keys_checked": 48
+        },
+        "catalog_sizes": {
+          "en": 143,
+          "de": 143,
+          "lt": 143,
+          "el": 143
+        }
+      }
+    },
+    {
+      "field_id": "dlg-ww-01",
+      "date": "2026-11-30",
+      "file": "cards/dlg-ww-01_2026-11-30.json",
+      "texts_file": "cards/dlg-ww-01_2026-11-30.texts.json",
+      "runtime_s_4_languages": 3.07,
+      "ndvi_input": {
+        "origin": "cache",
+        "n_scenes": 79,
+        "n_valid": 64,
+        "last_scene": "2024-12-31",
+        "used_by_card": false
+      },
+      "mode": "live",
+      "overall_level": "moderate",
+      "growth_stage": {
+        "zadoks": 11,
+        "label_key": "gs.emergence",
+        "gdd_since_sowing": 380.0
+      },
+      "drought": {
+        "cdi_class": "warning",
+        "spi_1": 0.02,
+        "spi_3": -0.57,
+        "soil_moisture_percentile": 9.0,
+        "ndvi_anomaly_z": null,
+        "water_deficit_mm": 1.7,
+        "outlook_7d": "stable",
+        "source": "agroduet-indicators"
+      },
+      "diseases": [
+        {
+          "disease": "septoria_tritici",
+          "score": 0.051,
+          "level": "low",
+          "infection_events_14d": 1,
+          "forecast_scores": [
+            0.047,
+            0.043,
+            0.039
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "yellow_rust",
+          "score": 0.061,
+          "level": "low",
+          "infection_events_14d": 1,
+          "forecast_scores": [
+            0.054,
+            0.047,
+            0.08
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "brown_rust",
+          "score": 0.0,
+          "level": "low",
+          "infection_events_14d": 0,
+          "forecast_scores": [
+            0.0,
+            0.0,
+            0.016
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "powdery_mildew",
+          "score": 0.0,
+          "level": "low",
+          "infection_events_14d": 0,
+          "forecast_scores": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source": "agroduet-rules"
+        },
+        {
+          "disease": "fusarium_head_blight",
+          "score": 0.0,
+          "level": "low",
+          "infection_events_14d": 0,
+          "forecast_scores": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source": "agroduet-rules"
+        }
+      ],
+      "recommendations": [
+        {
+          "kind": "no_fungicide",
+          "target": "yellow_rust",
+          "priority": 3,
+          "confidence": 0.8,
+          "amount": null,
+          "window": [
+            null,
+            null
+          ],
+          "decision": "do_not_treat",
+          "net_benefit_eur_ha": -59.89,
+          "yield_potential_t_ha": 8.55,
+          "limitations": [
+            "limit.rules_baseline",
+            "limit.loss_parameters_heuristic",
+            "limit.per_disease_economics",
+            "limit.expected_yield_assumption",
+            "limit.yield_potential_heuristic",
+            "limit.indicators_baseline",
+            "limitation.data_lag",
+            "limit.economics_defaults"
+          ],
+          "text_en": "No fungicide needed now. Disease closest to the treatment threshold: Yellow (stripe) rust, risk 6% (low); growth stage: Emergence and leaf development (GS 11). At an attainable yield of 8.6 t/ha (drought class: Warning) a treatment would not pay off: net benefit -60 €/ha."
+        }
+      ],
+      "data_sources": [
+        "open-meteo-era5",
+        "agroduet-gdd",
+        "agroduet-indicators",
+        "agroduet-rules",
+        "agroduet-economics"
+      ],
+      "drought_effect_on_fungicide_decisions": [
+        {
+          "disease": "septoria_tritici",
+          "yield_factor": 0.95,
+          "net_with_drought_eur_ha": -59.92,
+          "net_without_drought_eur_ha": -59.92,
+          "decision_with_drought": "do_not_treat",
+          "decision_without_drought": "do_not_treat"
+        },
+        {
+          "disease": "yellow_rust",
+          "yield_factor": 0.95,
+          "net_with_drought_eur_ha": -59.89,
+          "net_without_drought_eur_ha": -59.89,
+          "decision_with_drought": "do_not_treat",
+          "decision_without_drought": "do_not_treat"
+        },
+        {
+          "disease": "brown_rust",
+          "yield_factor": 0.95,
+          "net_with_drought_eur_ha": -60.0,
+          "net_without_drought_eur_ha": -60.0,
+          "decision_with_drought": "do_not_treat",
+          "decision_without_drought": "do_not_treat"
+        },
+        {
+          "disease": "powdery_mildew",
+          "yield_factor": 0.95,
+          "net_with_drought_eur_ha": -60.0,
+          "net_without_drought_eur_ha": -60.0,
+          "decision_with_drought": "do_not_treat",
+          "decision_without_drought": "do_not_treat"
+        },
+        {
+          "disease": "fusarium_head_blight",
+          "yield_factor": 0.95,
+          "net_with_drought_eur_ha": -60.0,
+          "net_without_drought_eur_ha": -60.0,
+          "decision_with_drought": "do_not_treat",
+          "decision_without_drought": "do_not_treat"
+        }
+      ],
+      "checks": {
+        "passed": true,
+        "checks": {
+          "schema_round_trip": true,
+          "no_nan_or_inf": true,
+          "all_keys_in_all_catalogues": true,
+          "no_unresolved_placeholders": true,
+          "texts_translated": true,
+          "scores_within_0_1": true,
+          "has_recommendation": true
+        },
+        "detail": {
+          "non_finite": [],
+          "missing_keys": {},
+          "unresolved": [],
+          "untranslated": [],
+          "n_keys_checked": 41
+        },
+        "catalog_sizes": {
+          "en": 143,
+          "de": 143,
+          "lt": 143,
+          "el": 143
+        }
+      }
+    }
+  ]
+}

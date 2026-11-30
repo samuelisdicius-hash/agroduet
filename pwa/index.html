@@ -1,0 +1,48 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>AgroDuet</title>
+  <meta name="description" content="AgroDuet: one field-level risk card that fuses drought early warning and cereal disease risk (lab prototype, TRL 4).">
+  <meta name="theme-color" content="#1f5f3a">
+  <meta name="agroduet-api-base" content="/api/v1">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip.main">Skip to main content</a>
+  <header class="app-header">
+    <div class="header-row">
+      <a class="brand" href="#/">
+        <img src="icons/icon.svg" alt="" width="32" height="32">
+        <span class="brand-name">AgroDuet</span>
+      </a>
+      <div class="header-status">
+        <span id="net-status" class="chip chip-status" role="status" data-testid="net-status"></span>
+        <a id="outbox-chip" class="chip chip-outbox" href="#/scout" data-icon="send" data-testid="outbox-chip" hidden><span id="outbox-count" data-testid="outbox-count">0</span></a>
+      </div>
+    </div>
+    <nav class="main-nav" aria-label="Main" data-i18n-attr="aria-label:nav.label">
+      <a href="#/" data-nav="fields" data-icon="list"><span data-i18n="nav.fields">Fields</span></a>
+      <a href="#/scout" data-nav="scout" data-icon="scouting"><span data-i18n="nav.scout">Scout</span></a>
+      <a href="#/settings" data-nav="settings" data-icon="sliders"><span data-i18n="nav.settings">Settings</span></a>
+    </nav>
+  </header>
+  <div id="banners" class="banners" aria-live="polite"></div>
+  <main id="main" tabindex="-1">
+    <p class="loading">Loading…</p>
+    <noscript><p>AgroDuet needs JavaScript.</p></noscript>
+  </main>
+  <dialog id="why-dialog" class="drawer" aria-labelledby="why-title" data-testid="why-dialog"></dialog>
+  <footer class="app-footer">
+    <p data-i18n="footer.text">AgroDuet lab prototype v0.1 (TRL 4) - Synergius Lab - Apache-2.0</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,2149 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AgroDuet API",
+    "summary": "Explainable drought x cereal-disease decision support (lab prototype, TRL 4)",
+    "description": "Fuses drought early warning (NOSTRADAMUS M1 CDI when available, AgroDuet indicators until then) and cereal disease risk (NOSTRADAMUS M4 when available, transparent AgroDuet rules until then) into one field risk card with economically optimised, explainable actions. Heuristic parameters are labelled as such in every explanation.",
+    "license": {
+      "name": "Apache-2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "Liveness check",
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sites": {
+      "get": {
+        "tags": [
+          "fields"
+        ],
+        "summary": "Demonstration sites",
+        "operationId": "list_sites_api_v1_sites_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Site"
+                  },
+                  "type": "array",
+                  "title": "Response List Sites Api V1 Sites Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/fields": {
+      "get": {
+        "tags": [
+          "fields"
+        ],
+        "summary": "Demo fields as a GeoJSON FeatureCollection",
+        "operationId": "list_fields_api_v1_fields_get",
+        "responses": {
+          "200": {
+            "description": "FeatureCollection; properties = FieldParcel without geometry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response List Fields Api V1 Fields Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/fields/{field_id}/riskcard": {
+      "get": {
+        "tags": [
+          "decision support"
+        ],
+        "summary": "Field risk card (drought x disease x economics) with rendered explanations",
+        "operationId": "get_riskcard_api_v1_fields__field_id__riskcard_get",
+        "parameters": [
+          {
+            "name": "field_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Field Id"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "YYYY-MM-DD; default today. Past dates run in replay mode (observed weather as proxy forecast).",
+              "title": "Date"
+            },
+            "description": "YYYY-MM-DD; default today. Past dates run in replay mode (observed weather as proxy forecast)."
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 16,
+              "description": "en, de, lt or el (others fall back to en)",
+              "default": "en",
+              "title": "Lang"
+            },
+            "description": "en, de, lt or el (others fall back to en)"
+          },
+          {
+            "name": "price_eur_t",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 10000,
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Grain price override, EUR/t",
+              "title": "Price Eur T"
+            },
+            "description": "Grain price override, EUR/t"
+          },
+          {
+            "name": "treatment_cost_eur_ha",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 10000,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Fungicide + application cost, EUR/ha",
+              "title": "Treatment Cost Eur Ha"
+            },
+            "description": "Fungicide + application cost, EUR/ha"
+          },
+          {
+            "name": "efficacy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Share of the loss a spray avoids",
+              "title": "Efficacy"
+            },
+            "description": "Share of the loss a spray avoids"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RiskCard"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown field_id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Input data (e.g. the weather history) could not be loaded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/fields/{field_id}/timeseries": {
+      "get": {
+        "tags": [
+          "decision support"
+        ],
+        "summary": "Daily SPI-3, soil-moisture percentile, Zadoks stage and disease scores",
+        "operationId": "get_timeseries_api_v1_fields__field_id__timeseries_get",
+        "parameters": [
+          {
+            "name": "field_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Field Id"
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "YYYY-MM-DD; default end - 120 days",
+              "title": "Start"
+            },
+            "description": "YYYY-MM-DD; default end - 120 days"
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "YYYY-MM-DD; default today",
+              "title": "End"
+            },
+            "description": "YYYY-MM-DD; default today"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Timeseries Api V1 Fields  Field Id  Timeseries Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown field_id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Input data (e.g. the weather history) could not be loaded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/edge/events": {
+      "post": {
+        "tags": [
+          "edge"
+        ],
+        "summary": "Upload edge sensor events (idempotent on event_id; at-least-once safe)",
+        "operationId": "post_edge_events_api_v1_edge_events_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/EdgeEvent"
+                },
+                "type": "array",
+                "title": "Events"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EdgeIngestResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid bearer token (AGRODUET_EDGE_TOKEN)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No AGRODUET_EDGE_TOKEN configured: endpoint closed (lab opt-out AGRODUET_EDGE_AUTH=off)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Body declared as gzip (Content-Encoding) but not valid gzip",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body larger than 16 MB (or too many items)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/edge/alerts": {
+      "post": {
+        "tags": [
+          "edge"
+        ],
+        "summary": "Upload alerts raised locally on an edge node (idempotent on alert_id)",
+        "operationId": "post_edge_alerts_api_v1_edge_alerts_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/EdgeAlert"
+                },
+                "title": "Alerts"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EdgeIngestResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid bearer token (AGRODUET_EDGE_TOKEN)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No AGRODUET_EDGE_TOKEN configured: endpoint closed (lab opt-out AGRODUET_EDGE_AUTH=off)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Body declared as gzip (Content-Encoding) but not valid gzip",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body larger than 16 MB (or too many items)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "edge"
+        ],
+        "summary": "Edge alerts, newest first",
+        "operationId": "get_edge_alerts_api_v1_edge_alerts_get",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 128
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Device Id"
+            }
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "ISO 8601 timestamp (UTC if naive)",
+              "title": "Since"
+            },
+            "description": "ISO 8601 timestamp (UTC if naive)"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 5000,
+              "minimum": 1,
+              "default": 200,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EdgeAlert"
+                  },
+                  "title": "Response Get Edge Alerts Api V1 Edge Alerts Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/observations": {
+      "post": {
+        "tags": [
+          "scouting"
+        ],
+        "summary": "Store a scouting observation (idempotent on client_id)",
+        "operationId": "post_observation_api_v1_observations_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Observation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObservationResult"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown field_id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this client (AGRODUET_RATE_LIMIT_PER_MIN)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Body declared as gzip (Content-Encoding) but not valid gzip",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request body larger than 16 MB (or too many items)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "scouting"
+        ],
+        "summary": "Scouting observations, newest first (bearer token: they may contain GPS positions and notes)",
+        "operationId": "get_observations_api_v1_observations_get",
+        "parameters": [
+          {
+            "name": "field_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 128
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Field Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 5000,
+              "minimum": 1,
+              "default": 500,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Observation"
+                  },
+                  "title": "Response Get Observations Api V1 Observations Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid bearer token (AGRODUET_EDGE_TOKEN)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No AGRODUET_EDGE_TOKEN configured: endpoint closed (lab opt-out AGRODUET_EDGE_AUTH=off)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/datasources": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "Provenance of all data sources and models (transparency)",
+        "operationId": "get_datasources_api_v1_datasources_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DataSourceRef"
+                  },
+                  "type": "array",
+                  "title": "Response Get Datasources Api V1 Datasources Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/eo/scenes": {
+      "get": {
+        "tags": [
+          "earth observation"
+        ],
+        "summary": "Sentinel-2 scenes covering a field, discovered in the NOSTRADAMUS Data Cube STAC",
+        "operationId": "get_eo_scenes_api_v1_eo_scenes_get",
+        "parameters": [
+          {
+            "name": "field_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Field Id"
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "YYYY-MM-DD; default end - 365 days",
+              "title": "Start"
+            },
+            "description": "YYYY-MM-DD; default end - 365 days"
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "YYYY-MM-DD; default today",
+              "title": "End"
+            },
+            "description": "YYYY-MM-DD; default today"
+          },
+          {
+            "name": "collection",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.\\-]{1,64}$",
+              "default": "s2_l2a",
+              "title": "Collection"
+            }
+          },
+          {
+            "name": "max_cloud",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 100,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Cloud"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "title": "Response Get Eo Scenes Api V1 Eo Scenes Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown field_id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "NOSTRADAMUS Data Cube STAC not reachable, or offline without a cached answer",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EoErrorDetail"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests from this client (AGRODUET_RATE_LIMIT_PER_MIN)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/i18n/{lang}": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "Engine label catalogue (EN fallback merged in)",
+        "operationId": "get_i18n_api_v1_i18n__lang__get",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Lang"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get I18N Api V1 I18N  Lang  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "DataSourceRef": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "license": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "License"
+          },
+          "retrieved_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retrieved At"
+          },
+          "freshness_hours": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Freshness Hours"
+          },
+          "nostradamus_component": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nostradamus Component"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "provider"
+        ],
+        "title": "DataSourceRef",
+        "description": "Provenance record shown to the user (transparency / Trustworthy AI)."
+      },
+      "DiseaseRisk": {
+        "properties": {
+          "disease": {
+            "type": "string",
+            "enum": [
+              "septoria_tritici",
+              "yellow_rust",
+              "brown_rust",
+              "powdery_mildew",
+              "fusarium_head_blight",
+              "net_blotch"
+            ],
+            "title": "Disease"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Score"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "low",
+              "moderate",
+              "high"
+            ],
+            "title": "Level"
+          },
+          "infection_events_14d": {
+            "type": "integer",
+            "title": "Infection Events 14D",
+            "default": 0
+          },
+          "forecast_scores": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Forecast Scores",
+            "default": []
+          },
+          "drivers": {
+            "items": {
+              "$ref": "#/components/schemas/Driver"
+            },
+            "type": "array",
+            "title": "Drivers",
+            "default": []
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "agroduet-rules",
+              "agroduet-gdd",
+              "agroduet-indicators",
+              "nostradamus-m1",
+              "nostradamus-m4",
+              "nostradamus-datacube",
+              "nostradamus-ioto",
+              "external"
+            ],
+            "title": "Source",
+            "default": "agroduet-rules"
+          }
+        },
+        "type": "object",
+        "required": [
+          "disease",
+          "date",
+          "score",
+          "level"
+        ],
+        "title": "DiseaseRisk"
+      },
+      "Driver": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit",
+            "default": ""
+          },
+          "weight": {
+            "type": "number",
+            "title": "Weight",
+            "default": 0.0
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "agroduet-rules",
+              "agroduet-gdd",
+              "agroduet-indicators",
+              "nostradamus-m1",
+              "nostradamus-m4",
+              "nostradamus-datacube",
+              "nostradamus-ioto",
+              "external"
+            ],
+            "title": "Source",
+            "default": "agroduet-rules"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "value"
+        ],
+        "title": "Driver",
+        "description": "One explanatory factor behind a score (explainability)."
+      },
+      "DroughtStatus": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "cdi_class": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "watch",
+              "warning",
+              "alert",
+              "partial_recovery",
+              "recovery"
+            ],
+            "title": "Cdi Class"
+          },
+          "spi_1": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Spi 1"
+          },
+          "spi_3": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Spi 3"
+          },
+          "soil_moisture_percentile": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Soil Moisture Percentile"
+          },
+          "ndvi_anomaly_z": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ndvi Anomaly Z"
+          },
+          "water_deficit_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Water Deficit Mm"
+          },
+          "outlook_7d": {
+            "type": "string",
+            "enum": [
+              "improving",
+              "stable",
+              "worsening"
+            ],
+            "title": "Outlook 7D",
+            "default": "stable"
+          },
+          "drivers": {
+            "items": {
+              "$ref": "#/components/schemas/Driver"
+            },
+            "type": "array",
+            "title": "Drivers",
+            "default": []
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "agroduet-rules",
+              "agroduet-gdd",
+              "agroduet-indicators",
+              "nostradamus-m1",
+              "nostradamus-m4",
+              "nostradamus-datacube",
+              "nostradamus-ioto",
+              "external"
+            ],
+            "title": "Source",
+            "default": "agroduet-indicators"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "cdi_class"
+        ],
+        "title": "DroughtStatus"
+      },
+      "EconomicAssessment": {
+        "properties": {
+          "yield_potential_t_ha": {
+            "type": "number",
+            "title": "Yield Potential T Ha"
+          },
+          "expected_loss_t_ha": {
+            "type": "number",
+            "title": "Expected Loss T Ha"
+          },
+          "avoidable_loss_eur_ha": {
+            "type": "number",
+            "title": "Avoidable Loss Eur Ha"
+          },
+          "treatment_cost_eur_ha": {
+            "type": "number",
+            "title": "Treatment Cost Eur Ha"
+          },
+          "net_benefit_eur_ha": {
+            "type": "number",
+            "title": "Net Benefit Eur Ha"
+          },
+          "price_eur_t": {
+            "type": "number",
+            "title": "Price Eur T"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "treat",
+              "do_not_treat",
+              "borderline"
+            ],
+            "title": "Decision"
+          }
+        },
+        "type": "object",
+        "required": [
+          "yield_potential_t_ha",
+          "expected_loss_t_ha",
+          "avoidable_loss_eur_ha",
+          "treatment_cost_eur_ha",
+          "net_benefit_eur_ha",
+          "price_eur_t",
+          "decision"
+        ],
+        "title": "EconomicAssessment"
+      },
+      "EdgeAlert": {
+        "properties": {
+          "alert_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Alert Id"
+          },
+          "device_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Device Id"
+          },
+          "ts": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Ts"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "infection_conditions",
+              "soil_moisture_critical",
+              "frost",
+              "heat_stress"
+            ],
+            "title": "Kind"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "low",
+              "moderate",
+              "high"
+            ],
+            "title": "Level"
+          },
+          "message_key": {
+            "type": "string",
+            "maxLength": 128,
+            "title": "Message Key"
+          },
+          "triggered_locally": {
+            "type": "boolean",
+            "title": "Triggered Locally",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "alert_id",
+          "device_id",
+          "ts",
+          "kind",
+          "level",
+          "message_key"
+        ],
+        "title": "EdgeAlert"
+      },
+      "EdgeEvent": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Event Id"
+          },
+          "device_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Device Id"
+          },
+          "seq": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Seq"
+          },
+          "ts": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Ts"
+          },
+          "variable": {
+            "type": "string",
+            "enum": [
+              "air_temperature",
+              "relative_humidity",
+              "precipitation",
+              "leaf_wetness",
+              "soil_moisture_10cm",
+              "soil_moisture_30cm",
+              "soil_moisture_50cm",
+              "soil_temperature_10cm",
+              "wind_speed",
+              "solar_radiation",
+              "air_pressure"
+            ],
+            "title": "Variable"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "unit": {
+            "type": "string",
+            "maxLength": 32,
+            "title": "Unit"
+          },
+          "lat": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 90.0,
+                "minimum": -90.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lat"
+          },
+          "lon": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 180.0,
+                "minimum": -180.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lon"
+          },
+          "qc": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "suspect",
+              "bad"
+            ],
+            "title": "Qc",
+            "default": "ok"
+          }
+        },
+        "type": "object",
+        "required": [
+          "event_id",
+          "device_id",
+          "seq",
+          "ts",
+          "variable",
+          "value",
+          "unit"
+        ],
+        "title": "EdgeEvent",
+        "description": "One in-situ reading (IoTO-compatible: timestamp, coordinates, standardized variable, unit)."
+      },
+      "EdgeIngestResult": {
+        "properties": {
+          "accepted": {
+            "type": "integer",
+            "title": "Accepted"
+          },
+          "duplicates": {
+            "type": "integer",
+            "title": "Duplicates"
+          }
+        },
+        "type": "object",
+        "required": [
+          "accepted",
+          "duplicates"
+        ],
+        "title": "EdgeIngestResult",
+        "description": "Answer of the idempotent edge upload endpoints."
+      },
+      "EoErrorDetail": {
+        "properties": {
+          "detail": {
+            "$ref": "#/components/schemas/EoUnavailable"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "EoErrorDetail",
+        "description": "Error body of ``GET /api/v1/eo/scenes`` when no scene list can be returned (HTTP 503)."
+      },
+      "EoUnavailable": {
+        "properties": {
+          "error": {
+            "type": "string",
+            "title": "Error"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error",
+          "message"
+        ],
+        "title": "EoUnavailable",
+        "description": "Reason why the NOSTRADAMUS Data Cube could not be queried."
+      },
+      "ErrorDetail": {
+        "properties": {
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "ErrorDetail",
+        "description": "Error body with a text message (``{\"detail\": \"...\"}``): auth, rate-limit and size checks, unknown\nfield (404), unavailable input data (503)."
+      },
+      "Explanation": {
+        "properties": {
+          "summary_key": {
+            "type": "string",
+            "title": "Summary Key"
+          },
+          "params": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Params",
+            "default": {}
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "drivers": {
+            "items": {
+              "$ref": "#/components/schemas/Driver"
+            },
+            "type": "array",
+            "title": "Drivers",
+            "default": []
+          },
+          "data_sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Data Sources",
+            "default": []
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "summary_key"
+        ],
+        "title": "Explanation"
+      },
+      "GrowthStage": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "zadoks": {
+            "type": "integer",
+            "title": "Zadoks"
+          },
+          "label_key": {
+            "type": "string",
+            "title": "Label Key"
+          },
+          "gdd_since_sowing": {
+            "type": "number",
+            "title": "Gdd Since Sowing"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "agroduet-rules",
+              "agroduet-gdd",
+              "agroduet-indicators",
+              "nostradamus-m1",
+              "nostradamus-m4",
+              "nostradamus-datacube",
+              "nostradamus-ioto",
+              "external"
+            ],
+            "title": "Source",
+            "default": "agroduet-gdd"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "zadoks",
+          "label_key",
+          "gdd_since_sowing"
+        ],
+        "title": "GrowthStage"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResult": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "version"
+        ],
+        "title": "HealthResult"
+      },
+      "Observation": {
+        "properties": {
+          "client_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Client Id"
+          },
+          "field_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Field Id"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Observed At"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "disease",
+              "pest",
+              "drought_symptom",
+              "growth_stage",
+              "note"
+            ],
+            "title": "Kind"
+          },
+          "disease": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "septoria_tritici",
+                  "yellow_rust",
+                  "brown_rust",
+                  "powdery_mildew",
+                  "fusarium_head_blight",
+                  "net_blotch"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disease"
+          },
+          "severity": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 5.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Severity"
+          },
+          "zadoks": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 99.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zadoks"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "lat": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 90.0,
+                "minimum": -90.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lat"
+          },
+          "lon": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 180.0,
+                "minimum": -180.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lon"
+          }
+        },
+        "type": "object",
+        "required": [
+          "client_id",
+          "field_id",
+          "observed_at",
+          "kind"
+        ],
+        "title": "Observation",
+        "description": "Farmer/advisor scouting observation captured in the PWA (possibly offline)."
+      },
+      "ObservationResult": {
+        "properties": {
+          "stored": {
+            "type": "boolean",
+            "title": "Stored"
+          },
+          "duplicate": {
+            "type": "boolean",
+            "title": "Duplicate"
+          }
+        },
+        "type": "object",
+        "required": [
+          "stored",
+          "duplicate"
+        ],
+        "title": "ObservationResult",
+        "description": "Answer of ``POST /api/v1/observations``."
+      },
+      "Recommendation": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "fungicide",
+              "no_fungicide",
+              "irrigation",
+              "nitrogen_timing",
+              "scouting",
+              "no_action"
+            ],
+            "title": "Kind"
+          },
+          "priority": {
+            "type": "integer",
+            "maximum": 3.0,
+            "minimum": 1.0,
+            "title": "Priority"
+          },
+          "window_start": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Window Start"
+          },
+          "window_end": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Window End"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target"
+          },
+          "amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount"
+          },
+          "economic": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EconomicAssessment"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "explanation": {
+            "$ref": "#/components/schemas/Explanation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "priority",
+          "confidence",
+          "explanation"
+        ],
+        "title": "Recommendation"
+      },
+      "RiskCard": {
+        "properties": {
+          "field_id": {
+            "type": "string",
+            "title": "Field Id"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "generated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Generated At"
+          },
+          "growth_stage": {
+            "$ref": "#/components/schemas/GrowthStage"
+          },
+          "drought": {
+            "$ref": "#/components/schemas/DroughtStatus"
+          },
+          "diseases": {
+            "items": {
+              "$ref": "#/components/schemas/DiseaseRisk"
+            },
+            "type": "array",
+            "title": "Diseases"
+          },
+          "recommendations": {
+            "items": {
+              "$ref": "#/components/schemas/Recommendation"
+            },
+            "type": "array",
+            "title": "Recommendations"
+          },
+          "overall_level": {
+            "type": "string",
+            "enum": [
+              "low",
+              "moderate",
+              "high"
+            ],
+            "title": "Overall Level"
+          },
+          "data_sources": {
+            "items": {
+              "$ref": "#/components/schemas/DataSourceRef"
+            },
+            "type": "array",
+            "title": "Data Sources"
+          },
+          "offline_valid_until": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Offline Valid Until"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "replay"
+            ],
+            "title": "Mode",
+            "default": "live"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version",
+            "default": "0.1.0"
+          }
+        },
+        "type": "object",
+        "required": [
+          "field_id",
+          "date",
+          "generated_at",
+          "growth_stage",
+          "drought",
+          "diseases",
+          "recommendations",
+          "overall_level",
+          "data_sources",
+          "offline_valid_until"
+        ],
+        "title": "RiskCard",
+        "description": "Everything the PWA needs for one field and one day; cached offline by the PWA."
+      },
+      "Site": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country"
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "number",
+            "title": "Lon"
+          },
+          "elevation_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Elevation M"
+          },
+          "timezone": {
+            "type": "string",
+            "title": "Timezone",
+            "default": "Europe/Berlin"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "primary",
+              "secondary"
+            ],
+            "title": "Role",
+            "default": "primary"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "country",
+          "lat",
+          "lon"
+        ],
+        "title": "Site"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

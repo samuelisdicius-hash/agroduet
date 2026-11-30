@@ -1,0 +1,70 @@
+{
+ "_comment": "Curated reference R1 for validation/science/drought_backtest.py (S2). Compiled on 2026-11-30 before the first run of the AgroDuet backtest (not independently time-stamped: no version control existed at the time), only from documents that were actually retrieved and read (URLs below). A year is listed when a retrieved authoritative document describes drought/dryness during the growing season with agricultural relevance in central Germany (Saxony-Anhalt, Saxony, Thuringia) or Germany as a whole. Years not listed are NOT documented as non-drought years: they are only absent from the retrieved documents (absence of evidence). Evidence texts are short paraphrases, not quotations.",
+ "definition": "documented agricultural/growing-season drought year, central Germany or Germany-wide",
+ "strict_definition": "subset whose source names Saxony-Anhalt or a neighbouring central-German state (Saxony, Thuringia)",
+ "sources": [
+  {
+   "id": "dwd_2019_04_23",
+   "publisher": "Deutscher Wetterdienst (DWD), press release",
+   "title": "Niederschlagsdefizite aus 2018 in vielen Regionen noch nicht ausgeglichen",
+   "date": "2019-04-23",
+   "url": "https://www.dwd.de/DE/presse/pressemitteilungen/DE/2019/20190423_niederschlagsdefizite_2018_news.html",
+   "retrieved": "2026-11-30",
+   "years": [2018],
+   "region": "Germany; the east (Saxony-Anhalt and Thuringia) named as most affected by the persisting deficit in April 2019",
+   "names_central_germany": true,
+   "evidence": "Calls 2018 the drought year ('Duerrejahr 2018'); very dry soils in many regions; yields of some field crops lower than in previous years."
+  },
+  {
+   "id": "dwd_2019_07_12",
+   "publisher": "Deutscher Wetterdienst (DWD), Abteilungen Klimaueberwachung, Agrar- und Hydrometeorologie",
+   "authors": "Meinert T, Becker A, Bissolli P, Dassler J, Breidenbach JN, Ziese M",
+   "title": "Ursachen und Folgen der Trockenheit in Deutschland und Europa ab Juni 2019",
+   "date": "2019-07-12",
+   "url": "https://www.dwd.de/DE/leistungen/besondereereignisse/duerre/20190712_trockenheit_juni_juli_2019.pdf?__blob=publicationFile&v=1",
+   "retrieved": "2026-11-30",
+   "years": [2019],
+   "region": "Saxony-Anhalt, Thuringia and Saxony among the states where regionally the lowest soil moisture since 1961 (winter wheat, light soil, 0-60 cm) was simulated for 1-8 July 2019",
+   "names_central_germany": true,
+   "evidence": "Drought from mid-June 2019 after the 2018 deficit; crop-by-crop assessment of agricultural impacts."
+  },
+  {
+   "id": "dwd_2023_rueckblick_2022",
+   "publisher": "Deutscher Wetterdienst (DWD), Abteilungen fuer Klimaueberwachung, Agrarmeteorologie und Hydrometeorologie",
+   "authors": "Imbery F, Friedrich K, Fleckenstein R, Plueckhahn B, Brömser A, Bissolli P, Dassler J, Haeseler S, Rustemeier E, Ziese M, Breidenbach J-N, Fraenkling S, Trentmann J, Kaspar F",
+   "title": "Klimatologischer Rueckblick auf 2022: Das sonnenscheinreichste und eines der beiden waermsten Jahre in Deutschland",
+   "date": "2023-01-19",
+   "url": "https://www.dwd.de/DE/klimaumwelt/aktuelle_meldungen/230123/download_jahresrueckblick-2022.pdf?__blob=publicationFile&v=1",
+   "retrieved": "2026-11-30",
+   "years": [2018, 2019, 2020, 2022],
+   "region": "Germany (national statement, no state named)",
+   "names_central_germany": false,
+   "evidence": "2022: very dry summer months with impacts especially on agriculture and forestry, similar to the years 2018, 2019 and 2020."
+  },
+  {
+   "id": "pluntke_2019_dach",
+   "publisher": "Meteorologentagung DACH 2019, Garmisch-Partenkirchen (abstract DACH2019-335, CC BY 4.0)",
+   "authors": "Pluntke T (TU Dresden), Franke J (Saechsisches Landesamt fuer Umwelt, Landwirtschaft und Geologie), Haensel S (DWD)",
+   "title": "Duerre in Sachsen - ein zunehmend relevantes Phaenomen",
+   "date": "2019-03",
+   "url": "https://meetingorganizer.copernicus.org/DACH2019/DACH2019-335.pdf",
+   "retrieved": "2026-11-30",
+   "years": [2003, 2015, 2018],
+   "region": "Saxony (central Germany, neighbouring state of Saxony-Anhalt)",
+   "names_central_germany": true,
+   "evidence": "Clustering of particularly dry periods in the last 15 years (2003, 2015, 2018); growing precipitation deficit in April-June."
+  }
+ ],
+ "considered_not_counted": [
+  {
+   "id": "dwd_2025_04_02",
+   "publisher": "Deutscher Wetterdienst (DWD), press release",
+   "title": "Trockenheit in Sicht?",
+   "date": "2025-04-02",
+   "url": "https://www.dwd.de/DE/presse/pressemitteilungen/DE/2025/20250402_pm_trockenheit_news.html",
+   "retrieved": "2026-11-30",
+   "years": [2025],
+   "reason": "Documents a very dry March 2025 (soil moisture regionally below 2018) and gives an OUTLOOK naming Saxony-Anhalt; it does not document a growing-season drought with agricultural impact, so 2025 is not counted (inclusion rule chosen before the first backtest run)."
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+  "dlg-ww-01:2003-06-09:scouting:brown_rust": {
+    "en": "Borderline case – scout before deciding. Disease: Brown (leaf) rust; risk 62% (moderate). The net benefit of a treatment (+5 €/ha) is within 10 €/ha of break-even. Check the crop for symptoms by 2003-06-11.",
+    "de": "Grenzfall – vor der Entscheidung den Bestand kontrollieren. Krankheit: Braunrost; Risiko 62 % (mittel). Der Nettonutzen einer Behandlung (+5 €/ha) liegt höchstens 10 €/ha von der Rentabilitätsschwelle entfernt. Bestand bis 11.06.2003 auf Symptome kontrollieren.",
+    "lt": "Ribinis atvejis – prieš priimdami sprendimą apžiūrėkite pasėlį. Liga: Rudosios rūdys; rizika 62 % (vidutinė). Purškimo grynoji nauda (+5 €/ha) nuo atsipirkimo ribos skiriasi ne daugiau kaip 10 €/ha. Iki 2003-06-11 patikrinkite, ar pasėlyje nėra ligos požymių.",
+    "el": "Οριακή περίπτωση – επιθεωρήστε τον αγρό πριν αποφασίσετε. Ασθένεια: Καστανή σκωρίαση, κίνδυνος 62 % (μέτριος). Το καθαρό όφελος ενός ψεκασμού (+5 €/ha) απέχει το πολύ 10 €/ha από το νεκρό σημείο. Ελέγξτε την καλλιέργεια για συμπτώματα έως 11/06/2003."
+  },
+  "dlg-ww-01:2003-06-09:scouting:drought": {
+    "en": "Drought class: Warning. Check the crop for drought symptoms (leaf rolling, wilting, early senescence) and record them in the scouting form.",
+    "de": "Trockenheitsklasse: Warnung. Bestand auf Trockenstresssymptome (Blattrollen, Welke, vorzeitige Abreife) kontrollieren und im Bonitur-Formular erfassen.",
+    "lt": "Sausros klasė: Įspėjimas. Apžiūrėkite pasėlį, ar nėra sausros požymių (susisukusių lapų, vytimo, ankstyvo senėjimo), ir užregistruokite juos apžiūros formoje.",
+    "el": "Κατηγορία ξηρασίας: Προειδοποίηση. Ελέγξτε την καλλιέργεια για συμπτώματα ξηρασίας (κύλιση φύλλων, μάρανση, πρόωρη γήρανση) και καταγράψτε τα στη φόρμα επιθεώρησης."
+  }
+}

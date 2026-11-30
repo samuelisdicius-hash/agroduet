@@ -1,0 +1,11 @@
+# Line endings. The repository stores text files with LF; a Windows working tree may use CRLF
+# (part of the files of v0.1.0 were written with CRLF on Windows).
+* text=auto
+
+# Vendored third-party files must stay byte-identical: tests compare their SHA-256 with the
+# published values (Leaflet SRI hashes in pwa/tests/test_pwa_static.py; axe-core in VENDOR.json).
+pwa/vendor/** -text
+validation/tech/vendor/** -text
+
+# Shell scripts need LF to run on Linux and macOS.
+*.sh text eol=lf

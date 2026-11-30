@@ -1,0 +1,305 @@
+{
+  "scenario": {
+    "site": "dlg-bernburg",
+    "start": "2024-05-20T00:00:00+00:00",
+    "hours": 72.0,
+    "interval_minutes": 15,
+    "outages_h": [
+      [
+        24.0,
+        60.0
+      ]
+    ],
+    "restart_at_h": null,
+    "failure_rate": 0.0,
+    "ack_loss_rate": 0.0,
+    "seed": 42,
+    "uplink": "http(http://127.0.0.1:8000/api/v1/edge/events)",
+    "batch_size": 500
+  },
+  "data": {
+    "records": 288,
+    "channels": 12,
+    "devices": [
+      "dlg-edge-01",
+      "dlg-edge-01-lwc"
+    ],
+    "provenance": {
+      "air_temperature": "replay:weather_hourly_dlg_2024.csv:temp",
+      "relative_humidity": "replay:weather_hourly_dlg_2024.csv:rh",
+      "precipitation": "replay:weather_hourly_dlg_2024.csv:precip/4",
+      "leaf_wetness": "replay:weather_hourly_dlg_2024.csv:leaf_wet (contract proxy)",
+      "soil_moisture_10cm": "replay:weather_hourly_dlg_2024.csv:sm_0_7 (0-7 cm layer)",
+      "soil_moisture_30cm": "synthetic",
+      "soil_moisture_50cm": "synthetic",
+      "soil_temperature_10cm": "synthetic",
+      "wind_speed": "replay:weather_hourly_dlg_2024.csv:wind",
+      "solar_radiation": "synthetic",
+      "air_pressure": "synthetic",
+      "leaf_wetness_lower_canopy": "synthetic (derived from upper canopy)"
+    }
+  },
+  "integrity": {
+    "generated": 3456,
+    "received_unique": 3456,
+    "lost": 0,
+    "duplicated_after_dedup": 0,
+    "redeliveries": 0,
+    "pending_after_drain": 0,
+    "dropped_by_capacity": 0,
+    "seq_contiguous": true,
+    "buffer_counters": {
+      "dropped": 0,
+      "appended_total": 3456,
+      "acked_total": 3456,
+      "duplicate_appends": 0,
+      "pending": 0,
+      "capacity": 100000,
+      "journal_mode": "wal",
+      "oldest_ts": null,
+      "newest_ts": null
+    }
+  },
+  "outage": {
+    "max_pending": 1728,
+    "max_pending_at_h": 59.75,
+    "failed_sync_attempts": 144,
+    "uplink_counters": {
+      "attempts": 291,
+      "outage": 144,
+      "random_failure": 0,
+      "ack_lost": 0,
+      "delivered_batches": 147
+    },
+    "pending_by_hour": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      60,
+      108,
+      156,
+      204,
+      252,
+      300,
+      348,
+      396,
+      444,
+      492,
+      540,
+      588,
+      636,
+      684,
+      732,
+      780,
+      828,
+      876,
+      924,
+      972,
+      1020,
+      1068,
+      1116,
+      1164,
+      1212,
+      1260,
+      1308,
+      1356,
+      1404,
+      1452,
+      1500,
+      1548,
+      1596,
+      1644,
+      1692,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "throughput": {
+    "wall_s": 7.724,
+    "ingest_events_per_s": 4574.5,
+    "sync_events_per_s": 497.0,
+    "note": "single process, this machine; ingest = normalise + rules + SQLite WAL commit per event; sync = peek + transport + ack"
+  },
+  "alerts": {
+    "count": 7,
+    "by_kind": {
+      "soil_moisture_critical:soil_moisture_10cm:moderate": 1,
+      "soil_moisture_critical:soil_moisture_30cm:moderate": 1,
+      "infection_conditions:powdery_mildew:moderate": 1,
+      "infection_conditions:powdery_mildew:high": 1,
+      "infection_conditions:brown_rust:moderate": 1,
+      "infection_conditions:brown_rust:high": 1,
+      "infection_conditions:septoria_tritici:moderate": 1
+    },
+    "ids": [
+      "212fc227-9307-5b1c-93ed-969951e64c39",
+      "0766d6a7-5aa3-5b35-a2d6-0f9671c02ac7",
+      "5bd87e9d-814f-5bcc-b183-ea743d26f6cb",
+      "0f56124d-a744-585f-9bdb-68d0d19a6981",
+      "3d9331f8-f276-5da2-a187-dcce49233887",
+      "da075f5a-533e-52a7-92c6-50aa07ae37b0",
+      "3ae0aad7-f6ed-5c04-acdd-d9bc40538324"
+    ],
+    "first": [
+      {
+        "alert_id": "212fc227-9307-5b1c-93ed-969951e64c39",
+        "device_id": "dlg-edge-01",
+        "ts": "2024-05-20T00:00:00Z",
+        "kind": "soil_moisture_critical",
+        "target": "soil_moisture_10cm",
+        "level": "moderate",
+        "message_key": "alert.soil_moisture_critical",
+        "triggered_locally": true
+      },
+      {
+        "alert_id": "0766d6a7-5aa3-5b35-a2d6-0f9671c02ac7",
+        "device_id": "dlg-edge-01",
+        "ts": "2024-05-20T00:00:00Z",
+        "kind": "soil_moisture_critical",
+        "target": "soil_moisture_30cm",
+        "level": "moderate",
+        "message_key": "alert.soil_moisture_critical",
+        "triggered_locally": true
+      },
+      {
+        "alert_id": "5bd87e9d-814f-5bcc-b183-ea743d26f6cb",
+        "device_id": "dlg-edge-01",
+        "ts": "2024-05-20T06:00:00Z",
+        "kind": "infection_conditions",
+        "target": "powdery_mildew",
+        "level": "moderate",
+        "message_key": "alert.infection_conditions",
+        "triggered_locally": true
+      },
+      {
+        "alert_id": "0f56124d-a744-585f-9bdb-68d0d19a6981",
+        "device_id": "dlg-edge-01",
+        "ts": "2024-05-20T23:15:00Z",
+        "kind": "infection_conditions",
+        "target": "powdery_mildew",
+        "level": "high",
+        "message_key": "alert.infection_conditions",
+        "triggered_locally": true
+      },
+      {
+        "alert_id": "3d9331f8-f276-5da2-a187-dcce49233887",
+        "device_id": "dlg-edge-01",
+        "ts": "2024-05-21T21:15:00Z",
+        "kind": "infection_conditions",
+        "target": "brown_rust",
+        "level": "moderate",
+        "message_key": "alert.infection_conditions",
+        "triggered_locally": true
+      },
+      {
+        "alert_id": "da075f5a-533e-52a7-92c6-50aa07ae37b0",
+        "device_id": "dlg-edge-01",
+        "ts": "2024-05-22T01:15:00Z",
+        "kind": "infection_conditions",
+        "target": "brown_rust",
+        "level": "high",
+        "message_key": "alert.infection_conditions",
+        "triggered_locally": true
+      },
+      {
+        "alert_id": "3ae0aad7-f6ed-5c04-acdd-d9bc40538324",
+        "device_id": "dlg-edge-01",
+        "ts": "2024-05-22T10:15:00Z",
+        "kind": "infection_conditions",
+        "target": "septoria_tritici",
+        "level": "moderate",
+        "message_key": "alert.infection_conditions",
+        "triggered_locally": true
+      }
+    ]
+  },
+  "payload_bytes_per_device_day": {
+    "dlg-edge-01": {
+      "per_record_time_json": 221336.7,
+      "per_record_time_gzip": 60646.3,
+      "batch_500_json": 221243.7,
+      "batch_500_gzip": 35073.3,
+      "daily_batch_json": 221241.7,
+      "daily_batch_gzip": 34471.3,
+      "events": 1056.0,
+      "full_days": 3
+    },
+    "dlg-edge-01-lwc": {
+      "per_record_time_json": 19740.0,
+      "per_record_time_gzip": 17053.7,
+      "batch_500_json": 19645.0,
+      "batch_500_gzip": 2932.7,
+      "daily_batch_json": 19645.0,
+      "daily_batch_gzip": 2932.7,
+      "events": 96.0,
+      "full_days": 3
+    }
+  },
+  "restart": null,
+  "server_counts": {
+    "accepted": 3456,
+    "duplicates": 0
+  },
+  "config": {
+    "hours": 72.0,
+    "interval_minutes": 15,
+    "start": "2024-05-20 00:00:00+00:00",
+    "outages_h": [
+      [
+        24.0,
+        60.0
+      ]
+    ],
+    "restart_at_h": null,
+    "device_id": "dlg-edge-01",
+    "channels": 12,
+    "site_id": "dlg-bernburg",
+    "crop": "winter_wheat",
+    "seed": 42,
+    "replay": "auto",
+    "replay_utc_offset": null,
+    "failure_rate": 0.0,
+    "ack_loss_rate": 0.0,
+    "db_path": null,
+    "capacity": 100000,
+    "batch_size": 500,
+    "api": "http://127.0.0.1:8000",
+    "gzip": false,
+    "mqtt": null,
+    "mqtt_tls": false,
+    "mqtt_ca": null,
+    "ioto": false
+  }
+}

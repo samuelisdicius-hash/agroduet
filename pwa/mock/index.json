@@ -1,0 +1,17 @@
+{
+  "_note": "Illustrative mock data for PWA development (?mock=1). Hand-chosen values built with pwa/tools/build_mock.py from agroduet.models; NOT model output, observations or validation results.",
+  "default_date": "2024-05-20",
+  "riskcards": {
+    "dlg-ww-01": [
+      "2018-06-20",
+      "2024-05-20"
+    ],
+    "dlg-ww-02-irr": [
+      "2018-06-20"
+    ],
+    "dlg-wb-01": [
+      "2024-05-20"
+    ],
+    "ach-wb-01": []
+  }
+}

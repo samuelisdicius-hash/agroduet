@@ -1,0 +1,14 @@
+{
+  "dlg-ww-01:2024-05-20:fungicide:brown_rust": {
+    "en": "Fungicide application pays off. Disease: Brown (leaf) rust; risk 67% (high); growth stage: Flowering (GS 61). Avoidable loss 103 €/ha vs. treatment cost 60 €/ha: net benefit +43 €/ha at an attainable yield of 9.0 t/ha (drought class: Normal). Apply by 2024-05-23.",
+    "de": "Eine Fungizidbehandlung lohnt sich. Krankheit: Braunrost; Risiko 67 % (hoch); Entwicklungsstadium: Blüte (BBCH 61). Vermeidbarer Verlust 103 €/ha gegenüber Behandlungskosten von 60 €/ha: Nettonutzen +43 €/ha bei einem erreichbaren Ertrag von 9,0 t/ha (Trockenheitsklasse: Normal). Behandlung bis 23.05.2024.",
+    "lt": "Purškimas fungicidu atsipirks. Liga: Rudosios rūdys; rizika 67 % (didelė); augimo tarpsnis: Žydėjimas (BBCH 61). Išvengiami nuostoliai 103 €/ha, o apdorojimo kaina 60 €/ha: grynoji nauda +43 €/ha, kai pasiekiamas derlius 9,0 t/ha (sausros klasė: Normali). Nupurkškite iki 2024-05-23.",
+    "el": "Ο ψεκασμός με μυκητοκτόνο συμφέρει. Ασθένεια: Καστανή σκωρίαση, κίνδυνος 67 % (υψηλός), στάδιο ανάπτυξης: Άνθιση (BBCH 61). Η απώλεια που μπορεί να αποφευχθεί (103 €/ha) υπερβαίνει το κόστος επέμβασης (60 €/ha): καθαρό όφελος +43 €/ha με εφικτή απόδοση 9,0 t/ha (κατηγορία ξηρασίας: Κανονική). Ψεκάστε έως 23/05/2024."
+  },
+  "dlg-ww-01:2024-05-20:fungicide:powdery_mildew": {
+    "en": "Fungicide application pays off. Disease: Powdery mildew; risk 59% (moderate); growth stage: Flowering (GS 61). Avoidable loss 108 €/ha vs. treatment cost 60 €/ha: net benefit +48 €/ha at an attainable yield of 9.0 t/ha (drought class: Normal). Apply by 2024-05-23.",
+    "de": "Eine Fungizidbehandlung lohnt sich. Krankheit: Echter Mehltau; Risiko 59 % (mittel); Entwicklungsstadium: Blüte (BBCH 61). Vermeidbarer Verlust 108 €/ha gegenüber Behandlungskosten von 60 €/ha: Nettonutzen +48 €/ha bei einem erreichbaren Ertrag von 9,0 t/ha (Trockenheitsklasse: Normal). Behandlung bis 23.05.2024.",
+    "lt": "Purškimas fungicidu atsipirks. Liga: Miltligė; rizika 59 % (vidutinė); augimo tarpsnis: Žydėjimas (BBCH 61). Išvengiami nuostoliai 108 €/ha, o apdorojimo kaina 60 €/ha: grynoji nauda +48 €/ha, kai pasiekiamas derlius 9,0 t/ha (sausros klasė: Normali). Nupurkškite iki 2024-05-23.",
+    "el": "Ο ψεκασμός με μυκητοκτόνο συμφέρει. Ασθένεια: Ωίδιο, κίνδυνος 59 % (μέτριος), στάδιο ανάπτυξης: Άνθιση (BBCH 61). Η απώλεια που μπορεί να αποφευχθεί (108 €/ha) υπερβαίνει το κόστος επέμβασης (60 €/ha): καθαρό όφελος +48 €/ha με εφικτή απόδοση 9,0 t/ha (κατηγορία ξηρασίας: Κανονική). Ψεκάστε έως 23/05/2024."
+  }
+}

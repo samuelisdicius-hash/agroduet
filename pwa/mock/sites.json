@@ -1,0 +1,24 @@
+[
+  {
+    "id": "dlg-bernburg",
+    "name": "DLG International Crop Production Center (IPZ), Bernburg-Strenzfeld",
+    "country": "DE",
+    "lat": 51.812,
+    "lon": 11.707,
+    "elevation_m": 80.0,
+    "timezone": "Europe/Berlin",
+    "role": "primary",
+    "notes": "Rain shadow of the Harz; 511 mm/yr; 10.1 C; loess black earth (Chernozem), FC ~250 mm."
+  },
+  {
+    "id": "ari-acheleia",
+    "name": "ARI Acheleia Experimental Station (Morokampos), Paphos",
+    "country": "CY",
+    "lat": 34.727,
+    "lon": 32.47,
+    "elevation_m": 60.0,
+    "timezone": "Asia/Nicosia",
+    "role": "secondary",
+    "notes": "Mediterranean; 420 mm/yr (90% Oct-Mar); clay loam, alkaline; weak connectivity."
+  }
+]

@@ -1,0 +1,527 @@
+{
+  "task": "T1 test-suite evidence",
+  "generated_at": "2026-11-30T19:12:02+00:00",
+  "machine": {
+    "note": "All timings, rates and memory figures were measured on this machine (x86-64 laptop), NOT on Raspberry-Pi-class edge hardware.",
+    "os": "Windows 11 (10.0.26300)",
+    "machine": "AMD64",
+    "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+    "logical_cpus": 24,
+    "python": "3.14.3",
+    "python_impl": "CPython",
+    "ram_bytes": 33413771264,
+    "physical_cores": 12,
+    "system_cpu_load_percent_1s_at_start": 5.1,
+    "python_processes_running_at_start": 4
+  },
+  "versions": {
+    "pytest": "9.2.0",
+    "pytest-cov": "7.1.0",
+    "coverage": "7.18.0",
+    "playwright": "1.65.2",
+    "fastapi": "0.165.0",
+    "pydantic": "2.14.4",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1"
+  },
+  "runs": {
+    "full_online_with_coverage": {
+      "command": "python -m pytest -q --cov=agroduet --cov-report=term --cov-report=json:<tmp>\\coverage.json --junitxml=<tmp>\\junit_full.xml --durations=15",
+      "env": {},
+      "exit_code": 0,
+      "wall_s": 124.4,
+      "summary": {
+        "line": "442 passed, 1 skipped, 15 warnings in 121.58s",
+        "seconds": 121.58,
+        "counts": {
+          "passed": 442,
+          "skipped": 1,
+          "warnings": 15
+        }
+      },
+      "output_file": "validation/results/tech_t1_pytest_full.txt",
+      "skip_reasons": [
+        {
+          "count": 1,
+          "where_reason": "tests\\test_ioto.py:441: IoTO credentials not configured (issued at NOSTRADAMUS onboarding)"
+        }
+      ],
+      "junit": {
+        "total": {
+          "passed": 442,
+          "skipped": 1
+        },
+        "tests": 443,
+        "per_module": {
+          "pwa.tests.test_pwa_offline": {
+            "passed": 17
+          },
+          "pwa.tests.test_pwa_real_api": {
+            "passed": 4
+          },
+          "pwa.tests.test_pwa_static": {
+            "passed": 21
+          },
+          "tests.test_api": {
+            "passed": 57
+          },
+          "tests.test_disease": {
+            "passed": 27
+          },
+          "tests.test_drought": {
+            "passed": 70
+          },
+          "tests.test_edge": {
+            "passed": 45
+          },
+          "tests.test_engine": {
+            "passed": 6
+          },
+          "tests.test_engine.TestEconomics": {
+            "passed": 12
+          },
+          "tests.test_engine.TestExplain": {
+            "passed": 6
+          },
+          "tests.test_engine.TestIntegrationWithB1B2": {
+            "passed": 6
+          },
+          "tests.test_engine.TestOverrides": {
+            "passed": 3
+          },
+          "tests.test_engine.TestRiskCard": {
+            "passed": 38
+          },
+          "tests.test_engine.TestYieldPotential": {
+            "passed": 6
+          },
+          "tests.test_ioto": {
+            "passed": 13,
+            "skipped": 1
+          },
+          "tests.test_phenology": {
+            "passed": 27
+          },
+          "tests.test_stac_eo": {
+            "passed": 57
+          },
+          "tests.test_weather": {
+            "passed": 27
+          }
+        }
+      },
+      "coverage": {
+        "coverage_py": "7.18.0",
+        "branch": false,
+        "statements": 6785,
+        "missed": 548,
+        "covered": 6237,
+        "percent": 91.92,
+        "per_file": {
+          "agroduet/__init__.py": {
+            "statements": 1,
+            "missed": 0,
+            "percent": 100.0
+          },
+          "agroduet/api/__init__.py": {
+            "statements": 0,
+            "missed": 0,
+            "percent": 100.0
+          },
+          "agroduet/api/main.py": {
+            "statements": 599,
+            "missed": 51,
+            "percent": 91.5
+          },
+          "agroduet/api/store.py": {
+            "statements": 147,
+            "missed": 8,
+            "percent": 94.6
+          },
+          "agroduet/config.py": {
+            "statements": 24,
+            "missed": 0,
+            "percent": 100.0
+          },
+          "agroduet/data/__init__.py": {
+            "statements": 0,
+            "missed": 0,
+            "percent": 100.0
+          },
+          "agroduet/data/eo_backends.py": {
+            "statements": 731,
+            "missed": 62,
+            "percent": 91.5
+          },
+          "agroduet/data/ioto.py": {
+            "statements": 218,
+            "missed": 19,
+            "percent": 91.3
+          },
+          "agroduet/data/stac_eo.py": {
+            "statements": 354,
+            "missed": 25,
+            "percent": 92.9
+          },
+          "agroduet/data/weather.py": {
+            "statements": 485,
+            "missed": 61,
+            "percent": 87.4
+          },
+          "agroduet/disease/__init__.py": {
+            "statements": 0,
+            "missed": 0,
+            "percent": 100.0
+          },
+          "agroduet/disease/m4_adapter.py": {
+            "statements": 113,
+            "missed": 2,
+            "percent": 98.2
+          },
+          "agroduet/disease/phenology.py": {
+            "statements": 231,
+            "missed": 6,
+            "percent": 97.4
+          },
+          "agroduet/disease/phenology_calibration.py": {
+            "statements": 144,
+            "missed": 14,
+            "percent": 90.3
+          },
+          "agroduet/disease/rules.py": {
+            "statements": 206,
+            "missed": 6,
+            "percent": 97.1
+          },
+          "agroduet/disease/thresholds.py": {
+            "statements": 59,
+            "missed": 1,
+            "percent": 98.3
+          },
+          "agroduet/drought/__init__.py": {
+            "statements": 3,
+            "missed": 0,
+            "percent": 100.0
+          },
+          "agroduet/drought/indicators.py": {
+            "statements": 510,
+            "missed": 25,
+            "percent": 95.1
+          },
+          "agroduet/drought/spi.py": {
+            "statements": 90,
+            "missed": 9,
+            "percent": 90.0
+          },
+          "agroduet/edge/__init__.py": {
+            "statements": 10,
+            "missed": 0,
+            "percent": 100.0
+          },
+          "agroduet/edge/buffer.py": {
+            "statements": 205,
+            "missed": 15,
+            "percent": 92.7
+          },
+          "agroduet/edge/node.py": {
+            "statements": 195,
+            "missed": 19,
+            "percent": 90.3
+          },
+          "agroduet/edge/rules.py": {
+            "statements": 309,
+            "missed": 4,
+            "percent": 98.7
+          },
+          "agroduet/edge/simulate.py": {
+            "statements": 392,
+            "missed": 28,
+            "percent": 92.9
+          },
+          "agroduet/edge/transport.py": {
+            "statements": 345,
+            "missed": 38,
+            "percent": 89.0
+          },
+          "agroduet/engine/__init__.py": {
+            "statements": 3,
+            "missed": 0,
+            "percent": 100.0
+          },
+          "agroduet/engine/explain.py": {
+            "statements": 108,
+            "missed": 11,
+            "percent": 89.8
+          },
+          "agroduet/engine/fusion.py": {
+            "statements": 1027,
+            "missed": 118,
+            "percent": 88.5
+          },
+          "agroduet/engine/timeseries.py": {
+            "statements": 122,
+            "missed": 26,
+            "percent": 78.7
+          },
+          "agroduet/models.py": {
+            "statements": 154,
+            "missed": 0,
+            "percent": 100.0
+          }
+        }
+      },
+      "slowest": [
+        {
+          "seconds": 12.46,
+          "phase": "call",
+          "test": "pwa/tests/test_pwa_offline.py::test_screenshots_mobile_and_desktop"
+        },
+        {
+          "seconds": 6.86,
+          "phase": "call",
+          "test": "pwa/tests/test_pwa_real_api.py::test_offline_reload_and_start_url_with_the_real_api"
+        },
+        {
+          "seconds": 4.8,
+          "phase": "call",
+          "test": "tests/test_stac_eo.py::test_live_boa_offset_between_processing_baselines"
+        },
+        {
+          "seconds": 4.79,
+          "phase": "call",
+          "test": "tests/test_edge.py::test_mqtt_against_inprocess_amqtt_broker_with_broker_outage"
+        },
+        {
+          "seconds": 4.01,
+          "phase": "call",
+          "test": "pwa/tests/test_pwa_offline.py::test_fresh_profile_requests_no_openstreetmap_tiles"
+        },
+        {
+          "seconds": 3.79,
+          "phase": "call",
+          "test": "pwa/tests/test_pwa_offline.py::test_offline_reload_and_outbox_replay"
+        },
+        {
+          "seconds": 3.56,
+          "phase": "call",
+          "test": "pwa/tests/test_pwa_real_api.py::test_real_api_screenshots"
+        },
+        {
+          "seconds": 3.38,
+          "phase": "call",
+          "test": "pwa/tests/test_pwa_real_api.py::test_pwa_with_real_api"
+        },
+        {
+          "seconds": 3.02,
+          "phase": "call",
+          "test": "tests/test_stac_eo.py::test_live_single_scene_ndvi_for_demo_field"
+        },
+        {
+          "seconds": 2.62,
+          "phase": "call",
+          "test": "tests/test_engine.py::TestIntegrationWithB1B2::test_irrigation_advice_is_not_repeated_on_consecutive_days"
+        },
+        {
+          "seconds": 2.61,
+          "phase": "call",
+          "test": "tests/test_api.py::test_cloud_alerts_continue_episodes_across_batches"
+        },
+        {
+          "seconds": 2.54,
+          "phase": "call",
+          "test": "tests/test_disease.py::test_daily_risk_series_is_causal_on_real_dlg_hours[2023_2024-2024-04-01-2024-06-30]"
+        },
+        {
+          "seconds": 2.46,
+          "phase": "call",
+          "test": "pwa/tests/test_pwa_offline.py::test_live_card_on_the_next_day_offline_shows_the_newest_saved_card"
+        },
+        {
+          "seconds": 2.44,
+          "phase": "call",
+          "test": "tests/test_disease.py::test_daily_risk_series_is_causal_on_real_dlg_hours[2017_2018-2018-04-01-2018-06-30]"
+        },
+        {
+          "seconds": 2.21,
+          "phase": "call",
+          "test": "tests/test_edge.py::test_72h_outage_with_restart_loses_and_duplicates_nothing[0.0-0.0]"
+        }
+      ]
+    },
+    "network_marked_only": {
+      "command": "python -m pytest -q -m network --junitxml=<tmp>\\junit_network.xml",
+      "env": {},
+      "exit_code": 0,
+      "wall_s": 32.2,
+      "summary": {
+        "line": "10 passed, 1 skipped, 432 deselected, 1 warning in 30.46s",
+        "seconds": 30.46,
+        "counts": {
+          "passed": 10,
+          "skipped": 1,
+          "deselected": 432,
+          "warning": 1
+        }
+      },
+      "output_file": "validation/results/tech_t1_pytest_network.txt",
+      "skip_reasons": [
+        {
+          "count": 1,
+          "where_reason": "tests\\test_ioto.py:441: IoTO credentials not configured (issued at NOSTRADAMUS onboarding)"
+        }
+      ],
+      "junit": {
+        "total": {
+          "passed": 10,
+          "skipped": 1
+        },
+        "tests": 11,
+        "per_module": {
+          "pwa.tests.test_pwa_real_api": {
+            "passed": 4
+          },
+          "tests.test_api": {
+            "passed": 1
+          },
+          "tests.test_ioto": {
+            "skipped": 1
+          },
+          "tests.test_stac_eo": {
+            "passed": 3
+          },
+          "tests.test_weather": {
+            "passed": 2
+          }
+        }
+      }
+    },
+    "offline": {
+      "command": "python -m pytest -q --junitxml=<tmp>\\junit_offline.xml",
+      "env": {
+        "AGRODUET_OFFLINE": "1"
+      },
+      "exit_code": 0,
+      "wall_s": 70.3,
+      "summary": {
+        "line": "432 passed, 11 skipped, 14 warnings in 67.94s",
+        "seconds": 67.94,
+        "counts": {
+          "passed": 432,
+          "skipped": 11,
+          "warnings": 14
+        }
+      },
+      "output_file": "validation/results/tech_t1_pytest_offline.txt",
+      "skip_reasons": [
+        {
+          "count": 1,
+          "where_reason": "tests\\test_api.py:911: offline mode (AGRODUET_OFFLINE=1)"
+        },
+        {
+          "count": 1,
+          "where_reason": "tests\\test_ioto.py:436: offline mode (AGRODUET_OFFLINE=1)"
+        },
+        {
+          "count": 1,
+          "where_reason": "tests\\test_stac_eo.py:871: offline mode (AGRODUET_OFFLINE=1)"
+        },
+        {
+          "count": 1,
+          "where_reason": "tests\\test_stac_eo.py:891: offline mode (AGRODUET_OFFLINE=1)"
+        },
+        {
+          "count": 1,
+          "where_reason": "tests\\test_stac_eo.py:903: offline mode (AGRODUET_OFFLINE=1)"
+        },
+        {
+          "count": 1,
+          "where_reason": "tests\\test_weather.py:299: offline mode (AGRODUET_OFFLINE=1)"
+        },
+        {
+          "count": 1,
+          "where_reason": "tests\\test_weather.py:311: offline mode (AGRODUET_OFFLINE=1)"
+        },
+        {
+          "count": 4,
+          "where_reason": "pwa\\tests\\test_pwa_real_api.py: offline mode (AGRODUET_OFFLINE=1)"
+        }
+      ],
+      "junit": {
+        "total": {
+          "passed": 432,
+          "skipped": 11
+        },
+        "tests": 443,
+        "per_module": {
+          "pwa.tests.test_pwa_offline": {
+            "passed": 17
+          },
+          "pwa.tests.test_pwa_real_api": {
+            "skipped": 4
+          },
+          "pwa.tests.test_pwa_static": {
+            "passed": 21
+          },
+          "tests.test_api": {
+            "passed": 56,
+            "skipped": 1
+          },
+          "tests.test_disease": {
+            "passed": 27
+          },
+          "tests.test_drought": {
+            "passed": 70
+          },
+          "tests.test_edge": {
+            "passed": 45
+          },
+          "tests.test_engine": {
+            "passed": 6
+          },
+          "tests.test_engine.TestEconomics": {
+            "passed": 12
+          },
+          "tests.test_engine.TestExplain": {
+            "passed": 6
+          },
+          "tests.test_engine.TestIntegrationWithB1B2": {
+            "passed": 6
+          },
+          "tests.test_engine.TestOverrides": {
+            "passed": 3
+          },
+          "tests.test_engine.TestRiskCard": {
+            "passed": 38
+          },
+          "tests.test_engine.TestYieldPotential": {
+            "passed": 6
+          },
+          "tests.test_ioto": {
+            "passed": 13,
+            "skipped": 1
+          },
+          "tests.test_phenology": {
+            "passed": 27
+          },
+          "tests.test_stac_eo": {
+            "passed": 54,
+            "skipped": 3
+          },
+          "tests.test_weather": {
+            "passed": 25,
+            "skipped": 2
+          }
+        }
+      }
+    }
+  },
+  "source_tree_check": {
+    "method": "SHA-256 of every file under agroduet/, tests/, pwa/, docs/ and pytest.ini (excluding __pycache__) before the first and after the last pytest run; validation/results/screenshots/ restored from a backup before the second snapshot",
+    "files_hashed": 127,
+    "changed": [],
+    "added": [],
+    "removed": [],
+    "screenshots_rewritten_by_tests_then_restored": [],
+    "screenshots_created_by_tests_left_in_place": []
+  }
+}

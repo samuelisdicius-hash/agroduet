@@ -1,0 +1,521 @@
+{
+  "task": "T5 interoperability smoke tests",
+  "generated_at": "2026-11-30T16:43:15+00:00",
+  "machine": {
+    "note": "All timings, rates and memory figures were measured on this machine (x86-64 laptop), NOT on Raspberry-Pi-class edge hardware.",
+    "os": "Windows 11 (10.0.26300)",
+    "machine": "AMD64",
+    "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+    "logical_cpus": 24,
+    "python": "3.14.3",
+    "python_impl": "CPython",
+    "ram_bytes": 33413771264,
+    "physical_cores": 12,
+    "system_cpu_load_percent_1s_at_start": 1.5,
+    "python_processes_running_at_start": 2
+  },
+  "versions": {
+    "httpx": "0.29.0",
+    "fastapi": "0.165.0",
+    "openapi-spec-validator": "0.9.0",
+    "openapi-schema-validator": "0.9.0",
+    "jsonschema": "4.26.0",
+    "nostradamus-ioto-sdk": "0.1.0",
+    "shapely": "2.2.0"
+  },
+  "A_stac_live": {
+    "germany": {
+      "site": "dlg-bernburg",
+      "bbox_demo_fields": [
+        11.7,
+        51.8095,
+        11.7089,
+        51.817
+      ],
+      "site_point_lon_lat": [
+        11.707,
+        51.812
+      ],
+      "raw_client": {
+        "base": "https://germany-dc.nostradamus-platform.eu/explorer/stac",
+        "requests": 3,
+        "bytes": 1951777,
+        "landing": {
+          "stac_version": "1.1.0",
+          "type": "Catalog",
+          "title": "Default ODC Explorer instance",
+          "conformsTo_count": 19,
+          "conforms_item_search": true,
+          "conforms_ogcapi_features": true
+        },
+        "collections": [
+          "esa_worldcover",
+          "clms_clcplus_europe_100m",
+          "aef_annual",
+          "io_lulc_annual_v02",
+          "ls45_c2l2_sp",
+          "nasadem",
+          "ls7_c2l2_sp",
+          "ls89_c2l2_sp",
+          "sentinel_1_rtc",
+          "s2_l2a"
+        ],
+        "s2_l2a_present": true,
+        "s2_l2a_temporal_extent": [
+          [
+            "2020-01-01T10:03:19.024000Z",
+            "2024-12-31T10:23:39.024000Z"
+          ]
+        ],
+        "s2_l2a_spatial_extent": [
+          [
+            4.3118868999999975,
+            46.793670685956066,
+            16.7572757,
+            55.94497612483099
+          ]
+        ],
+        "pages": 1,
+        "items_returned": 146,
+        "unique_item_ids": 146,
+        "numberMatched": 146,
+        "items_footprint_covering_site_point": 73,
+        "distinct_acquisition_dates": 144,
+        "distinct_acquisition_dates_covering_site": 72,
+        "items_with_cloud_cover_le_40": 35,
+        "items_per_month": {
+          "2024-01": 12,
+          "2024-02": 11,
+          "2024-03": 13,
+          "2024-04": 12,
+          "2024-05": 12,
+          "2024-06": 13,
+          "2024-07": 12,
+          "2024-08": 13,
+          "2024-09": 10,
+          "2024-10": 12,
+          "2024-11": 13,
+          "2024-12": 13
+        },
+        "tiles": {
+          "32UPC": 146
+        },
+        "products": {
+          "s2_l2a": 146
+        },
+        "example_item_id": "14ca3f56-57b4-575b-b46b-365b3f555178",
+        "wall_s": 9.7
+      },
+      "agroduet_client": {
+        "items": 146,
+        "stats": {
+          "requests": 1,
+          "cache_hits": 0,
+          "stale_hits": 0,
+          "bytes": 1938313,
+          "retries": 0
+        },
+        "last_search": {
+          "pages": 1,
+          "items": 146,
+          "matched": 146
+        },
+        "wall_s": 4.49
+      },
+      "same_item_ids_raw_vs_agroduet": true,
+      "ids_only_raw": 0,
+      "ids_only_agroduet": 0
+    },
+    "cyprus": {
+      "site": "ari-acheleia",
+      "bbox_demo_fields": [
+        32.469,
+        34.726,
+        32.472,
+        34.7285
+      ],
+      "site_point_lon_lat": [
+        32.47,
+        34.727
+      ],
+      "raw_client": {
+        "base": "https://cyprus-dc.nostradamus-platform.eu/explorer/stac",
+        "requests": 3,
+        "bytes": 1918375,
+        "landing": {
+          "stac_version": "1.1.0",
+          "type": "Catalog",
+          "title": "Default ODC Explorer instance",
+          "conformsTo_count": 19,
+          "conforms_item_search": true,
+          "conforms_ogcapi_features": true
+        },
+        "collections": [
+          "esa_worldcover",
+          "aef_annual",
+          "clms_clcplus_europe_100m",
+          "io_lulc_annual_v02",
+          "ls45_c2l2_sp",
+          "ls7_c2l2_sp",
+          "ls89_c2l2_sp",
+          "nasadem",
+          "sentinel_1_rtc",
+          "s2_l2a"
+        ],
+        "s2_l2a_present": true,
+        "s2_l2a_temporal_extent": [
+          [
+            "2020-01-02T08:43:41.024000Z",
+            "2024-12-31T08:42:59.024000Z"
+          ]
+        ],
+        "s2_l2a_spatial_extent": [
+          [
+            31.8880749,
+            34.23175729023607,
+            35.3312146,
+            36.14484929122527
+          ]
+        ],
+        "pages": 1,
+        "items_returned": 144,
+        "unique_item_ids": 144,
+        "numberMatched": 144,
+        "items_footprint_covering_site_point": 122,
+        "distinct_acquisition_dates": 143,
+        "distinct_acquisition_dates_covering_site": 121,
+        "items_with_cloud_cover_le_40": 108,
+        "items_per_month": {
+          "2024-01": 13,
+          "2024-02": 12,
+          "2024-03": 13,
+          "2024-04": 12,
+          "2024-05": 11,
+          "2024-06": 12,
+          "2024-07": 13,
+          "2024-08": 12,
+          "2024-09": 9,
+          "2024-10": 12,
+          "2024-11": 12,
+          "2024-12": 13
+        },
+        "tiles": {
+          "36SVD": 144
+        },
+        "products": {
+          "s2_l2a": 144
+        },
+        "example_item_id": "9e4d96ab-c61b-568c-831d-67698072bd42",
+        "wall_s": 4.99
+      },
+      "agroduet_client": {
+        "items": 144,
+        "stats": {
+          "requests": 1,
+          "cache_hits": 0,
+          "stale_hits": 0,
+          "bytes": 1905022,
+          "retries": 0
+        },
+        "last_search": {
+          "pages": 1,
+          "items": 144,
+          "matched": 144
+        },
+        "wall_s": 3.04
+      },
+      "same_item_ids_raw_vs_agroduet": true,
+      "ids_only_raw": 0,
+      "ids_only_agroduet": 0
+    }
+  },
+  "B_openapi": {
+    "edge_auth": "off",
+    "document": {
+      "status": 200,
+      "content_type": "application/json",
+      "openapi": "3.1.0",
+      "title": "AgroDuet API",
+      "version": "0.1.0",
+      "paths": 11,
+      "operations": 13,
+      "component_schemas": 19,
+      "saved_as": "validation/results/tech_t5_openapi.json"
+    },
+    "spec_validation": {
+      "validator": "openapi-spec-validator OpenAPIV31SpecValidator",
+      "valid": true,
+      "errors": []
+    },
+    "contract_coverage": {
+      "contract_endpoints": 14,
+      "in_openapi": [
+        "GET /api/v1/datasources",
+        "GET /api/v1/edge/alerts",
+        "GET /api/v1/eo/scenes",
+        "GET /api/v1/fields",
+        "GET /api/v1/fields/{field_id}/riskcard",
+        "GET /api/v1/fields/{field_id}/timeseries",
+        "GET /api/v1/health",
+        "GET /api/v1/i18n/{lang}",
+        "GET /api/v1/observations",
+        "GET /api/v1/sites",
+        "POST /api/v1/edge/alerts",
+        "POST /api/v1/edge/events",
+        "POST /api/v1/observations"
+      ],
+      "missing_from_openapi": [
+        "GET /"
+      ],
+      "note": "GET / (static PWA mount) is not an API operation and is expected to be absent"
+    },
+    "response_conformance": {
+      "calls": [
+        {
+          "call": "GET /api/v1/health",
+          "status": 200,
+          "status_declared_in_openapi": true,
+          "declared_statuses": [
+            "200"
+          ],
+          "body_valid_against_declared_schema": true
+        },
+        {
+          "call": "GET /api/v1/sites",
+          "status": 200,
+          "status_declared_in_openapi": true,
+          "declared_statuses": [
+            "200"
+          ],
+          "body_valid_against_declared_schema": true
+        },
+        {
+          "call": "GET /api/v1/fields",
+          "status": 200,
+          "status_declared_in_openapi": true,
+          "declared_statuses": [
+            "200"
+          ],
+          "body_valid_against_declared_schema": true
+        },
+        {
+          "call": "GET /api/v1/fields/dlg-ww-01/riskcard?date=2024-05-20&lang=de",
+          "status": 200,
+          "status_declared_in_openapi": true,
+          "declared_statuses": [
+            "200",
+            "422"
+          ],
+          "body_valid_against_declared_schema": true
+        },
+        {
+          "call": "GET /api/v1/fields/dlg-ww-01/timeseries?start=2024-04-01&end=2024-05-31",
+          "status": 200,
+          "status_declared_in_openapi": true,
+          "declared_statuses": [
+            "200",
+            "422"
+          ],
+          "body_valid_against_declared_schema": true
+        },
+        {
+          "call": "POST /api/v1/edge/events",
+          "status": 200,
+          "status_declared_in_openapi": true,
+          "declared_statuses": [
+            "200",
+            "401",
+            "403",
+            "413",
+            "422"
+          ],
+          "body_valid_against_declared_schema": true
+        },
+        {
+          "call": "GET /api/v1/edge/alerts?device_id=t5-dev",
+          "status": 200,
+          "status_declared_in_openapi": true,
+          "declared_statuses": [
+            "200",
+            "422"
+          ],
+          "body_valid_against_declared_schema": true
+        },
+        {
+          "call": "POST /api/v1/observations",
+          "status": 200,
+          "status_declared_in_openapi": true,
+          "declared_statuses": [
+            "200",
+            "413",
+            "422",
+            "429"
+          ],
+          "body_valid_against_declared_schema": true
+        },
+        {
+          "call": "GET /api/v1/observations?field_id=dlg-ww-01",
+          "status": 200,
+          "status_declared_in_openapi": true,
+          "declared_statuses": [
+            "200",
+            "401",
+            "403",
+            "422"
+          ],
+          "body_valid_against_declared_schema": true
+        },
+        {
+          "call": "GET /api/v1/datasources",
+          "status": 200,
+          "status_declared_in_openapi": true,
+          "declared_statuses": [
+            "200"
+          ],
+          "body_valid_against_declared_schema": true
+        },
+        {
+          "call": "GET /api/v1/i18n/lt",
+          "status": 200,
+          "status_declared_in_openapi": true,
+          "declared_statuses": [
+            "200",
+            "422"
+          ],
+          "body_valid_against_declared_schema": true
+        },
+        {
+          "call": "GET /api/v1/fields/dlg-ww-01/riskcard?date=2099-01-01",
+          "status": 422,
+          "status_declared_in_openapi": true,
+          "declared_statuses": [
+            "200",
+            "422"
+          ],
+          "body_valid_against_declared_schema": false,
+          "first_error": "['detail']: 'date 2099-01-01 is in the future (today is 2026-11-30 at the site)' is not of type 'array'",
+          "body_excerpt": "{\"detail\":\"date 2099-01-01 is in the future (today is 2026-11-30 at the site)\"}"
+        },
+        {
+          "call": "GET /api/v1/fields/no-such-field/riskcard?date=2024-05-20",
+          "status": 404,
+          "status_declared_in_openapi": false,
+          "declared_statuses": [
+            "200",
+            "422"
+          ]
+        },
+        {
+          "call": "GET /api/v1/fields/dlg-ww-01/riskcard?date=not-a-date",
+          "status": 422,
+          "status_declared_in_openapi": true,
+          "declared_statuses": [
+            "200",
+            "422"
+          ],
+          "body_valid_against_declared_schema": true
+        }
+      ],
+      "success_responses_valid": true,
+      "error_responses_with_undeclared_status": [
+        "GET /api/v1/fields/no-such-field/riskcard?date=2024-05-20"
+      ],
+      "error_responses_not_matching_declared_schema": [
+        "GET /api/v1/fields/dlg-ww-01/riskcard?date=2099-01-01"
+      ]
+    }
+  },
+  "C_ioto_vs_sdk": {
+    "sdk": {
+      "nostradamus-ioto-sdk": "0.1.0"
+    },
+    "fake_base_url": "https://ioto.example.invalid",
+    "keys_and_ids": "fake test values; every request is answered by httpx.MockTransport",
+    "push_events": {
+      "events": 750,
+      "accepted_records": 750,
+      "requests": 2,
+      "records_per_request": [
+        500,
+        250
+      ],
+      "method_path_ok": true,
+      "key_role": [
+        "write"
+      ],
+      "content_type": [
+        "application/json"
+      ],
+      "records_match_collection_schema": true,
+      "schema_errors": [],
+      "identical_to_direct_sdk_call_with_independent_records": true
+    },
+    "query_series": {
+      "requests": 1,
+      "rows_returned_as_frame": 97,
+      "method_path_ok": true,
+      "key_role": [
+        "read"
+      ],
+      "query_params": [
+        "attributes",
+        "filters",
+        "order_by"
+      ],
+      "attributes": [
+        "key",
+        "timestamp",
+        "variable",
+        "value",
+        "unit",
+        "latitude",
+        "longitude",
+        "qc",
+        "seq",
+        "event_id"
+      ],
+      "filters": [
+        {
+          "property_name": "variable",
+          "operator": "eq",
+          "property_value": "air_temperature"
+        },
+        {
+          "property_name": "key",
+          "operator": "eq",
+          "property_value": "t5-gw-01"
+        },
+        {
+          "property_name": "timestamp",
+          "operator": "gte",
+          "property_value": "2024-05-20T00:00:00+0000"
+        },
+        {
+          "property_name": "timestamp",
+          "operator": "lt",
+          "property_value": "2024-05-21T00:00:01+0000"
+        }
+      ],
+      "order_by": [
+        "{\"field\": \"timestamp\", \"order\": \"asc\"}"
+      ],
+      "filters_use_property_name_operator_value": true
+    },
+    "create_collection": {
+      "requests": 1,
+      "collection_id": "2d54ef74-4efc-51c4-bb30-9d603d4e6a73",
+      "method_path_ok": true,
+      "key_role": [
+        "master"
+      ],
+      "body_valid_against_sdk_CollectionCreateRequest": true,
+      "schema_sent_equals_IOTO_COLLECTION_SCHEMA": true
+    },
+    "health": {
+      "status": "ok",
+      "requests": 1,
+      "method_path_ok": true
+    },
+    "not_checked": "live IoTO behaviour (server-side validation, ids, Kafka/Cassandra latency, non-idempotent re-sends) - needs onboarding keys; tests/test_ioto.py emulates it with a port of the backend rules"
+  }
+}

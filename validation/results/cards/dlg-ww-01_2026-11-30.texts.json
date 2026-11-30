@@ -1,0 +1,8 @@
+{
+  "dlg-ww-01:2026-11-30:no_fungicide:yellow_rust": {
+    "en": "No fungicide needed now. Disease closest to the treatment threshold: Yellow (stripe) rust, risk 6% (low); growth stage: Emergence and leaf development (GS 11). At an attainable yield of 8.6 t/ha (drought class: Warning) a treatment would not pay off: net benefit -60 €/ha.",
+    "de": "Derzeit ist keine Fungizidbehandlung nötig. Krankheit, die der Behandlungsschwelle am nächsten ist: Gelbrost, Risiko 6 % (niedrig); Entwicklungsstadium: Auflaufen und Blattentwicklung (BBCH 11). Bei einem erreichbaren Ertrag von 8,6 t/ha (Trockenheitsklasse: Warnung) würde sich eine Behandlung nicht lohnen: Nettonutzen -60 €/ha.",
+    "lt": "Purkšti fungicidu dabar nereikia. Arčiausiai purškimo slenksčio esanti liga: Geltonosios rūdys, rizika 6 % (maža); augimo tarpsnis: Dygimas ir lapų vystymasis (BBCH 11). Kai pasiekiamas derlius 8,6 t/ha (sausros klasė: Įspėjimas), purškimas neatsipirktų: grynoji nauda -60 €/ha.",
+    "el": "Δεν απαιτείται ψεκασμός με μυκητοκτόνο προς το παρόν. Ασθένεια πλησιέστερα στο όριο επέμβασης: Κίτρινη σκωρίαση, κίνδυνος 6 % (χαμηλός), στάδιο ανάπτυξης: Φύτρωση και ανάπτυξη φύλλων (BBCH 11). Με εφικτή απόδοση 8,6 t/ha (κατηγορία ξηρασίας: Προειδοποίηση) ένας ψεκασμός δεν θα ήταν συμφέρων: καθαρό όφελος -60 €/ha."
+  }
+}

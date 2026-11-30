@@ -1,0 +1,20 @@
+{
+  "dlg-ww-02-irr:2018-06-21:irrigation:root_zone": {
+    "en": "Irrigate about 30 mm now (one application); start by 2018-06-23. The root-zone water deficit (140 mm) exceeds the readily available water (138 mm of 250 mm total available water), and only 7.2 mm of rain is forecast for the next 3 days. Refilling the root zone needs about 90 mm in total; AgroDuet checks again after 3 days.",
+    "de": "Jetzt etwa 30 mm beregnen (eine Gabe); Beginn bis 23.06.2018. Das Wasserdefizit im Wurzelraum (140 mm) übersteigt das leicht pflanzenverfügbare Wasser (138 mm von insgesamt 250 mm pflanzenverfügbarem Wasser), und für die nächsten 3 Tage sind nur 7,2 mm Regen vorhergesagt. Zum Auffüllen des Wurzelraums sind insgesamt etwa 90 mm nötig; AgroDuet prüft nach 3 Tagen erneut.",
+    "lt": "Dabar drėkinkite apie 30 mm (vienas laistymas); pradėkite iki 2018-06-23. Šaknų zonos vandens trūkumas (140 mm) viršija lengvai prieinamo vandens kiekį (138 mm iš 250 mm viso augalams prieinamo vandens), o per artimiausias 3 dienas prognozuojama tik 7,2 mm kritulių. Šaknų zonai papildyti iš viso reikia apie 90 mm; AgroDuet vėl patikrins po 3 d.",
+    "el": "Αρδεύστε τώρα περίπου 30 mm (μία εφαρμογή), με έναρξη έως 23/06/2018. Το έλλειμμα νερού στο ριζόστρωμα (140 mm) υπερβαίνει το εύκολα διαθέσιμο νερό (138 mm από συνολικά 250 mm διαθέσιμου νερού) και για τις επόμενες 3 ημέρες προβλέπονται μόνο 7,2 mm βροχής. Για την αναπλήρωση του ριζοστρώματος χρειάζονται συνολικά περίπου 90 mm· το AgroDuet ελέγχει ξανά μετά από 3 ημέρες."
+  },
+  "dlg-ww-02-irr:2018-06-21:scouting:drought": {
+    "en": "Drought class: Warning. Check the crop for drought symptoms (leaf rolling, wilting, early senescence) and record them in the scouting form.",
+    "de": "Trockenheitsklasse: Warnung. Bestand auf Trockenstresssymptome (Blattrollen, Welke, vorzeitige Abreife) kontrollieren und im Bonitur-Formular erfassen.",
+    "lt": "Sausros klasė: Įspėjimas. Apžiūrėkite pasėlį, ar nėra sausros požymių (susisukusių lapų, vytimo, ankstyvo senėjimo), ir užregistruokite juos apžiūros formoje.",
+    "el": "Κατηγορία ξηρασίας: Προειδοποίηση. Ελέγξτε την καλλιέργεια για συμπτώματα ξηρασίας (κύλιση φύλλων, μάρανση, πρόωρη γήρανση) και καταγράψτε τα στη φόρμα επιθεώρησης."
+  },
+  "dlg-ww-02-irr:2018-06-21:no_fungicide:brown_rust": {
+    "en": "No fungicide needed now. Disease closest to the treatment threshold: Brown (leaf) rust, risk 6% (low); growth stage: Grain filling (GS 77). At an attainable yield of 8.3 t/ha (drought class: Warning) a treatment would not pay off: net benefit -60 €/ha.",
+    "de": "Derzeit ist keine Fungizidbehandlung nötig. Krankheit, die der Behandlungsschwelle am nächsten ist: Braunrost, Risiko 6 % (niedrig); Entwicklungsstadium: Kornfüllung (BBCH 77). Bei einem erreichbaren Ertrag von 8,3 t/ha (Trockenheitsklasse: Warnung) würde sich eine Behandlung nicht lohnen: Nettonutzen -60 €/ha.",
+    "lt": "Purkšti fungicidu dabar nereikia. Arčiausiai purškimo slenksčio esanti liga: Rudosios rūdys, rizika 6 % (maža); augimo tarpsnis: Grūdų brendimas (BBCH 77). Kai pasiekiamas derlius 8,3 t/ha (sausros klasė: Įspėjimas), purškimas neatsipirktų: grynoji nauda -60 €/ha.",
+    "el": "Δεν απαιτείται ψεκασμός με μυκητοκτόνο προς το παρόν. Ασθένεια πλησιέστερα στο όριο επέμβασης: Καστανή σκωρίαση, κίνδυνος 6 % (χαμηλός), στάδιο ανάπτυξης: Γέμισμα του κόκκου (BBCH 77). Με εφικτή απόδοση 8,3 t/ha (κατηγορία ξηρασίας: Προειδοποίηση) ένας ψεκασμός δεν θα ήταν συμφέρων: καθαρό όφελος -60 €/ha."
+  }
+}

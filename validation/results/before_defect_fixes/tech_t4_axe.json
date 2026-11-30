@@ -1,0 +1,508 @@
+{
+  "generated_at": "2026-11-30T16:27:33+00:00",
+  "axe_core": {
+    "version": "4.14.1",
+    "sha256": "29348999450cdf2849a8e70b7912fc2da85a849da39c0d0d5394f51d4a9ed95c",
+    "verified": true
+  },
+  "scans": [
+    {
+      "view": "field_list",
+      "lang": "en",
+      "viewport": "mobile",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "view": "field_list",
+      "lang": "en",
+      "viewport": "desktop",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "view": "field_list",
+      "lang": "de",
+      "viewport": "mobile",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "view": "field_list",
+      "lang": "de",
+      "viewport": "desktop",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "view": "risk_card",
+      "lang": "en",
+      "viewport": "mobile",
+      "violations": [
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "tags": [
+            "cat.semantics",
+            "best-practice"
+          ],
+          "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-unique?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".rec.prio-1[data-testid=\"recommendation\"]:nth-child(1) > .econ.dec-treat[data-testid=\"econ-box\"]"
+              ],
+              "html": "<section class=\"econ dec-treat\" data-testid=\"econ-box\" aria-label=\"Economic check per hectare\">",
+              "summary": "Fix any of the following:\n  The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".leaflet-control-zoom-out > span[aria-hidden=\"true\"]"
+              ],
+              "html": "<span aria-hidden=\"true\">−</span>",
+              "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+            },
+            {
+              "target": [
+                ".leaflet-control-scale-line"
+              ],
+              "html": "<div class=\"leaflet-control-scale-line\" style=\"width: 81px;\">200 m</div>",
+              "summary": "Fix any of the following:\n  Element's contrast could not be determined because it uses complex text shadows"
+            },
+            {
+              "target": [
+                "a[href$=\"leafletjs.com\"]"
+              ],
+              "html": "<a href=\"https://leafletjs.com\" title=\"A JavaScript library for interactive maps\">",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": [
+                ".map-note > span"
+              ],
+              "html": "<span>Map background switched off in Settings – field outline only.</span>",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "tags": [
+            "cat.semantics",
+            "wcag21a",
+            "wcag253",
+            "EN-301-549",
+            "EN-9.2.5.3",
+            "RGAAv4",
+            "RGAA-6.1.5"
+          ],
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".leaflet-control-zoom-in"
+              ],
+              "html": "<a class=\"leaflet-control-zoom-in\" href=\"#\" title=\"Zoom in\" role=\"button\" aria-label=\"Zoom in\" aria-disabled=\"false\"><span aria-hidden=\"true\">+</span></a>",
+              "summary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
+            },
+            {
+              "target": [
+                ".leaflet-control-zoom-out"
+              ],
+              "html": "<a class=\"leaflet-control-zoom-out\" href=\"#\" title=\"Zoom out\" role=\"button\" aria-label=\"Zoom out\" aria-disabled=\"false\"><span aria-hidden=\"true\">−</span></a>",
+              "summary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "view": "risk_card",
+      "lang": "en",
+      "viewport": "desktop",
+      "violations": [
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "tags": [
+            "cat.semantics",
+            "best-practice"
+          ],
+          "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-unique?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".rec.prio-1[data-testid=\"recommendation\"]:nth-child(1) > .econ.dec-treat[data-testid=\"econ-box\"]"
+              ],
+              "html": "<section class=\"econ dec-treat\" data-testid=\"econ-box\" aria-label=\"Economic check per hectare\">",
+              "summary": "Fix any of the following:\n  The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".badge-replay > span"
+              ],
+              "html": "<span>Replay (historical)</span>",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".replay-hint"
+              ],
+              "html": "<span class=\"small replay-hint\">Historical date for lab validation and demos – not current advice.</span>",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".leaflet-control-zoom-out > span[aria-hidden=\"true\"]"
+              ],
+              "html": "<span aria-hidden=\"true\">−</span>",
+              "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+            },
+            {
+              "target": [
+                ".leaflet-control-scale-line"
+              ],
+              "html": "<div class=\"leaflet-control-scale-line\" style=\"width: 68px;\">100 m</div>",
+              "summary": "Fix any of the following:\n  Element's contrast could not be determined because it uses complex text shadows"
+            },
+            {
+              "target": [
+                "a[href$=\"leafletjs.com\"]"
+              ],
+              "html": "<a href=\"https://leafletjs.com\" title=\"A JavaScript library for interactive maps\">",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": [
+                ".map-note > span"
+              ],
+              "html": "<span>Map background switched off in Settings – field outline only.</span>",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "tags": [
+            "cat.semantics",
+            "wcag21a",
+            "wcag253",
+            "EN-301-549",
+            "EN-9.2.5.3",
+            "RGAAv4",
+            "RGAA-6.1.5"
+          ],
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".leaflet-control-zoom-in"
+              ],
+              "html": "<a class=\"leaflet-control-zoom-in\" href=\"#\" title=\"Zoom in\" role=\"button\" aria-label=\"Zoom in\" aria-disabled=\"false\"><span aria-hidden=\"true\">+</span></a>",
+              "summary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
+            },
+            {
+              "target": [
+                ".leaflet-control-zoom-out"
+              ],
+              "html": "<a class=\"leaflet-control-zoom-out\" href=\"#\" title=\"Zoom out\" role=\"button\" aria-label=\"Zoom out\" aria-disabled=\"false\"><span aria-hidden=\"true\">−</span></a>",
+              "summary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "view": "risk_card",
+      "lang": "de",
+      "viewport": "mobile",
+      "violations": [
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "tags": [
+            "cat.semantics",
+            "best-practice"
+          ],
+          "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-unique?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".rec.prio-1[data-testid=\"recommendation\"]:nth-child(1) > .econ.dec-treat[data-testid=\"econ-box\"]"
+              ],
+              "html": "<section class=\"econ dec-treat\" data-testid=\"econ-box\" aria-label=\"Wirtschaftlichkeit je Hektar\">",
+              "summary": "Fix any of the following:\n  The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".leaflet-control-zoom-out > span[aria-hidden=\"true\"]"
+              ],
+              "html": "<span aria-hidden=\"true\">−</span>",
+              "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+            },
+            {
+              "target": [
+                ".leaflet-control-scale-line"
+              ],
+              "html": "<div class=\"leaflet-control-scale-line\" style=\"width: 81px;\">200 m</div>",
+              "summary": "Fix any of the following:\n  Element's contrast could not be determined because it uses complex text shadows"
+            },
+            {
+              "target": [
+                "a[href$=\"leafletjs.com\"]"
+              ],
+              "html": "<a href=\"https://leafletjs.com\" title=\"A JavaScript library for interactive maps\">",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": [
+                ".map-note > span"
+              ],
+              "html": "<span>Kartenhintergrund in den Einstellungen ausgeschaltet – nur Schlaggrenze.</span>",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "tags": [
+            "cat.semantics",
+            "wcag21a",
+            "wcag253",
+            "EN-301-549",
+            "EN-9.2.5.3",
+            "RGAAv4",
+            "RGAA-6.1.5"
+          ],
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".leaflet-control-zoom-in"
+              ],
+              "html": "<a class=\"leaflet-control-zoom-in\" href=\"#\" title=\"Zoom in\" role=\"button\" aria-label=\"Zoom in\" aria-disabled=\"false\"><span aria-hidden=\"true\">+</span></a>",
+              "summary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
+            },
+            {
+              "target": [
+                ".leaflet-control-zoom-out"
+              ],
+              "html": "<a class=\"leaflet-control-zoom-out\" href=\"#\" title=\"Zoom out\" role=\"button\" aria-label=\"Zoom out\" aria-disabled=\"false\"><span aria-hidden=\"true\">−</span></a>",
+              "summary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "view": "risk_card",
+      "lang": "de",
+      "viewport": "desktop",
+      "violations": [
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "tags": [
+            "cat.semantics",
+            "best-practice"
+          ],
+          "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-unique?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".rec.prio-1[data-testid=\"recommendation\"]:nth-child(1) > .econ.dec-treat[data-testid=\"econ-box\"]"
+              ],
+              "html": "<section class=\"econ dec-treat\" data-testid=\"econ-box\" aria-label=\"Wirtschaftlichkeit je Hektar\">",
+              "summary": "Fix any of the following:\n  The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".badge-replay > span"
+              ],
+              "html": "<span>Rückblick (historisch)</span>",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".replay-hint"
+              ],
+              "html": "<span class=\"small replay-hint\">Historisches Datum für Laborvalidierung und Demos – keine aktuelle Empfehlung.</span>",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            },
+            {
+              "target": [
+                ".leaflet-control-zoom-out > span[aria-hidden=\"true\"]"
+              ],
+              "html": "<span aria-hidden=\"true\">−</span>",
+              "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+            },
+            {
+              "target": [
+                ".leaflet-control-scale-line"
+              ],
+              "html": "<div class=\"leaflet-control-scale-line\" style=\"width: 68px;\">100 m</div>",
+              "summary": "Fix any of the following:\n  Element's contrast could not be determined because it uses complex text shadows"
+            },
+            {
+              "target": [
+                "a[href$=\"leafletjs.com\"]"
+              ],
+              "html": "<a href=\"https://leafletjs.com\" title=\"A JavaScript library for interactive maps\">",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+            },
+            {
+              "target": [
+                ".map-note > span"
+              ],
+              "html": "<span>Kartenhintergrund in den Einstellungen ausgeschaltet – nur Schlaggrenze.</span>",
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "tags": [
+            "cat.semantics",
+            "wcag21a",
+            "wcag253",
+            "EN-301-549",
+            "EN-9.2.5.3",
+            "RGAAv4",
+            "RGAA-6.1.5"
+          ],
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".leaflet-control-zoom-in"
+              ],
+              "html": "<a class=\"leaflet-control-zoom-in\" href=\"#\" title=\"Zoom in\" role=\"button\" aria-label=\"Zoom in\" aria-disabled=\"false\"><span aria-hidden=\"true\">+</span></a>",
+              "summary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
+            },
+            {
+              "target": [
+                ".leaflet-control-zoom-out"
+              ],
+              "html": "<a class=\"leaflet-control-zoom-out\" href=\"#\" title=\"Zoom out\" role=\"button\" aria-label=\"Zoom out\" aria-disabled=\"false\"><span aria-hidden=\"true\">−</span></a>",
+              "summary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "view": "why_drawer",
+      "lang": "en",
+      "viewport": "mobile",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "view": "why_drawer",
+      "lang": "de",
+      "viewport": "mobile",
+      "violations": [],
+      "incomplete": []
+    }
+  ]
+}

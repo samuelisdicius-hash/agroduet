@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+title: "AgroDuet: offline-first, explainable decision support that fuses drought early warning and cereal disease risk into field-level actions (lab prototype)"
+abstract: >-
+  AgroDuet v0.1 is a lab prototype (Technology Readiness Level 4, technology
+  validated in lab). A Python backend (FastAPI, OpenAPI) and an offline-first
+  Progressive Web App (EN, DE, LT, EL) produce one daily risk card per cereal
+  field. The card combines drought indicators (SPI-1/SPI-3, soil-moisture
+  percentile, Sentinel-2 NDVI anomaly, FAO-56 water balance, EDO-style
+  Combined Drought Indicator classes; NOSTRADAMUS M1 outputs when available)
+  with transparent infection-condition rules for cereal diseases (NOSTRADAMUS
+  M4 outputs when available). Drought status lowers attainable yield, which
+  lowers the net benefit of each fungicide decision (in a replay of 34
+  seasons it changed 41 of 7,038 decisions, each by one step). An edge tier buffers
+  sensor readings on disk and raises local alerts during network outages; the
+  edge data are not yet used in the risk card. Defects found in the lab
+  validation (D1-D3, D5-D8; D1: offline start of the PWA when the AgroDuet API
+  serves it) were fixed afterwards and the lab validation was re-run; D4 is
+  open. Parameters are uncalibrated heuristics; outputs are not validated
+  decisions.
+authors:
+  - name: "MB Synergius Lab"
+    country: LT
+version: "0.1.0"
+date-released: "2026-11-30"
+license: Apache-2.0
+keywords:
+  - agriculture
+  - decision support
+  - drought early warning
+  - plant disease risk
+  - cereals
+  - Sentinel-2
+  - STAC
+  - edge computing
+  - progressive web app
+  - NOSTRADAMUS

@@ -1,0 +1,357 @@
+{
+ "generated_at": "2026-11-30T17:53:05+00:00",
+ "script": "validation/science/spi_reference_check.py",
+ "data": {
+  "file": "tests/fixtures/weather_daily_dlg.csv",
+  "sha256": "fd6baf5132f733f790b956723f60a1893a4e56a0407b5458ac18946153fe1879",
+  "start": "1991-01-01",
+  "end": "2025-12-31",
+  "source": "ERA5 (Open-Meteo era5_seamless), DLG Bernburg-Strenzfeld grid cell"
+ },
+ "calibration_period": "1991-2020",
+ "versions": {
+  "python": "3.14.3",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.1",
+  "standard_precip": "2.1.0",
+  "climate_indices": "3.3.0"
+ },
+ "scales": {
+  "spi_90d": {
+   "agroduet_calibration_mean": 0.00045880142228498405,
+   "agroduet_calibration_sd": 1.0000980476472334,
+   "vs_standard_precip": {
+    "all_days": {
+     "n_days": 12695,
+     "pearson_r": 1.0,
+     "mae": 4.393950890752267e-15,
+     "rmse": 9.007765232182222e-15,
+     "bias_agroduet_minus_ref": -3.191635261739791e-16,
+     "max_abs_diff": 1.4521717162097048e-13,
+     "p99_abs_diff": 3.931521774802593e-14,
+     "agreement_spi_below_minus1": 1.0,
+     "days_below_minus1": {
+      "agroduet": 1735,
+      "reference": 1735
+     }
+    },
+    "calibration_period": {
+     "n_days": 10869,
+     "pearson_r": 0.9999999999999996,
+     "mae": 4.431464912480628e-15,
+     "rmse": 8.713339414073843e-15,
+     "bias_agroduet_minus_ref": -3.21691297144569e-16,
+     "max_abs_diff": 8.171241461241152e-14,
+     "p99_abs_diff": 3.781863711083127e-14,
+     "agreement_spi_below_minus1": 1.0,
+     "days_below_minus1": {
+      "agroduet": 1607,
+      "reference": 1607
+     }
+    }
+   },
+   "vs_climate_indices": {
+    "all_days": {
+     "n_days": 12695,
+     "pearson_r": 0.9904689554923406,
+     "mae": 0.10062458862598196,
+     "rmse": 0.1391886619076601,
+     "bias_agroduet_minus_ref": 0.000623430765143315,
+     "max_abs_diff": 1.0172482894084716,
+     "p99_abs_diff": 0.41591189669365064,
+     "agreement_spi_below_minus1": 0.9732178022843639,
+     "days_below_minus1": {
+      "agroduet": 1735,
+      "reference": 1719
+     }
+    },
+    "calibration_period": {
+     "n_days": 10869,
+     "pearson_r": 0.9902043393491088,
+     "mae": 0.10138835322007482,
+     "rmse": 0.13968607568523306,
+     "bias_agroduet_minus_ref": 0.0002477733397469785,
+     "max_abs_diff": 1.0172482894084716,
+     "p99_abs_diff": 0.4157222301237789,
+     "agreement_spi_below_minus1": 0.9728585886466097,
+     "days_below_minus1": {
+      "agroduet": 1607,
+      "reference": 1594
+     }
+    },
+    "note": "AgroDuet values clipped to +-3.09 like climate_indices before comparison"
+   },
+   "example_2018_06_20": {
+    "agroduet": -1.206846902702598,
+    "standard_precip": -1.2068469027025992,
+    "climate_indices": -1.3171928534789568
+   },
+   "distribution_check_calibration_period": {
+    "n_days": 10869,
+    "share_below": {
+     "below_-1.0": 0.14785168828779097,
+     "below_-1.5": 0.064679363326893,
+     "below_-2.0": 0.028705492685619654
+    },
+    "standard_normal_share_below": {
+     "below_-1.0": 0.158655,
+     "below_-1.5": 0.066807,
+     "below_-2.0": 0.02275
+    },
+    "per_calendar_month": {
+     "1": {
+      "mean": -0.0013738663153807153,
+      "sd": 1.0004198233544876,
+      "n": 899
+     },
+     "2": {
+      "mean": 0.0011055851398271805,
+      "sd": 1.0007165227654589,
+      "n": 820
+     },
+     "3": {
+      "mean": 0.0007912755412870494,
+      "sd": 1.0006250624282174,
+      "n": 900
+     },
+     "4": {
+      "mean": 0.000677605286239088,
+      "sd": 1.0006294264327111,
+      "n": 900
+     },
+     "5": {
+      "mean": 0.0003703900217082935,
+      "sd": 1.0005758545561056,
+      "n": 930
+     },
+     "6": {
+      "mean": -0.00025376872467788056,
+      "sd": 1.0005285817118854,
+      "n": 900
+     },
+     "7": {
+      "mean": 0.0006179273231155989,
+      "sd": 1.0006076655354292,
+      "n": 930
+     },
+     "8": {
+      "mean": 0.0018246486813093808,
+      "sd": 1.0007649318775262,
+      "n": 930
+     },
+     "9": {
+      "mean": 0.0021674103463290278,
+      "sd": 1.000809102314193,
+      "n": 900
+     },
+     "10": {
+      "mean": 0.00021938016156954773,
+      "sd": 1.000563042604933,
+      "n": 930
+     },
+     "11": {
+      "mean": -0.00020834236275307037,
+      "sd": 1.0005308592541562,
+      "n": 900
+     },
+     "12": {
+      "mean": -0.0003888229792055509,
+      "sd": 1.0004889475946845,
+      "n": 930
+     }
+    },
+    "max_abs_monthly_mean": 0.0021674103463290278,
+    "monthly_sd_range": [
+     1.0004198233544876,
+     1.000809102314193
+    ],
+    "ks_statistic_vs_n01": 0.020042617959761894,
+    "note": "daily SPI values are serially correlated (overlapping windows): shares are descriptive, no p-value"
+   }
+  },
+  "spi_30d": {
+   "agroduet_calibration_mean": 0.003288018973156964,
+   "agroduet_calibration_sd": 0.9965733110241453,
+   "vs_standard_precip": {
+    "all_days": {
+     "n_days": 12755,
+     "pearson_r": 0.9999999999648573,
+     "mae": 4.7389648449696204e-07,
+     "rmse": 8.439174546432566e-06,
+     "bias_agroduet_minus_ref": -4.738964810026269e-07,
+     "max_abs_diff": 0.0003326862661454655,
+     "p99_abs_diff": 4.267336768395381e-06,
+     "agreement_spi_below_minus1": 1.0,
+     "days_below_minus1": {
+      "agroduet": 1865,
+      "reference": 1865
+     }
+    },
+    "calibration_period": {
+     "n_days": 10929,
+     "pearson_r": 0.9999999999590122,
+     "mae": 5.23676379940773e-07,
+     "rmse": 9.10525068351124e-06,
+     "bias_agroduet_minus_ref": -5.236763769765564e-07,
+     "max_abs_diff": 0.0003326862661454655,
+     "p99_abs_diff": 4.8316876994823795e-06,
+     "agreement_spi_below_minus1": 1.0,
+     "days_below_minus1": {
+      "agroduet": 1702,
+      "reference": 1702
+     }
+    }
+   },
+   "vs_climate_indices": {
+    "all_days": {
+     "n_days": 12755,
+     "pearson_r": 0.9840538856491912,
+     "mae": 0.13333789045215233,
+     "rmse": 0.17844217412604158,
+     "bias_agroduet_minus_ref": 0.0005654766834711732,
+     "max_abs_diff": 1.225222406909304,
+     "p99_abs_diff": 0.5335873077115005,
+     "agreement_spi_below_minus1": 0.9716189729517836,
+     "days_below_minus1": {
+      "agroduet": 1865,
+      "reference": 1923
+     }
+    },
+    "calibration_period": {
+     "n_days": 10929,
+     "pearson_r": 0.9839576002276741,
+     "mae": 0.13307162570646908,
+     "rmse": 0.17808341080293252,
+     "bias_agroduet_minus_ref": 0.0009653361914920073,
+     "max_abs_diff": 1.225222406909304,
+     "p99_abs_diff": 0.5313364342481441,
+     "agreement_spi_below_minus1": 0.9695306066428767,
+     "days_below_minus1": {
+      "agroduet": 1702,
+      "reference": 1743
+     }
+    },
+    "note": "AgroDuet values clipped to +-3.09 like climate_indices before comparison"
+   },
+   "example_2018_06_20": {
+    "agroduet": -1.9238765701475788,
+    "standard_precip": -1.9238765701475735,
+    "climate_indices": -1.994207518555481
+   },
+   "distribution_check_calibration_period": {
+    "n_days": 10929,
+    "share_below": {
+     "below_-1.0": 0.15573245493640772,
+     "below_-1.5": 0.06340927806752676,
+     "below_-2.0": 0.027998902003842988
+    },
+    "standard_normal_share_below": {
+     "below_-1.0": 0.158655,
+     "below_-1.5": 0.066807,
+     "below_-2.0": 0.02275
+    },
+    "per_calendar_month": {
+     "1": {
+      "mean": 0.005579821417905756,
+      "sd": 1.0017206524450062,
+      "n": 901
+     },
+     "2": {
+      "mean": 0.0037855744677801964,
+      "sd": 1.001263277375388,
+      "n": 848
+     },
+     "3": {
+      "mean": 0.0013024539508994435,
+      "sd": 1.000754963428571,
+      "n": 930
+     },
+     "4": {
+      "mean": 0.0010665548741728074,
+      "sd": 1.0008130804316497,
+      "n": 900
+     },
+     "5": {
+      "mean": -0.0015851301729371044,
+      "sd": 1.000280735698351,
+      "n": 930
+     },
+     "6": {
+      "mean": -0.0002439492729255625,
+      "sd": 1.0004998026818754,
+      "n": 900
+     },
+     "7": {
+      "mean": 0.003683298213603667,
+      "sd": 1.001321601559108,
+      "n": 930
+     },
+     "8": {
+      "mean": 0.0006491415908133054,
+      "sd": 1.0006784400168613,
+      "n": 930
+     },
+     "9": {
+      "mean": -0.001344735585934059,
+      "sd": 1.0002851820096492,
+      "n": 900
+     },
+     "10": {
+      "mean": 0.0020657447988782045,
+      "sd": 1.0009349776686924,
+      "n": 930
+     },
+     "11": {
+      "mean": 0.022980493601262073,
+      "sd": 0.9536243049922699,
+      "n": 900
+     },
+     "12": {
+      "mean": 0.0019324979160586424,
+      "sd": 1.0009488242964484,
+      "n": 930
+     }
+    },
+    "max_abs_monthly_mean": 0.022980493601262073,
+    "monthly_sd_range": [
+     0.9536243049922699,
+     1.0017206524450062
+    ],
+    "ks_statistic_vs_n01": 0.01880861103309056,
+    "note": "daily SPI values are serially correlated (overlapping windows): shares are descriptive, no p-value"
+   }
+  }
+ },
+ "figure": "validation/results/science_spi_reference.png",
+ "requested_summary_1991_2025": {
+  "spi_90d": {
+   "vs_standard_precip": {
+    "n_days": 12695,
+    "pearson_r": 1.0,
+    "mae": 4.393950890752267e-15,
+    "max_abs_diff": 1.4521717162097048e-13
+   },
+   "vs_climate_indices": {
+    "n_days": 12695,
+    "pearson_r": 0.9904689554923406,
+    "mae": 0.10062458862598196,
+    "max_abs_diff": 1.0172482894084716
+   }
+  },
+  "spi_30d": {
+   "vs_standard_precip": {
+    "n_days": 12755,
+    "pearson_r": 0.9999999999648573,
+    "mae": 4.7389648449696204e-07,
+    "max_abs_diff": 0.0003326862661454655
+   },
+   "vs_climate_indices": {
+    "n_days": 12755,
+    "pearson_r": 0.9840538856491912,
+    "mae": 0.13333789045215233,
+    "max_abs_diff": 1.225222406909304
+   }
+  }
+ }
+}

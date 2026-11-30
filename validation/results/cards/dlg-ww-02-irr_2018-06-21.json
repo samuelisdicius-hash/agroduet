@@ -1,0 +1,683 @@
+{
+  "field_id": "dlg-ww-02-irr",
+  "date": "2018-06-21",
+  "generated_at": "2026-11-30T17:54:43Z",
+  "growth_stage": {
+    "date": "2018-06-21",
+    "zadoks": 77,
+    "label_key": "gs.grain_fill",
+    "gdd_since_sowing": 2183.4,
+    "source": "agroduet-gdd"
+  },
+  "drought": {
+    "date": "2018-06-21",
+    "cdi_class": "warning",
+    "spi_1": -1.88,
+    "spi_3": -1.19,
+    "soil_moisture_percentile": 9.3,
+    "ndvi_anomaly_z": null,
+    "water_deficit_mm": 140.2,
+    "outlook_7d": "stable",
+    "drivers": [
+      {
+        "key": "driver.spi_3",
+        "value": -1.19,
+        "unit": "",
+        "weight": 0.0,
+        "source": "agroduet-indicators"
+      },
+      {
+        "key": "driver.spi_1",
+        "value": -1.88,
+        "unit": "",
+        "weight": 0.0,
+        "source": "agroduet-indicators"
+      },
+      {
+        "key": "driver.soil_moisture_percentile",
+        "value": 9.3,
+        "unit": "%",
+        "weight": 0.0,
+        "source": "agroduet-indicators"
+      },
+      {
+        "key": "driver.water_deficit",
+        "value": 140.2,
+        "unit": "mm",
+        "weight": 0.0,
+        "source": "agroduet-indicators"
+      },
+      {
+        "key": "driver.forecast_balance",
+        "value": -15.9,
+        "unit": "mm",
+        "weight": 0.0,
+        "source": "agroduet-indicators"
+      }
+    ],
+    "source": "agroduet-indicators"
+  },
+  "diseases": [
+    {
+      "disease": "septoria_tritici",
+      "date": "2018-06-21",
+      "score": 0.016,
+      "level": "low",
+      "infection_events_14d": 0,
+      "forecast_scores": [
+        0.054,
+        0.085,
+        0.122
+      ],
+      "drivers": [
+        {
+          "key": "driver.infection_events_14d",
+          "value": 0.0,
+          "unit": "events",
+          "weight": 0.0,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.leaf_wetness_hours",
+          "value": 9.0,
+          "unit": "h",
+          "weight": 0.0312,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.rain_splash_events",
+          "value": 0.0,
+          "unit": "days",
+          "weight": 0.0,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.temperature_window",
+          "value": 19.4,
+          "unit": "degC",
+          "weight": 0.0,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.growth_stage_window",
+          "value": 0.5,
+          "unit": "factor",
+          "weight": -0.0156,
+          "source": "agroduet-rules"
+        }
+      ],
+      "source": "agroduet-rules"
+    },
+    {
+      "disease": "yellow_rust",
+      "date": "2018-06-21",
+      "score": 0.0,
+      "level": "low",
+      "infection_events_14d": 0,
+      "forecast_scores": [
+        0.024,
+        0.044,
+        0.044
+      ],
+      "drivers": [
+        {
+          "key": "driver.infection_events_14d",
+          "value": 0.0,
+          "unit": "events",
+          "weight": 0.0,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.leaf_wetness_hours",
+          "value": 0.0,
+          "unit": "h",
+          "weight": 0.0,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.temperature_window",
+          "value": 19.4,
+          "unit": "degC",
+          "weight": 0.0,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.growth_stage_window",
+          "value": 0.5,
+          "unit": "factor",
+          "weight": 0.0,
+          "source": "agroduet-rules"
+        }
+      ],
+      "source": "agroduet-rules"
+    },
+    {
+      "disease": "brown_rust",
+      "date": "2018-06-21",
+      "score": 0.057,
+      "level": "low",
+      "infection_events_14d": 0,
+      "forecast_scores": [
+        0.085,
+        0.094,
+        0.119
+      ],
+      "drivers": [
+        {
+          "key": "driver.infection_events_14d",
+          "value": 0.0,
+          "unit": "events",
+          "weight": 0.0549,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.leaf_wetness_hours",
+          "value": 9.0,
+          "unit": "h",
+          "weight": 0.0875,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.temperature_window",
+          "value": 19.4,
+          "unit": "degC",
+          "weight": 0.0,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.growth_stage_window",
+          "value": 0.4,
+          "unit": "factor",
+          "weight": -0.0854,
+          "source": "agroduet-rules"
+        }
+      ],
+      "source": "agroduet-rules"
+    },
+    {
+      "disease": "powdery_mildew",
+      "date": "2018-06-21",
+      "score": 0.0,
+      "level": "low",
+      "infection_events_14d": 2,
+      "forecast_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "drivers": [
+        {
+          "key": "driver.infection_events_14d",
+          "value": 2.0,
+          "unit": "events",
+          "weight": 0.4804,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.humid_hours",
+          "value": 20.0,
+          "unit": "h",
+          "weight": 0.2857,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.temperature_window",
+          "value": 19.4,
+          "unit": "degC",
+          "weight": 0.0,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.growth_stage_window",
+          "value": 0.0,
+          "unit": "factor",
+          "weight": -0.7661,
+          "source": "agroduet-rules"
+        }
+      ],
+      "source": "agroduet-rules"
+    },
+    {
+      "disease": "fusarium_head_blight",
+      "date": "2018-06-21",
+      "score": 0.0,
+      "level": "low",
+      "infection_events_14d": 0,
+      "forecast_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "drivers": [
+        {
+          "key": "driver.infection_events_14d",
+          "value": 0.0,
+          "unit": "events",
+          "weight": 0.0,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.leaf_wetness_hours",
+          "value": 3.0,
+          "unit": "h",
+          "weight": 0.0167,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.rain_splash_events",
+          "value": 2.0,
+          "unit": "h",
+          "weight": 0.025,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.temperature_window",
+          "value": 19.4,
+          "unit": "degC",
+          "weight": 0.0,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.growth_stage_window",
+          "value": 0.0,
+          "unit": "factor",
+          "weight": -0.0417,
+          "source": "agroduet-rules"
+        }
+      ],
+      "source": "agroduet-rules"
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "dlg-ww-02-irr:2018-06-21:irrigation:root_zone",
+      "kind": "irrigation",
+      "priority": 1,
+      "window_start": "2018-06-21",
+      "window_end": "2018-06-23",
+      "target": "root_zone",
+      "amount": 30.0,
+      "economic": null,
+      "confidence": 0.8,
+      "explanation": {
+        "summary_key": "rec.irrigation",
+        "params": {
+          "amount": 30.0,
+          "total": 90.0,
+          "max_application": 30.0,
+          "interval": 3,
+          "depletion": 140.2,
+          "raw": 137.5,
+          "taw": 250.0,
+          "rain_3d": 7.2,
+          "cdi_class": "drought.warning",
+          "gs": "gs.grain_fill",
+          "zadoks": 77,
+          "window_end": "2018-06-23",
+          "confidence_pct": 80
+        },
+        "text": "Irrigate about 30 mm now (one application); start by 2018-06-23. The root-zone water deficit (140 mm) exceeds the readily available water (138 mm of 250 mm total available water), and only 7.2 mm of rain is forecast for the next 3 days. Refilling the root zone needs about 90 mm in total; AgroDuet checks again after 3 days.",
+        "drivers": [
+          {
+            "key": "driver.water_deficit",
+            "value": 140.2,
+            "unit": "mm",
+            "weight": 0.0,
+            "source": "agroduet-indicators"
+          },
+          {
+            "key": "driver.readily_available_water",
+            "value": 137.5,
+            "unit": "mm",
+            "weight": 0.0,
+            "source": "agroduet-indicators"
+          },
+          {
+            "key": "driver.total_available_water",
+            "value": 250.0,
+            "unit": "mm",
+            "weight": 0.0,
+            "source": "agroduet-indicators"
+          },
+          {
+            "key": "driver.irrigation_amount",
+            "value": 30.0,
+            "unit": "mm",
+            "weight": 0.0,
+            "source": "agroduet-indicators"
+          },
+          {
+            "key": "driver.forecast_rain_3d",
+            "value": 7.2,
+            "unit": "mm",
+            "weight": 0.0,
+            "source": "external"
+          },
+          {
+            "key": "driver.mean_temperature_7d",
+            "value": 19.4,
+            "unit": "degC",
+            "weight": 0.0,
+            "source": "external"
+          },
+          {
+            "key": "driver.irrigation_need_total",
+            "value": 90.0,
+            "unit": "mm",
+            "weight": 0.0,
+            "source": "agroduet-indicators"
+          }
+        ],
+        "data_sources": [
+          "open-meteo-era5",
+          "agroduet-indicators",
+          "agroduet-gdd"
+        ],
+        "limitations": [
+          "limit.irrigation_rule_heuristic",
+          "limit.irrigation_assumed_applied",
+          "limit.indicators_baseline",
+          "limit.replay_reference_period",
+          "limitation.reanalysis_not_insitu",
+          "limitation.cdi_adapted_from_edo",
+          "limitation.ndvi_unavailable",
+          "limitation.wb_initial_fc",
+          "limit.replay_perfect_forecast"
+        ]
+      }
+    },
+    {
+      "id": "dlg-ww-02-irr:2018-06-21:scouting:drought",
+      "kind": "scouting",
+      "priority": 3,
+      "window_start": "2018-06-21",
+      "window_end": "2018-06-23",
+      "target": "drought",
+      "amount": null,
+      "economic": null,
+      "confidence": 0.8,
+      "explanation": {
+        "summary_key": "rec.scouting_drought",
+        "params": {
+          "cdi_class": "drought.warning",
+          "gs": "gs.grain_fill",
+          "zadoks": 77,
+          "outlook": "drought.outlook.stable",
+          "window_end": "2018-06-23",
+          "confidence_pct": 80
+        },
+        "text": "Drought class: Warning. Check the crop for drought symptoms (leaf rolling, wilting, early senescence) and record them in the scouting form.",
+        "drivers": [
+          {
+            "key": "driver.spi_3",
+            "value": -1.19,
+            "unit": "",
+            "weight": 0.0,
+            "source": "agroduet-indicators"
+          },
+          {
+            "key": "driver.spi_1",
+            "value": -1.88,
+            "unit": "",
+            "weight": 0.0,
+            "source": "agroduet-indicators"
+          },
+          {
+            "key": "driver.soil_moisture_percentile",
+            "value": 9.3,
+            "unit": "%",
+            "weight": 0.0,
+            "source": "agroduet-indicators"
+          },
+          {
+            "key": "driver.water_deficit",
+            "value": 140.2,
+            "unit": "mm",
+            "weight": 0.0,
+            "source": "agroduet-indicators"
+          },
+          {
+            "key": "driver.forecast_balance",
+            "value": -15.9,
+            "unit": "mm",
+            "weight": 0.0,
+            "source": "agroduet-indicators"
+          }
+        ],
+        "data_sources": [
+          "open-meteo-era5",
+          "agroduet-indicators"
+        ],
+        "limitations": [
+          "limit.indicators_baseline",
+          "limit.replay_reference_period",
+          "limitation.reanalysis_not_insitu",
+          "limitation.cdi_adapted_from_edo",
+          "limitation.ndvi_unavailable",
+          "limitation.wb_initial_fc",
+          "limit.replay_perfect_forecast"
+        ]
+      }
+    },
+    {
+      "id": "dlg-ww-02-irr:2018-06-21:no_fungicide:brown_rust",
+      "kind": "no_fungicide",
+      "priority": 3,
+      "window_start": null,
+      "window_end": null,
+      "target": "brown_rust",
+      "amount": null,
+      "economic": {
+        "yield_potential_t_ha": 8.312,
+        "expected_loss_t_ha": 0.002,
+        "avoidable_loss_eur_ha": 0.23,
+        "treatment_cost_eur_ha": 60.0,
+        "net_benefit_eur_ha": -59.77,
+        "price_eur_t": 210.0,
+        "decision": "do_not_treat"
+      },
+      "confidence": 0.8,
+      "explanation": {
+        "summary_key": "rec.no_fungicide",
+        "params": {
+          "disease": "disease.brown_rust",
+          "disease_id": "brown_rust",
+          "score_pct": 6,
+          "level": "level.low",
+          "gs": "gs.grain_fill",
+          "zadoks": 77,
+          "yield_pot": 8.312,
+          "expected_yield": 9.5,
+          "yield_factor": 0.875,
+          "cdi_class": "drought.warning",
+          "expected_loss": 0.002,
+          "avoidable": 0.23,
+          "cost": 60.0,
+          "net": -59.77,
+          "price": 210.0,
+          "band": 10.0,
+          "decision": "decision.do_not_treat",
+          "source": "source.agroduet-rules",
+          "confidence_pct": 80
+        },
+        "text": "No fungicide needed now. Disease closest to the treatment threshold: Brown (leaf) rust, risk 6% (low); growth stage: Grain filling (GS 77). At an attainable yield of 8.3 t/ha (drought class: Warning) a treatment would not pay off: net benefit -60 €/ha.",
+        "drivers": [
+          {
+            "key": "driver.risk_score",
+            "value": 0.057,
+            "unit": "0-1",
+            "weight": 0.0,
+            "source": "agroduet-rules"
+          },
+          {
+            "key": "driver.damage_fraction",
+            "value": 0.003,
+            "unit": "0-1",
+            "weight": 0.0,
+            "source": "agroduet-rules"
+          },
+          {
+            "key": "driver.max_loss_fraction",
+            "value": 0.18,
+            "unit": "0-1",
+            "weight": 0.0,
+            "source": "agroduet-rules"
+          },
+          {
+            "key": "driver.stage_sensitivity",
+            "value": 0.325,
+            "unit": "0-1",
+            "weight": 0.0,
+            "source": "agroduet-rules"
+          },
+          {
+            "key": "driver.drought_yield_factor",
+            "value": 0.875,
+            "unit": "0-1",
+            "weight": 0.0,
+            "source": "agroduet-indicators"
+          },
+          {
+            "key": "driver.yield_potential",
+            "value": 8.312,
+            "unit": "t/ha",
+            "weight": 0.0,
+            "source": "agroduet-indicators"
+          },
+          {
+            "key": "driver.expected_loss",
+            "value": 0.002,
+            "unit": "t/ha",
+            "weight": 0.0,
+            "source": "agroduet-rules"
+          },
+          {
+            "key": "driver.avoidable_loss",
+            "value": 0.23,
+            "unit": "EUR/ha",
+            "weight": 0.0,
+            "source": "agroduet-rules"
+          },
+          {
+            "key": "driver.treatment_cost",
+            "value": 60.0,
+            "unit": "EUR/ha",
+            "weight": 0.0,
+            "source": "agroduet-rules"
+          },
+          {
+            "key": "driver.net_benefit",
+            "value": -59.77,
+            "unit": "EUR/ha",
+            "weight": 0.0,
+            "source": "agroduet-rules"
+          },
+          {
+            "key": "driver.infection_events_14d",
+            "value": 0.0,
+            "unit": "events",
+            "weight": 0.0549,
+            "source": "agroduet-rules"
+          },
+          {
+            "key": "driver.leaf_wetness_hours",
+            "value": 9.0,
+            "unit": "h",
+            "weight": 0.0875,
+            "source": "agroduet-rules"
+          },
+          {
+            "key": "driver.temperature_window",
+            "value": 19.4,
+            "unit": "degC",
+            "weight": 0.0,
+            "source": "agroduet-rules"
+          },
+          {
+            "key": "driver.growth_stage_window",
+            "value": 0.4,
+            "unit": "factor",
+            "weight": -0.0854,
+            "source": "agroduet-rules"
+          }
+        ],
+        "data_sources": [
+          "open-meteo-era5",
+          "agroduet-gdd",
+          "agroduet-rules",
+          "agroduet-indicators",
+          "agroduet-economics"
+        ],
+        "limitations": [
+          "limit.rules_baseline",
+          "limit.loss_parameters_heuristic",
+          "limit.per_disease_economics",
+          "limit.expected_yield_assumption",
+          "limit.irrigated_water_stress",
+          "limit.yield_potential_heuristic",
+          "limit.irrigation_assumed_applied",
+          "limit.indicators_baseline",
+          "limit.replay_reference_period",
+          "limit.economics_defaults",
+          "limit.replay_perfect_forecast"
+        ]
+      }
+    }
+  ],
+  "overall_level": "high",
+  "data_sources": [
+    {
+      "id": "open-meteo-era5",
+      "name": "ERA5 / ERA5-Land reanalysis (archive) and weather forecasts via Open-Meteo",
+      "provider": "Open-Meteo.com; reanalysis by ECMWF / Copernicus Climate Change Service (C3S)",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), Open-Meteo.com; contains modified Copernicus Climate Change Service information",
+      "retrieved_at": "2026-11-30T11:24:28Z",
+      "freshness_hours": 51858.9,
+      "nostradamus_component": null
+    },
+    {
+      "id": "agroduet-gdd",
+      "name": "AgroDuet thermal-time phenology (Zadoks growth stage)",
+      "provider": "MB Synergius Lab - AgroDuet lab prototype (TRL 4)",
+      "url": null,
+      "license": "Apache-2.0",
+      "retrieved_at": null,
+      "freshness_hours": null,
+      "nostradamus_component": null
+    },
+    {
+      "id": "agroduet-indicators",
+      "name": "AgroDuet drought indicators (SPI-1/SPI-3, soil-moisture percentile, NDVI anomaly, FAO-56 bucket)",
+      "provider": "MB Synergius Lab - AgroDuet lab prototype (TRL 4)",
+      "url": null,
+      "license": "Apache-2.0",
+      "retrieved_at": null,
+      "freshness_hours": null,
+      "nostradamus_component": null
+    },
+    {
+      "id": "agroduet-rules",
+      "name": "AgroDuet baseline infection-condition rules (literature-based heuristics)",
+      "provider": "MB Synergius Lab - AgroDuet lab prototype (TRL 4)",
+      "url": null,
+      "license": "Apache-2.0",
+      "retrieved_at": null,
+      "freshness_hours": null,
+      "nostradamus_component": null
+    },
+    {
+      "id": "agroduet-economics",
+      "name": "AgroDuet economic threshold model (drought-adjusted yield x loss x efficacy x price vs. cost)",
+      "provider": "MB Synergius Lab - AgroDuet lab prototype (TRL 4)",
+      "url": null,
+      "license": "Apache-2.0",
+      "retrieved_at": null,
+      "freshness_hours": null,
+      "nostradamus_component": null
+    }
+  ],
+  "offline_valid_until": "2026-12-30T17:54:43Z",
+  "mode": "replay",
+  "version": "0.1.0"
+}

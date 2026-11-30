@@ -1,0 +1,479 @@
+{
+  "field_id": "dlg-ww-01",
+  "date": "2024-05-20",
+  "generated_at": "2026-11-30T08:00:00Z",
+  "growth_stage": {
+    "date": "2024-05-20",
+    "zadoks": 39,
+    "label_key": "gs.stem_elongation",
+    "gdd_since_sowing": 1050.0,
+    "source": "agroduet-gdd"
+  },
+  "drought": {
+    "date": "2024-05-20",
+    "cdi_class": "normal",
+    "spi_1": 1.1,
+    "spi_3": 0.4,
+    "soil_moisture_percentile": 68.0,
+    "ndvi_anomaly_z": 0.3,
+    "water_deficit_mm": 18.0,
+    "outlook_7d": "stable",
+    "drivers": [
+      {
+        "key": "driver.soil_moisture_percentile",
+        "value": 68.0,
+        "unit": "%",
+        "weight": -0.2,
+        "source": "agroduet-indicators"
+      },
+      {
+        "key": "driver.spi_1",
+        "value": 1.1,
+        "unit": "",
+        "weight": -0.15,
+        "source": "agroduet-indicators"
+      },
+      {
+        "key": "driver.spi_3",
+        "value": 0.4,
+        "unit": "",
+        "weight": -0.1,
+        "source": "agroduet-indicators"
+      },
+      {
+        "key": "driver.ndvi_anomaly_z",
+        "value": 0.3,
+        "unit": "",
+        "weight": -0.05,
+        "source": "nostradamus-datacube"
+      }
+    ],
+    "source": "agroduet-indicators"
+  },
+  "diseases": [
+    {
+      "disease": "septoria_tritici",
+      "date": "2024-05-20",
+      "score": 0.81,
+      "level": "high",
+      "infection_events_14d": 3,
+      "forecast_scores": [
+        0.84,
+        0.78,
+        0.7
+      ],
+      "drivers": [
+        {
+          "key": "driver.infection_events_14d",
+          "value": 3.0,
+          "unit": "",
+          "weight": 0.3,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.leaf_wetness_hours_7d",
+          "value": 41.0,
+          "unit": "h",
+          "weight": 0.22,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.rain_events_7d",
+          "value": 4.0,
+          "unit": "",
+          "weight": 0.17,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.mean_temp_7d",
+          "value": 14.2,
+          "unit": "°C",
+          "weight": 0.07,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.growth_stage_susceptibility",
+          "value": 1.0,
+          "unit": "",
+          "weight": 0.05,
+          "source": "agroduet-rules"
+        }
+      ],
+      "source": "agroduet-rules"
+    },
+    {
+      "disease": "yellow_rust",
+      "date": "2024-05-20",
+      "score": 0.41,
+      "level": "moderate",
+      "infection_events_14d": 1,
+      "forecast_scores": [
+        0.43,
+        0.45,
+        0.44
+      ],
+      "drivers": [
+        {
+          "key": "driver.hours_rh_above_90_7d",
+          "value": 33.0,
+          "unit": "h",
+          "weight": 0.16,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.mean_temp_7d",
+          "value": 14.2,
+          "unit": "°C",
+          "weight": 0.15,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.infection_events_14d",
+          "value": 1.0,
+          "unit": "",
+          "weight": 0.1,
+          "source": "agroduet-rules"
+        }
+      ],
+      "source": "agroduet-rules"
+    },
+    {
+      "disease": "powdery_mildew",
+      "date": "2024-05-20",
+      "score": 0.27,
+      "level": "low",
+      "infection_events_14d": 0,
+      "forecast_scores": [
+        0.26,
+        0.25,
+        0.25
+      ],
+      "drivers": [
+        {
+          "key": "driver.growth_stage_susceptibility",
+          "value": 1.0,
+          "unit": "",
+          "weight": 0.15,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.mean_temp_7d",
+          "value": 14.2,
+          "unit": "°C",
+          "weight": 0.1,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.hours_rh_above_90_7d",
+          "value": 33.0,
+          "unit": "h",
+          "weight": 0.07,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.rain_events_7d",
+          "value": 4.0,
+          "unit": "",
+          "weight": -0.05,
+          "source": "agroduet-rules"
+        }
+      ],
+      "source": "agroduet-rules"
+    },
+    {
+      "disease": "brown_rust",
+      "date": "2024-05-20",
+      "score": 0.14,
+      "level": "low",
+      "infection_events_14d": 0,
+      "forecast_scores": [
+        0.15,
+        0.16,
+        0.16
+      ],
+      "drivers": [
+        {
+          "key": "driver.hours_rh_above_90_7d",
+          "value": 33.0,
+          "unit": "h",
+          "weight": 0.08,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.mean_temp_7d",
+          "value": 14.2,
+          "unit": "°C",
+          "weight": 0.06,
+          "source": "agroduet-rules"
+        }
+      ],
+      "source": "agroduet-rules"
+    },
+    {
+      "disease": "fusarium_head_blight",
+      "date": "2024-05-20",
+      "score": 0.09,
+      "level": "low",
+      "infection_events_14d": 0,
+      "forecast_scores": [
+        0.1,
+        0.12,
+        0.15
+      ],
+      "drivers": [
+        {
+          "key": "driver.rain_events_7d",
+          "value": 4.0,
+          "unit": "",
+          "weight": 0.06,
+          "source": "agroduet-rules"
+        },
+        {
+          "key": "driver.growth_stage_susceptibility",
+          "value": 0.2,
+          "unit": "",
+          "weight": 0.03,
+          "source": "agroduet-rules"
+        }
+      ],
+      "source": "agroduet-rules"
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "dlg-ww-01-2024-05-20-septoria",
+      "kind": "fungicide",
+      "priority": 1,
+      "window_start": "2024-05-21",
+      "window_end": "2024-05-25",
+      "target": "septoria_tritici",
+      "amount": null,
+      "economic": {
+        "yield_potential_t_ha": 9.0,
+        "expected_loss_t_ha": 0.62,
+        "avoidable_loss_eur_ha": 91.14,
+        "treatment_cost_eur_ha": 60.0,
+        "net_benefit_eur_ha": 31.14,
+        "price_eur_t": 210.0,
+        "decision": "treat"
+      },
+      "confidence": 0.62,
+      "explanation": {
+        "summary_key": "rec.fungicide.treat",
+        "params": {
+          "disease": "septoria_tritici",
+          "window_start": "2024-05-21",
+          "window_end": "2024-05-25",
+          "net_benefit_eur_ha": 31.14
+        },
+        "text": "Protect the crop against Septoria leaf blotch between May 21, 2024 and May 25, 2024: expected net benefit +€31 per ha.",
+        "drivers": [
+          {
+            "key": "driver.infection_events_14d",
+            "value": 3.0,
+            "unit": "",
+            "weight": 0.3,
+            "source": "agroduet-rules"
+          },
+          {
+            "key": "driver.leaf_wetness_hours_7d",
+            "value": 41.0,
+            "unit": "h",
+            "weight": 0.22,
+            "source": "agroduet-rules"
+          },
+          {
+            "key": "driver.rain_events_7d",
+            "value": 4.0,
+            "unit": "",
+            "weight": 0.17,
+            "source": "agroduet-rules"
+          },
+          {
+            "key": "driver.growth_stage_susceptibility",
+            "value": 1.0,
+            "unit": "",
+            "weight": 0.05,
+            "source": "agroduet-rules"
+          },
+          {
+            "key": "driver.yield_potential_t_ha",
+            "value": 9.0,
+            "unit": "t/ha",
+            "weight": 0.0,
+            "source": "agroduet-indicators"
+          },
+          {
+            "key": "driver.net_benefit_eur_ha",
+            "value": 31.14,
+            "unit": "€/ha",
+            "weight": 0.0,
+            "source": "agroduet-rules"
+          }
+        ],
+        "data_sources": [
+          "open-meteo-era5",
+          "agroduet-rules",
+          "agroduet-indicators",
+          "nostradamus-germany-dc-s2_l2a"
+        ],
+        "limitations": [
+          "limitation.mock_data",
+          "limitation.rules_not_m4",
+          "limitation.reanalysis_not_insitu",
+          "limitation.thresholds_uncalibrated",
+          "limitation.economic_simplified"
+        ]
+      }
+    },
+    {
+      "id": "dlg-ww-01-2024-05-20-scout-yellow_rust",
+      "kind": "scouting",
+      "priority": 2,
+      "window_start": "2024-05-20",
+      "window_end": "2024-05-23",
+      "target": "yellow_rust",
+      "amount": null,
+      "economic": null,
+      "confidence": 0.5,
+      "explanation": {
+        "summary_key": "rec.scouting.check_disease",
+        "params": {
+          "disease": "yellow_rust",
+          "days": 3
+        },
+        "text": "Scout for Yellow rust on the upper leaves within the next 3 days.",
+        "drivers": [
+          {
+            "key": "driver.hours_rh_above_90_7d",
+            "value": 33.0,
+            "unit": "h",
+            "weight": 0.16,
+            "source": "agroduet-rules"
+          },
+          {
+            "key": "driver.mean_temp_7d",
+            "value": 14.2,
+            "unit": "°C",
+            "weight": 0.15,
+            "source": "agroduet-rules"
+          },
+          {
+            "key": "driver.infection_events_14d",
+            "value": 1.0,
+            "unit": "",
+            "weight": 0.1,
+            "source": "agroduet-rules"
+          }
+        ],
+        "data_sources": [
+          "open-meteo-era5",
+          "agroduet-rules"
+        ],
+        "limitations": [
+          "limitation.mock_data",
+          "limitation.rules_not_m4",
+          "limitation.thresholds_uncalibrated"
+        ]
+      }
+    },
+    {
+      "id": "dlg-ww-01-2024-05-20-nitrogen",
+      "kind": "nitrogen_timing",
+      "priority": 3,
+      "window_start": null,
+      "window_end": null,
+      "target": "nitrogen",
+      "amount": null,
+      "economic": null,
+      "confidence": 0.6,
+      "explanation": {
+        "summary_key": "rec.nitrogen.no_delay",
+        "params": {
+          "sm_percentile": 68
+        },
+        "text": "Topsoil moisture is adequate (percentile 68): the planned nitrogen top-dressing need not be delayed.",
+        "drivers": [
+          {
+            "key": "driver.soil_moisture_percentile",
+            "value": 68.0,
+            "unit": "%",
+            "weight": 0.0,
+            "source": "agroduet-indicators"
+          },
+          {
+            "key": "driver.forecast_precip_7d_mm",
+            "value": 12.0,
+            "unit": "mm",
+            "weight": 0.0,
+            "source": "external"
+          }
+        ],
+        "data_sources": [
+          "open-meteo-era5",
+          "agroduet-indicators"
+        ],
+        "limitations": [
+          "limitation.mock_data",
+          "limitation.thresholds_uncalibrated"
+        ]
+      }
+    }
+  ],
+  "overall_level": "high",
+  "data_sources": [
+    {
+      "id": "open-meteo-era5",
+      "name": "ERA5 / ERA5-Land reanalysis via Open-Meteo historical weather API",
+      "provider": "Open-Meteo; ECMWF Copernicus Climate Change Service (C3S)",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "retrieved_at": "2026-11-30T07:58:00Z",
+      "freshness_hours": null,
+      "nostradamus_component": null
+    },
+    {
+      "id": "agroduet-indicators",
+      "name": "AgroDuet drought indicators (SPI-1/SPI-3, soil-moisture percentile, FAO-56 bucket)",
+      "provider": "MB Synergius Lab",
+      "url": null,
+      "license": "Apache-2.0",
+      "retrieved_at": null,
+      "freshness_hours": null,
+      "nostradamus_component": null
+    },
+    {
+      "id": "agroduet-rules",
+      "name": "AgroDuet infection-condition rules (transparent baseline, not NOSTRADAMUS M4)",
+      "provider": "MB Synergius Lab",
+      "url": null,
+      "license": "Apache-2.0",
+      "retrieved_at": null,
+      "freshness_hours": null,
+      "nostradamus_component": null
+    },
+    {
+      "id": "agroduet-gdd",
+      "name": "AgroDuet thermal-time phenology (growing degree days)",
+      "provider": "MB Synergius Lab",
+      "url": null,
+      "license": "Apache-2.0",
+      "retrieved_at": null,
+      "freshness_hours": null,
+      "nostradamus_component": null
+    },
+    {
+      "id": "nostradamus-germany-dc-s2_l2a",
+      "name": "Sentinel-2 L2A, NOSTRADAMUS Germany Data Cube (STAC collection s2_l2a)",
+      "provider": "NOSTRADAMUS Data Cube; Copernicus Sentinel-2 (ESA); assets on Microsoft Planetary Computer",
+      "url": "https://germany-dc.nostradamus-platform.eu/explorer/stac",
+      "license": "Contains modified Copernicus Sentinel data (free, full and open data policy)",
+      "retrieved_at": "2026-11-30T07:58:00Z",
+      "freshness_hours": null,
+      "nostradamus_component": "Data Cube"
+    }
+  ],
+  "offline_valid_until": "2026-12-30T08:00:00Z",
+  "mode": "replay",
+  "version": "0.1.0"
+}

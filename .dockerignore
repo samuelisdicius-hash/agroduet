@@ -1,0 +1,28 @@
+# Keep the Docker build context small and free of local state and secrets.
+.venv
+venv
+.cache
+.pytest_cache
+.coverage
+.coverage.*
+htmlcov
+**/__pycache__
+**/*.py[cod]
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+.env
+.env.*
+.git
+.idea
+.vscode
+
+# Not needed at runtime (and must not be served as static files by the API)
+validation
+docs
+pwa/tests
+pwa/tools
+pwa/dev_server.py
+tests/*.py
+tests/__init__.py

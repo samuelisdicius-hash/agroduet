@@ -1,0 +1,296 @@
+{
+  "task": "T3 API performance",
+  "generated_at": "2026-11-30T18:00:16+00:00",
+  "machine": {
+    "note": "All timings, rates and memory figures were measured on this machine (x86-64 laptop), NOT on Raspberry-Pi-class edge hardware.",
+    "os": "Windows 11 (10.0.26300)",
+    "machine": "AMD64",
+    "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+    "logical_cpus": 24,
+    "python": "3.14.3",
+    "python_impl": "CPython",
+    "ram_bytes": 33413771264,
+    "physical_cores": 12,
+    "system_cpu_load_percent_1s_at_start": 2.0,
+    "python_processes_running_at_start": 4
+  },
+  "versions": {
+    "fastapi": "0.165.0",
+    "starlette": "1.10.0",
+    "uvicorn": "0.55.0",
+    "httpx": "0.29.0",
+    "pydantic": "2.14.4",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "setup": {
+    "server": "uvicorn agroduet.api.main:app, 1 worker, 127.0.0.1, log-level warning, AGRODUET_OFFLINE=1 (on-disk ERA5/Open-Meteo cache only, no network)",
+    "client": "httpx 0.29 in the same machine; latency = wall time request start -> full body received (keep-alive connection)",
+    "endpoint": "GET /api/v1/fields/{field}/riskcard?date=YYYY-MM-DD&lang=en (replay dates)",
+    "note": "client and server share this machine's CPUs; numbers are for this laptop, not for a production deployment"
+  },
+  "cold_start": {
+    "runs": [
+      {
+        "restart": 1,
+        "spawn_to_health_s": 1.3423,
+        "first_card_de_site_cold_s": 1.5693,
+        "first_card_de_status": 200,
+        "first_card_cy_site_cold_s": 0.4986,
+        "first_card_cy_status": 200,
+        "new_field_date_de_site_warm_same_year_s": 0.5112,
+        "status_3": 200,
+        "new_date_other_year_de_site_s": 0.2188,
+        "status_4": 200
+      },
+      {
+        "restart": 2,
+        "spawn_to_health_s": 1.3476,
+        "first_card_de_site_cold_s": 1.5777,
+        "first_card_de_status": 200,
+        "first_card_cy_site_cold_s": 0.5699,
+        "first_card_cy_status": 200,
+        "new_field_date_de_site_warm_same_year_s": 0.5231,
+        "status_3": 200,
+        "new_date_other_year_de_site_s": 0.2385,
+        "status_4": 200
+      },
+      {
+        "restart": 3,
+        "spawn_to_health_s": 1.3196,
+        "first_card_de_site_cold_s": 1.5216,
+        "first_card_de_status": 200,
+        "first_card_cy_site_cold_s": 0.4916,
+        "first_card_cy_status": 200,
+        "new_field_date_de_site_warm_same_year_s": 0.5163,
+        "status_3": 200,
+        "new_date_other_year_de_site_s": 0.1681,
+        "status_4": 200
+      },
+      {
+        "restart": 4,
+        "spawn_to_health_s": 1.3292,
+        "first_card_de_site_cold_s": 1.5917,
+        "first_card_de_status": 200,
+        "first_card_cy_site_cold_s": 0.5177,
+        "first_card_cy_status": 200,
+        "new_field_date_de_site_warm_same_year_s": 0.526,
+        "status_3": 200,
+        "new_date_other_year_de_site_s": 0.1758,
+        "status_4": 200
+      },
+      {
+        "restart": 5,
+        "spawn_to_health_s": 1.3803,
+        "first_card_de_site_cold_s": 1.5548,
+        "first_card_de_status": 200,
+        "first_card_cy_site_cold_s": 0.485,
+        "first_card_cy_status": 200,
+        "new_field_date_de_site_warm_same_year_s": 0.5108,
+        "status_3": 200,
+        "new_date_other_year_de_site_s": 0.2003,
+        "status_4": 200
+      }
+    ],
+    "spawn_to_health_s": {
+      "n": 5,
+      "min": 1.3196,
+      "mean": 1.3438,
+      "p50": 1.3423,
+      "max": 1.3803
+    },
+    "first_card_de_site_cold_s": {
+      "n": 5,
+      "min": 1.5216,
+      "mean": 1.563,
+      "p50": 1.5693,
+      "max": 1.5917
+    },
+    "first_card_cy_site_cold_s": {
+      "n": 5,
+      "min": 0.485,
+      "mean": 0.5125,
+      "p50": 0.4986,
+      "max": 0.5699
+    },
+    "new_field_date_de_site_warm_same_year_s": {
+      "n": 5,
+      "min": 0.5108,
+      "mean": 0.5175,
+      "p50": 0.5163,
+      "max": 0.526
+    },
+    "new_date_other_year_de_site_s": {
+      "n": 5,
+      "min": 0.1681,
+      "mean": 0.2003,
+      "p50": 0.2003,
+      "max": 0.2385
+    },
+    "all_status_200": true,
+    "what": "first card after process start = imports done, every weather year read from the gzip CSV cache and parsed (1991-2024 daily + hourly of the card's season) + the card computation"
+  },
+  "server_spawn_to_health_s": 1.3514,
+  "data_warmup": {
+    "requests": 15,
+    "latency_s": {
+      "n": 15,
+      "min": 0.1902,
+      "mean": 0.5753,
+      "p50": 0.5622,
+      "max": 1.0918
+    },
+    "first_request_s": 0.8858,
+    "errors": 0
+  },
+  "computed_cards": {
+    "sequential_200": {
+      "requests": 200,
+      "wall_s": 80.275,
+      "throughput_req_per_s": 2.4914,
+      "latency_s": {
+        "n": 200,
+        "min": 0.149,
+        "mean": 0.4014,
+        "p50": 0.4125,
+        "p90": 0.5517,
+        "p95": 0.5777,
+        "p99": 0.6838,
+        "max": 0.7226
+      },
+      "errors": 0,
+      "error_examples": [],
+      "response_bytes": {
+        "n": 200,
+        "min": 8077.0,
+        "mean": 10128.09,
+        "p50": 9382.5,
+        "p95": 16042.75,
+        "max": 19766.0
+      },
+      "validation": {
+        "valid_riskcards": 200,
+        "invalid": 0,
+        "invalid_examples": []
+      },
+      "per_field_latency_p50_s": {
+        "dlg-ww-01": 0.4722,
+        "dlg-ww-02-irr": 0.4029,
+        "dlg-wb-01": 0.4527,
+        "ach-wb-01": 0.3831
+      }
+    },
+    "concurrent_20": {
+      "requests": 20,
+      "wall_s": 7.4751,
+      "throughput_req_per_s": 2.6755,
+      "latency_s": {
+        "n": 20,
+        "min": 4.4151,
+        "mean": 6.6545,
+        "p50": 7.0725,
+        "p90": 7.4667,
+        "p95": 7.4694,
+        "p99": 7.4737,
+        "max": 7.4748
+      },
+      "errors": 0,
+      "error_examples": [],
+      "response_bytes": {
+        "n": 20,
+        "min": 8122.0,
+        "mean": 10157.05,
+        "p50": 10129.0,
+        "max": 12157.0
+      },
+      "validation": {
+        "valid_riskcards": 20,
+        "invalid": 0,
+        "invalid_examples": []
+      }
+    },
+    "what": "distinct (field, date) keys: the card is computed for every request from weather already parsed in memory (data cached, card not cached)"
+  },
+  "server_cache_hits": {
+    "prime_requests": 20,
+    "prime_errors": 0,
+    "sequential_200": {
+      "requests": 200,
+      "wall_s": 0.2542,
+      "throughput_req_per_s": 786.9223,
+      "latency_s": {
+        "n": 200,
+        "min": 0.001,
+        "mean": 0.0013,
+        "p50": 0.0011,
+        "p90": 0.0016,
+        "p95": 0.002,
+        "p99": 0.0027,
+        "max": 0.0221
+      },
+      "errors": 0,
+      "error_examples": [],
+      "response_bytes": {
+        "n": 200,
+        "min": 8080.0,
+        "mean": 9604.7,
+        "p50": 8818.5,
+        "p95": 13275.0,
+        "max": 14833.0
+      }
+    },
+    "concurrent_20": {
+      "requests": 20,
+      "wall_s": 0.0169,
+      "throughput_req_per_s": 1183.0819,
+      "latency_s": {
+        "n": 20,
+        "min": 0.0052,
+        "mean": 0.0129,
+        "p50": 0.0144,
+        "p90": 0.0166,
+        "p95": 0.0169,
+        "p99": 0.0171,
+        "max": 0.0172
+      },
+      "errors": 0,
+      "error_examples": [],
+      "response_bytes": {
+        "n": 20,
+        "min": 8080.0,
+        "mean": 9604.7,
+        "p50": 8818.5,
+        "max": 14833.0
+      }
+    },
+    "what": "keys already computed: answered from the API's in-process TTL cache (replay cards are kept 6 h, LRU 256 entries)"
+  },
+  "error_rate": {
+    "requests": 440,
+    "non_200": 0,
+    "rate": 0.0
+  },
+  "api_log_tail": [
+    "offline: no cached STAC search for 2020-01-01/2020-12-31",
+    "offline: no cached STAC search for 2021-01-01/2021-12-31",
+    "offline: no cached STAC search for 2022-01-01/2022-12-31",
+    "offline: no cached STAC search for 2023-01-01/2023-12-31",
+    "offline: no cached STAC search for 2024-01-01/2024-12-31",
+    "offline: no cached STAC search for 2020-01-01/2020-12-31",
+    "offline: no cached STAC search for 2020-01-01/2020-12-31",
+    "offline: no cached STAC search for 2020-01-01/2020-12-31",
+    "offline: no cached STAC search for 2021-01-01/2021-12-31",
+    "offline: no cached STAC search for 2020-01-01/2020-12-31",
+    "offline: no cached STAC search for 2020-01-01/2020-12-31",
+    "offline: no cached STAC search for 2020-01-01/2020-12-31",
+    "offline: no cached STAC search for 2020-01-01/2020-12-31",
+    "offline: no cached STAC search for 2020-01-01/2020-12-31",
+    "offline: no cached STAC search for 2020-01-01/2020-12-31",
+    "offline: no cached STAC search for 2020-01-01/2020-12-31",
+    "offline: no cached STAC search for 2021-01-01/2021-12-31",
+    "offline: no cached STAC search for 2021-01-01/2021-12-31",
+    "offline: no cached STAC search for 2021-01-01/2021-12-31",
+    "offline: no cached STAC search for 2021-01-01/2021-12-31"
+  ]
+}

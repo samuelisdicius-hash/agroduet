@@ -1,0 +1,96 @@
+{
+  "description": "Field-mean Sentinel-2 L2A NDVI per acquisition (SCL 4/5 mask, BOA offset handled per processing baseline), produced by agroduet.data.eo_backends.StacEOBackend.",
+  "field_id": "dlg-wb-01",
+  "field_name": "Strenzfeld winter barley (demo)",
+  "field_geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          11.7,
+          51.815
+        ],
+        [
+          11.7036,
+          51.815
+        ],
+        [
+          11.7036,
+          51.817
+        ],
+        [
+          11.7,
+          51.817
+        ],
+        [
+          11.7,
+          51.815
+        ]
+      ]
+    ]
+  },
+  "field_note": "Demo geometry from config.FIELDS: an approximate placeholder near the DLG site; the real plot geometry is provided at Sprint 1 onboarding, so the NDVI reflects whatever land cover lies inside this polygon.",
+  "start": "2020-01-01",
+  "end": "2024-12-31",
+  "max_cloud": 40.0,
+  "min_valid_fraction": 0.5,
+  "scl_keep": [
+    4,
+    5
+  ],
+  "algo_version": "agroduet-ndvi-scl45-boa-v1",
+  "agroduet_version": "0.1.0",
+  "generated_at": "2026-11-30T12:26:14.957542+00:00",
+  "source": {
+    "id": "nostradamus-germany-dc-s2_l2a",
+    "name": "Sentinel-2 L2A (s2_l2a) via NOSTRADAMUS Germany Data Cube STAC",
+    "provider": "NOSTRADAMUS Data Cube (Open Data Cube Explorer STAC); Copernicus Sentinel-2 (ESA); Cloud Optimized GeoTIFFs hosted by Microsoft Planetary Computer",
+    "url": "https://germany-dc.nostradamus-platform.eu/explorer/stac",
+    "license": "Copernicus Sentinel data (free, full and open)",
+    "retrieved_at": "2026-11-30T12:26:14.920448Z",
+    "freshness_hours": 16788.4,
+    "nostradamus_component": "Data Cube"
+  },
+  "run": {
+    "collection": "s2_l2a",
+    "start": "2020-01-01",
+    "end": "2024-12-31",
+    "max_cloud": 40.0,
+    "min_valid_fraction": 0.5,
+    "scl_keep": [
+      4,
+      5
+    ],
+    "algo": "agroduet-ndvi-scl45-boa-v1",
+    "offline": false,
+    "n_items_found": 877,
+    "n_footprint_covering": 444,
+    "n_acquisitions": 354,
+    "n_cloud_ok": 79,
+    "n_from_cache": 0,
+    "n_not_cached_offline": 0,
+    "n_read": 79,
+    "n_failed": 0,
+    "failures": [],
+    "read_seconds": 36.1,
+    "status_counts": {
+      "ok": 79
+    },
+    "cog_bytes_requested": 78610432,
+    "cog_range_requests": 474,
+    "stac_requests": 12,
+    "stac_bytes": 11709364,
+    "stac_cache_hits": 0,
+    "n_rows": 79,
+    "n_valid_scenes": 63,
+    "runtime_s": 73.98
+  },
+  "columns": {
+    "ndvi_mean/ndvi_p10/ndvi_p90/ndvi_median/ndvi_std": "NDVI statistics over valid field pixels; NaN when valid_fraction < min_valid_fraction",
+    "valid_fraction": "valid (SCL 4/5, not no-data, positive reflectance) / field pixels",
+    "n_valid/n_pixels": "valid pixels / field pixels (10 m pixel centres inside the polygon)",
+    "cloud_cover": "scene-level eo:cloud_cover (%) of the tile",
+    "processing_baseline/boa_offset": "ESA processing baseline and BOA_ADD_OFFSET applied",
+    "scl_counts": "SCL class histogram inside the field, 'class:count;...'"
+  }
+}

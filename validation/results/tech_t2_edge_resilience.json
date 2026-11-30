@@ -1,0 +1,3702 @@
+{
+  "task": "T2 edge resilience",
+  "generated_at": "2026-11-30T17:58:47+00:00",
+  "machine": {
+    "note": "All timings, rates and memory figures were measured on this machine (x86-64 laptop), NOT on Raspberry-Pi-class edge hardware.",
+    "os": "Windows 11 (10.0.26300)",
+    "machine": "AMD64",
+    "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+    "logical_cpus": 24,
+    "python": "3.14.3",
+    "python_impl": "CPython",
+    "ram_bytes": 33413771264,
+    "physical_cores": 12,
+    "system_cpu_load_percent_1s_at_start": 1.8,
+    "python_processes_running_at_start": 4
+  },
+  "versions": {
+    "httpx": "0.29.0",
+    "fastapi": "0.165.0",
+    "uvicorn": "0.55.0",
+    "pydantic": "2.14.4"
+  },
+  "sqlite": "3.50.4",
+  "setup": {
+    "api": "agroduet.api.main:app via uvicorn (1 worker), localhost, AGRODUET_OFFLINE=1",
+    "stream": "12 channels @ 15 min from 2024-05-20T00:00Z; ERA5 replay (weather_hourly_dlg_2024.csv) + seeded synthetic channels",
+    "uplink": "HttpTransport gzip -> API; FlakyTransport outage over the whole run; ack_loss_rate 0.15 (P1, P2, D7) or 0 (P1 clean); batch 500; EdgeNode back-off 2 s doubling, cap 300 s, +-10 % jitter",
+    "kill": "P1: the gateway process pauses after a seeded record between 30 and 42 h of data, is told to continue and is killed with TerminateProcess 0.2-6 ms later (busy-wait) while writing the next readings; P2: os._exit right after the k-th server-confirmed batch of the backlog upload, before the edge ack",
+    "clock": "simulated (SimClock): outage, back-off and reconnect delays are simulated time; upload times are wall-clock times of the real HTTP calls on localhost",
+    "buffer_durability_note": "RingBuffer uses SQLite WAL with synchronous=NORMAL: committed data survive an application crash/kill; an OS crash or real power cut may roll back the most recent transactions (SQLite docs) - a kernel-level power cut was NOT simulated here"
+  },
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "api_start_s": 1.3,
+  "P1": [
+    {
+      "seed": 1,
+      "device": "t2p1-s1",
+      "ack_loss_rate": 0.15,
+      "kill_target_h": 39.56,
+      "phase_A": {
+        "returncode": 1,
+        "killed": true,
+        "kill": {
+          "paused_at": {
+            "rec": 158,
+            "h": 39.75,
+            "seq": {
+              "t2p1-s1": 1749,
+              "t2p1-s1-lwc": 159
+            }
+          },
+          "requested_delay_ms": 0.54,
+          "actual_go_to_kill_ms": 0.79,
+          "wall_s_since_spawn": 1.664
+        },
+        "last_progress_reported": {
+          "rec": 158,
+          "h": 39.75,
+          "seq": {
+            "t2p1-s1": 1749,
+            "t2p1-s1-lwc": 159
+          },
+          "pending": 1908
+        },
+        "readings_written_after_resume_before_kill": 9,
+        "kill_landed_inside_a_record": true,
+        "hours_of_data_durable_at_kill": 39.75
+      },
+      "restart_open_check": {
+        "open_s": 0.0357,
+        "integrity_check": [
+          "ok"
+        ],
+        "stats": {
+          "dropped": 0,
+          "appended_total": 1917,
+          "acked_total": 0,
+          "duplicate_appends": 0,
+          "pending": 1917,
+          "capacity": 100000,
+          "journal_mode": "wal",
+          "oldest_ts": "2024-05-20T00:00:00+00:00",
+          "newest_ts": "2024-05-21T15:45:00+00:00"
+        },
+        "last_seq": {
+          "t2p1-s1": 1758,
+          "t2p1-s1-lwc": 159
+        },
+        "invariant_ok": true,
+        "alerts_in_db": 4,
+        "db_files": {
+          "db": 729088,
+          "db_wal": 4140632,
+          "db_shm": 32768,
+          "total": 4902488
+        },
+        "sqlite_pragmas": {
+          "page_size": 4096,
+          "wal_autocheckpoint": 1000,
+          "synchronous": 1,
+          "journal_mode": "wal"
+        }
+      },
+      "durability_all_reported_readings_present_after_kill": true,
+      "phase_B": {
+        "returncode": 0,
+        "first_new_record": 159,
+        "readings_ingested": 1539,
+        "readings_skipped_already_stored": 1917,
+        "seq_mismatch": 0,
+        "peak_pending": {
+          "pending": 3456,
+          "sim": "2024-05-22T23:45:00+00:00",
+          "db_files_at_end_of_ingest": {
+            "db": 1351680,
+            "db_wal": 4140632,
+            "db_shm": 32768,
+            "total": 5525080
+          }
+        },
+        "final": {
+          "stats": {
+            "dropped": 0,
+            "appended_total": 3456,
+            "acked_total": 3456,
+            "duplicate_appends": 0,
+            "pending": 0,
+            "capacity": 100000,
+            "journal_mode": "wal",
+            "oldest_ts": null,
+            "newest_ts": null
+          },
+          "last_seq": {
+            "t2p1-s1": 3168,
+            "t2p1-s1-lwc": 288
+          },
+          "integrity_check": [
+            "ok"
+          ],
+          "invariant_ok": true,
+          "node_counters": {
+            "t2p1-s1": {
+              "ingested": 1410,
+              "alerts": 3,
+              "sync_calls": 293,
+              "sync_attempts": 298,
+              "sync_failures": 291,
+              "sent": 3456
+            },
+            "t2p1-s1-lwc": {
+              "ingested": 129,
+              "alerts": 0,
+              "sync_calls": 0,
+              "sync_attempts": 0,
+              "sync_failures": 0,
+              "sent": 0
+            }
+          }
+        },
+        "flaky_counts": {
+          "attempts": 298,
+          "outage": 290,
+          "random_failure": 0,
+          "ack_lost": 1,
+          "delivered_batches": 8
+        }
+      },
+      "drain": {
+        "events_drained": 3456,
+        "wall_upload_s": 0.5781,
+        "events_per_s_wall": 5978.2,
+        "sim_first_attempt_after_outage_end_s": 26.7702,
+        "sim_reconnect_delay_s": 354.958,
+        "sim_outage_end_to_empty_s": 354.958,
+        "attempts_after_outage_end": 2,
+        "failed_attempts_after_outage_end": 1
+      },
+      "batches": {
+        "server_confirmed_batches": 8,
+        "server_reported_duplicates": 500,
+        "server_reported_accepted": 3456,
+        "wire_body_bytes_gzip": 129243,
+        "raw_json_bytes": 810897,
+        "batch_post_ms": {
+          "n": 8,
+          "min": 36.79,
+          "mean": 68.9487,
+          "p50": 64.56,
+          "p95": 99.0055,
+          "max": 108.9
+        }
+      },
+      "ingest": {
+        "readings": 1539,
+        "ingest_call_ms": {
+          "n": 1539,
+          "min": 0.0642,
+          "mean": 0.1877,
+          "p50": 0.0825,
+          "p95": 0.3478,
+          "p99": 1.2317,
+          "max": 14.035
+        },
+        "loop_events_per_s": 1797.9,
+        "note": "loop rate includes EdgeNode.sync() after every record (fails fast during the outage)"
+      },
+      "server_audit": {
+        "rows": 3456,
+        "expected": 3456,
+        "per_device": {
+          "t2p1-s1": {
+            "rows": 3168,
+            "distinct_seq": 3168,
+            "min_seq": 1,
+            "max_seq": 3168,
+            "contiguous": true
+          },
+          "t2p1-s1-lwc": {
+            "rows": 288,
+            "distinct_seq": 288,
+            "min_seq": 1,
+            "max_seq": 288,
+            "contiguous": true
+          }
+        },
+        "stored_duplicates_same_device_seq": 0,
+        "distinct_event_ids": 3456,
+        "missing": 0,
+        "unexpected": 0,
+        "value_mismatches": 0,
+        "value_mismatch_examples": []
+      },
+      "lost": 0,
+      "alerts": {
+        "reference_uninterrupted": 7,
+        "edge_after_kill_and_resume": 7,
+        "edge_equals_reference": true,
+        "cloud_recomputed": 7,
+        "cloud_equals_reference": true,
+        "only_in_reference": [],
+        "only_in_cloud": []
+      },
+      "payload_bytes_per_device_day": {
+        "t2p1-s1": {
+          "per_record_time_json": 217112.3,
+          "per_record_time_gzip": 60476.3,
+          "batch_500_json": 217019.3,
+          "batch_500_gzip": 35018.7,
+          "daily_batch_json": 217017.3,
+          "daily_batch_gzip": 34416.0,
+          "events": 1056.0,
+          "full_days": 3
+        },
+        "t2p1-s1-lwc": {
+          "per_record_time_json": 19356.0,
+          "per_record_time_gzip": 16726.3,
+          "batch_500_json": 19261.0,
+          "batch_500_gzip": 2926.0,
+          "daily_batch_json": 19261.0,
+          "daily_batch_gzip": 2926.0,
+          "events": 96.0,
+          "full_days": 3
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "device": "t2p1-s2",
+      "ack_loss_rate": 0.15,
+      "kill_target_h": 36.25,
+      "phase_A": {
+        "returncode": 1,
+        "killed": true,
+        "kill": {
+          "paused_at": {
+            "rec": 144,
+            "h": 36.25,
+            "seq": {
+              "t2p1-s2": 1595,
+              "t2p1-s2-lwc": 145
+            }
+          },
+          "requested_delay_ms": 2.64,
+          "actual_go_to_kill_ms": 2.82,
+          "wall_s_since_spawn": 1.701
+        },
+        "last_progress_reported": {
+          "rec": 145,
+          "h": 36.5,
+          "seq": {
+            "t2p1-s2": 1606,
+            "t2p1-s2-lwc": 146
+          },
+          "pending": 1752
+        },
+        "readings_written_after_resume_before_kill": 16,
+        "kill_landed_inside_a_record": true,
+        "hours_of_data_durable_at_kill": 36.5
+      },
+      "restart_open_check": {
+        "open_s": 0.0287,
+        "integrity_check": [
+          "ok"
+        ],
+        "stats": {
+          "dropped": 0,
+          "appended_total": 1756,
+          "acked_total": 0,
+          "duplicate_appends": 0,
+          "pending": 1756,
+          "capacity": 100000,
+          "journal_mode": "wal",
+          "oldest_ts": "2024-05-20T00:00:00+00:00",
+          "newest_ts": "2024-05-21T12:30:00+00:00"
+        },
+        "last_seq": {
+          "t2p1-s2": 1610,
+          "t2p1-s2-lwc": 146
+        },
+        "invariant_ok": true,
+        "alerts_in_db": 4,
+        "db_files": {
+          "db": 647168,
+          "db_wal": 4136512,
+          "db_shm": 32768,
+          "total": 4816448
+        },
+        "sqlite_pragmas": {
+          "page_size": 4096,
+          "wal_autocheckpoint": 1000,
+          "synchronous": 1,
+          "journal_mode": "wal"
+        }
+      },
+      "durability_all_reported_readings_present_after_kill": true,
+      "phase_B": {
+        "returncode": 0,
+        "first_new_record": 146,
+        "readings_ingested": 1700,
+        "readings_skipped_already_stored": 1756,
+        "seq_mismatch": 0,
+        "peak_pending": {
+          "pending": 3456,
+          "sim": "2024-05-22T23:45:00+00:00",
+          "db_files_at_end_of_ingest": {
+            "db": 1355776,
+            "db_wal": 4140632,
+            "db_shm": 32768,
+            "total": 5529176
+          }
+        },
+        "final": {
+          "stats": {
+            "dropped": 0,
+            "appended_total": 3456,
+            "acked_total": 3456,
+            "duplicate_appends": 0,
+            "pending": 0,
+            "capacity": 100000,
+            "journal_mode": "wal",
+            "oldest_ts": null,
+            "newest_ts": null
+          },
+          "last_seq": {
+            "t2p1-s2": 3168,
+            "t2p1-s2-lwc": 288
+          },
+          "integrity_check": [
+            "ok"
+          ],
+          "invariant_ok": true,
+          "node_counters": {
+            "t2p1-s2": {
+              "ingested": 1558,
+              "alerts": 3,
+              "sync_calls": 294,
+              "sync_attempts": 299,
+              "sync_failures": 292,
+              "sent": 3456
+            },
+            "t2p1-s2-lwc": {
+              "ingested": 142,
+              "alerts": 0,
+              "sync_calls": 0,
+              "sync_attempts": 0,
+              "sync_failures": 0,
+              "sent": 0
+            }
+          }
+        },
+        "flaky_counts": {
+          "attempts": 299,
+          "outage": 290,
+          "random_failure": 0,
+          "ack_lost": 2,
+          "delivered_batches": 9
+        }
+      },
+      "drain": {
+        "events_drained": 3456,
+        "wall_upload_s": 0.5186,
+        "events_per_s_wall": 6664.1,
+        "sim_first_attempt_after_outage_end_s": 40.9267,
+        "sim_reconnect_delay_s": 40.9267,
+        "sim_outage_end_to_empty_s": 46.6719,
+        "attempts_after_outage_end": 3,
+        "failed_attempts_after_outage_end": 2
+      },
+      "batches": {
+        "server_confirmed_batches": 9,
+        "server_reported_duplicates": 1000,
+        "server_reported_accepted": 3456,
+        "wire_body_bytes_gzip": 145442,
+        "raw_json_bytes": 914050,
+        "batch_post_ms": {
+          "n": 9,
+          "min": 22.75,
+          "mean": 53.7589,
+          "p50": 58.45,
+          "p95": 72.822,
+          "max": 73.71
+        }
+      },
+      "ingest": {
+        "readings": 1700,
+        "ingest_call_ms": {
+          "n": 1700,
+          "min": 0.0639,
+          "mean": 0.1685,
+          "p50": 0.0803,
+          "p95": 0.3481,
+          "p99": 0.996,
+          "max": 6.9231
+        },
+        "loop_events_per_s": 2108.1,
+        "note": "loop rate includes EdgeNode.sync() after every record (fails fast during the outage)"
+      },
+      "server_audit": {
+        "rows": 3456,
+        "expected": 3456,
+        "per_device": {
+          "t2p1-s2": {
+            "rows": 3168,
+            "distinct_seq": 3168,
+            "min_seq": 1,
+            "max_seq": 3168,
+            "contiguous": true
+          },
+          "t2p1-s2-lwc": {
+            "rows": 288,
+            "distinct_seq": 288,
+            "min_seq": 1,
+            "max_seq": 288,
+            "contiguous": true
+          }
+        },
+        "stored_duplicates_same_device_seq": 0,
+        "distinct_event_ids": 3456,
+        "missing": 0,
+        "unexpected": 0,
+        "value_mismatches": 0,
+        "value_mismatch_examples": []
+      },
+      "lost": 0,
+      "alerts": {
+        "reference_uninterrupted": 7,
+        "edge_after_kill_and_resume": 7,
+        "edge_equals_reference": true,
+        "cloud_recomputed": 7,
+        "cloud_equals_reference": true,
+        "only_in_reference": [],
+        "only_in_cloud": []
+      },
+      "payload_bytes_per_device_day": {
+        "t2p1-s2": {
+          "per_record_time_json": 217111.0,
+          "per_record_time_gzip": 60560.0,
+          "batch_500_json": 217018.0,
+          "batch_500_gzip": 34980.3,
+          "daily_batch_json": 217016.0,
+          "daily_batch_gzip": 34390.0,
+          "events": 1056.0,
+          "full_days": 3
+        },
+        "t2p1-s2-lwc": {
+          "per_record_time_json": 19356.0,
+          "per_record_time_gzip": 16767.0,
+          "batch_500_json": 19261.0,
+          "batch_500_gzip": 2927.0,
+          "daily_batch_json": 19261.0,
+          "daily_batch_gzip": 2927.0,
+          "events": 96.0,
+          "full_days": 3
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "device": "t2p1-s3",
+      "ack_loss_rate": 0.15,
+      "kill_target_h": 35.97,
+      "phase_A": {
+        "returncode": 1,
+        "killed": true,
+        "kill": {
+          "paused_at": {
+            "rec": 143,
+            "h": 36.0,
+            "seq": {
+              "t2p1-s3": 1584,
+              "t2p1-s3-lwc": 144
+            }
+          },
+          "requested_delay_ms": 2.29,
+          "actual_go_to_kill_ms": 2.56,
+          "wall_s_since_spawn": 1.634
+        },
+        "last_progress_reported": {
+          "rec": 144,
+          "h": 36.25,
+          "seq": {
+            "t2p1-s3": 1595,
+            "t2p1-s3-lwc": 145
+          },
+          "pending": 1740
+        },
+        "readings_written_after_resume_before_kill": 19,
+        "kill_landed_inside_a_record": true,
+        "hours_of_data_durable_at_kill": 36.25
+      },
+      "restart_open_check": {
+        "open_s": 0.0293,
+        "integrity_check": [
+          "ok"
+        ],
+        "stats": {
+          "dropped": 0,
+          "appended_total": 1747,
+          "acked_total": 0,
+          "duplicate_appends": 0,
+          "pending": 1747,
+          "capacity": 100000,
+          "journal_mode": "wal",
+          "oldest_ts": "2024-05-20T00:00:00+00:00",
+          "newest_ts": "2024-05-21T12:15:00+00:00"
+        },
+        "last_seq": {
+          "t2p1-s3": 1602,
+          "t2p1-s3-lwc": 145
+        },
+        "invariant_ok": true,
+        "alerts_in_db": 4,
+        "db_files": {
+          "db": 659456,
+          "db_wal": 4148872,
+          "db_shm": 32768,
+          "total": 4841096
+        },
+        "sqlite_pragmas": {
+          "page_size": 4096,
+          "wal_autocheckpoint": 1000,
+          "synchronous": 1,
+          "journal_mode": "wal"
+        }
+      },
+      "durability_all_reported_readings_present_after_kill": true,
+      "phase_B": {
+        "returncode": 0,
+        "first_new_record": 145,
+        "readings_ingested": 1709,
+        "readings_skipped_already_stored": 1747,
+        "seq_mismatch": 0,
+        "peak_pending": {
+          "pending": 3456,
+          "sim": "2024-05-22T23:45:00+00:00",
+          "db_files_at_end_of_ingest": {
+            "db": 1355776,
+            "db_wal": 4148872,
+            "db_shm": 32768,
+            "total": 5537416
+          }
+        },
+        "final": {
+          "stats": {
+            "dropped": 0,
+            "appended_total": 3456,
+            "acked_total": 3456,
+            "duplicate_appends": 0,
+            "pending": 0,
+            "capacity": 100000,
+            "journal_mode": "wal",
+            "oldest_ts": null,
+            "newest_ts": null
+          },
+          "last_seq": {
+            "t2p1-s3": 3168,
+            "t2p1-s3-lwc": 288
+          },
+          "integrity_check": [
+            "ok"
+          ],
+          "invariant_ok": true,
+          "node_counters": {
+            "t2p1-s3": {
+              "ingested": 1566,
+              "alerts": 3,
+              "sync_calls": 294,
+              "sync_attempts": 299,
+              "sync_failures": 292,
+              "sent": 3456
+            },
+            "t2p1-s3-lwc": {
+              "ingested": 143,
+              "alerts": 0,
+              "sync_calls": 0,
+              "sync_attempts": 0,
+              "sync_failures": 0,
+              "sent": 0
+            }
+          }
+        },
+        "flaky_counts": {
+          "attempts": 299,
+          "outage": 290,
+          "random_failure": 0,
+          "ack_lost": 2,
+          "delivered_batches": 9
+        }
+      },
+      "drain": {
+        "events_drained": 3456,
+        "wall_upload_s": 0.4972,
+        "events_per_s_wall": 6950.9,
+        "sim_first_attempt_after_outage_end_s": 33.7804,
+        "sim_reconnect_delay_s": 33.7804,
+        "sim_outage_end_to_empty_s": 39.6566,
+        "attempts_after_outage_end": 3,
+        "failed_attempts_after_outage_end": 2
+      },
+      "batches": {
+        "server_confirmed_batches": 9,
+        "server_reported_duplicates": 1000,
+        "server_reported_accepted": 3456,
+        "wire_body_bytes_gzip": 146335,
+        "raw_json_bytes": 914455,
+        "batch_post_ms": {
+          "n": 9,
+          "min": 21.42,
+          "mean": 52.3722,
+          "p50": 59.36,
+          "p95": 64.406,
+          "max": 64.95
+        }
+      },
+      "ingest": {
+        "readings": 1709,
+        "ingest_call_ms": {
+          "n": 1709,
+          "min": 0.0643,
+          "mean": 0.1666,
+          "p50": 0.0798,
+          "p95": 0.3436,
+          "p99": 0.9005,
+          "max": 12.9449
+        },
+        "loop_events_per_s": 2107.0,
+        "note": "loop rate includes EdgeNode.sync() after every record (fails fast during the outage)"
+      },
+      "server_audit": {
+        "rows": 3456,
+        "expected": 3456,
+        "per_device": {
+          "t2p1-s3": {
+            "rows": 3168,
+            "distinct_seq": 3168,
+            "min_seq": 1,
+            "max_seq": 3168,
+            "contiguous": true
+          },
+          "t2p1-s3-lwc": {
+            "rows": 288,
+            "distinct_seq": 288,
+            "min_seq": 1,
+            "max_seq": 288,
+            "contiguous": true
+          }
+        },
+        "stored_duplicates_same_device_seq": 0,
+        "distinct_event_ids": 3456,
+        "missing": 0,
+        "unexpected": 0,
+        "value_mismatches": 0,
+        "value_mismatch_examples": []
+      },
+      "lost": 0,
+      "alerts": {
+        "reference_uninterrupted": 7,
+        "edge_after_kill_and_resume": 7,
+        "edge_equals_reference": true,
+        "cloud_recomputed": 7,
+        "cloud_equals_reference": true,
+        "only_in_reference": [],
+        "only_in_cloud": []
+      },
+      "payload_bytes_per_device_day": {
+        "t2p1-s3": {
+          "per_record_time_json": 217111.3,
+          "per_record_time_gzip": 60469.7,
+          "batch_500_json": 217018.3,
+          "batch_500_gzip": 35030.0,
+          "daily_batch_json": 217016.3,
+          "daily_batch_gzip": 34441.0,
+          "events": 1056.0,
+          "full_days": 3
+        },
+        "t2p1-s3-lwc": {
+          "per_record_time_json": 19356.0,
+          "per_record_time_gzip": 16769.7,
+          "batch_500_json": 19261.0,
+          "batch_500_gzip": 2921.7,
+          "daily_batch_json": 19261.0,
+          "daily_batch_gzip": 2921.7,
+          "events": 96.0,
+          "full_days": 3
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "device": "t2p1-s4",
+      "ack_loss_rate": 0.15,
+      "kill_target_h": 35.05,
+      "phase_A": {
+        "returncode": 1,
+        "killed": true,
+        "kill": {
+          "paused_at": {
+            "rec": 140,
+            "h": 35.25,
+            "seq": {
+              "t2p1-s4": 1551,
+              "t2p1-s4-lwc": 141
+            }
+          },
+          "requested_delay_ms": 5.86,
+          "actual_go_to_kill_ms": 6.08,
+          "wall_s_since_spawn": 1.565
+        },
+        "last_progress_reported": {
+          "rec": 140,
+          "h": 35.25,
+          "seq": {
+            "t2p1-s4": 1551,
+            "t2p1-s4-lwc": 141
+          },
+          "pending": 1692
+        },
+        "readings_written_after_resume_before_kill": 12,
+        "kill_landed_inside_a_record": false,
+        "hours_of_data_durable_at_kill": 35.5
+      },
+      "restart_open_check": {
+        "open_s": 0.0297,
+        "integrity_check": [
+          "ok"
+        ],
+        "stats": {
+          "dropped": 0,
+          "appended_total": 1704,
+          "acked_total": 0,
+          "duplicate_appends": 0,
+          "pending": 1704,
+          "capacity": 100000,
+          "journal_mode": "wal",
+          "oldest_ts": "2024-05-20T00:00:00+00:00",
+          "newest_ts": "2024-05-21T11:15:00+00:00"
+        },
+        "last_seq": {
+          "t2p1-s4": 1562,
+          "t2p1-s4-lwc": 142
+        },
+        "invariant_ok": true,
+        "alerts_in_db": 4,
+        "db_files": {
+          "db": 659456,
+          "db_wal": 4136512,
+          "db_shm": 32768,
+          "total": 4828736
+        },
+        "sqlite_pragmas": {
+          "page_size": 4096,
+          "wal_autocheckpoint": 1000,
+          "synchronous": 1,
+          "journal_mode": "wal"
+        }
+      },
+      "durability_all_reported_readings_present_after_kill": true,
+      "phase_B": {
+        "returncode": 0,
+        "first_new_record": 142,
+        "readings_ingested": 1752,
+        "readings_skipped_already_stored": 1704,
+        "seq_mismatch": 0,
+        "peak_pending": {
+          "pending": 3456,
+          "sim": "2024-05-22T23:45:00+00:00",
+          "db_files_at_end_of_ingest": {
+            "db": 1359872,
+            "db_wal": 4157112,
+            "db_shm": 32768,
+            "total": 5549752
+          }
+        },
+        "final": {
+          "stats": {
+            "dropped": 0,
+            "appended_total": 3456,
+            "acked_total": 3456,
+            "duplicate_appends": 0,
+            "pending": 0,
+            "capacity": 100000,
+            "journal_mode": "wal",
+            "oldest_ts": null,
+            "newest_ts": null
+          },
+          "last_seq": {
+            "t2p1-s4": 3168,
+            "t2p1-s4-lwc": 288
+          },
+          "integrity_check": [
+            "ok"
+          ],
+          "invariant_ok": true,
+          "node_counters": {
+            "t2p1-s4": {
+              "ingested": 1606,
+              "alerts": 3,
+              "sync_calls": 294,
+              "sync_attempts": 299,
+              "sync_failures": 292,
+              "sent": 3456
+            },
+            "t2p1-s4-lwc": {
+              "ingested": 146,
+              "alerts": 0,
+              "sync_calls": 0,
+              "sync_attempts": 0,
+              "sync_failures": 0,
+              "sent": 0
+            }
+          }
+        },
+        "flaky_counts": {
+          "attempts": 299,
+          "outage": 290,
+          "random_failure": 0,
+          "ack_lost": 2,
+          "delivered_batches": 9
+        }
+      },
+      "drain": {
+        "events_drained": 3456,
+        "wall_upload_s": 0.5298,
+        "events_per_s_wall": 6523.2,
+        "sim_first_attempt_after_outage_end_s": 56.2877,
+        "sim_reconnect_delay_s": 56.2877,
+        "sim_outage_end_to_empty_s": 60.3324,
+        "attempts_after_outage_end": 3,
+        "failed_attempts_after_outage_end": 2
+      },
+      "batches": {
+        "server_confirmed_batches": 9,
+        "server_reported_duplicates": 1000,
+        "server_reported_accepted": 3456,
+        "wire_body_bytes_gzip": 145925,
+        "raw_json_bytes": 913816,
+        "batch_post_ms": {
+          "n": 9,
+          "min": 19.73,
+          "mean": 55.1656,
+          "p50": 60.86,
+          "p95": 78.684,
+          "max": 86.6
+        }
+      },
+      "ingest": {
+        "readings": 1752,
+        "ingest_call_ms": {
+          "n": 1752,
+          "min": 0.064,
+          "mean": 0.163,
+          "p50": 0.0799,
+          "p95": 0.3451,
+          "p99": 0.9541,
+          "max": 7.9755
+        },
+        "loop_events_per_s": 2141.5,
+        "note": "loop rate includes EdgeNode.sync() after every record (fails fast during the outage)"
+      },
+      "server_audit": {
+        "rows": 3456,
+        "expected": 3456,
+        "per_device": {
+          "t2p1-s4": {
+            "rows": 3168,
+            "distinct_seq": 3168,
+            "min_seq": 1,
+            "max_seq": 3168,
+            "contiguous": true
+          },
+          "t2p1-s4-lwc": {
+            "rows": 288,
+            "distinct_seq": 288,
+            "min_seq": 1,
+            "max_seq": 288,
+            "contiguous": true
+          }
+        },
+        "stored_duplicates_same_device_seq": 0,
+        "distinct_event_ids": 3456,
+        "missing": 0,
+        "unexpected": 0,
+        "value_mismatches": 0,
+        "value_mismatch_examples": []
+      },
+      "lost": 0,
+      "alerts": {
+        "reference_uninterrupted": 7,
+        "edge_after_kill_and_resume": 7,
+        "edge_equals_reference": true,
+        "cloud_recomputed": 7,
+        "cloud_equals_reference": true,
+        "only_in_reference": [],
+        "only_in_cloud": []
+      },
+      "payload_bytes_per_device_day": {
+        "t2p1-s4": {
+          "per_record_time_json": 217109.3,
+          "per_record_time_gzip": 60509.0,
+          "batch_500_json": 217016.3,
+          "batch_500_gzip": 35013.3,
+          "daily_batch_json": 217014.3,
+          "daily_batch_gzip": 34421.3,
+          "events": 1056.0,
+          "full_days": 3
+        },
+        "t2p1-s4-lwc": {
+          "per_record_time_json": 19356.0,
+          "per_record_time_gzip": 16759.0,
+          "batch_500_json": 19261.0,
+          "batch_500_gzip": 2924.7,
+          "daily_batch_json": 19261.0,
+          "daily_batch_gzip": 2924.7,
+          "events": 96.0,
+          "full_days": 3
+        }
+      }
+    },
+    {
+      "seed": 5,
+      "device": "t2p1-s5",
+      "ack_loss_rate": 0.15,
+      "kill_target_h": 35.8,
+      "phase_A": {
+        "returncode": 1,
+        "killed": true,
+        "kill": {
+          "paused_at": {
+            "rec": 143,
+            "h": 36.0,
+            "seq": {
+              "t2p1-s5": 1584,
+              "t2p1-s5-lwc": 144
+            }
+          },
+          "requested_delay_ms": 5.43,
+          "actual_go_to_kill_ms": 5.72,
+          "wall_s_since_spawn": 1.642
+        },
+        "last_progress_reported": {
+          "rec": 145,
+          "h": 36.5,
+          "seq": {
+            "t2p1-s5": 1606,
+            "t2p1-s5-lwc": 146
+          },
+          "pending": 1752
+        },
+        "readings_written_after_resume_before_kill": 36,
+        "kill_landed_inside_a_record": false,
+        "hours_of_data_durable_at_kill": 36.75
+      },
+      "restart_open_check": {
+        "open_s": 0.0199,
+        "integrity_check": [
+          "ok"
+        ],
+        "stats": {
+          "dropped": 0,
+          "appended_total": 1764,
+          "acked_total": 0,
+          "duplicate_appends": 0,
+          "pending": 1764,
+          "capacity": 100000,
+          "journal_mode": "wal",
+          "oldest_ts": "2024-05-20T00:00:00+00:00",
+          "newest_ts": "2024-05-21T12:30:00+00:00"
+        },
+        "last_seq": {
+          "t2p1-s5": 1617,
+          "t2p1-s5-lwc": 147
+        },
+        "invariant_ok": true,
+        "alerts_in_db": 4,
+        "db_files": {
+          "db": 655360,
+          "db_wal": 4148872,
+          "db_shm": 32768,
+          "total": 4837000
+        },
+        "sqlite_pragmas": {
+          "page_size": 4096,
+          "wal_autocheckpoint": 1000,
+          "synchronous": 1,
+          "journal_mode": "wal"
+        }
+      },
+      "durability_all_reported_readings_present_after_kill": true,
+      "phase_B": {
+        "returncode": 0,
+        "first_new_record": 147,
+        "readings_ingested": 1692,
+        "readings_skipped_already_stored": 1764,
+        "seq_mismatch": 0,
+        "peak_pending": {
+          "pending": 3456,
+          "sim": "2024-05-22T23:45:00+00:00",
+          "db_files_at_end_of_ingest": {
+            "db": 1355776,
+            "db_wal": 4148872,
+            "db_shm": 32768,
+            "total": 5537416
+          }
+        },
+        "final": {
+          "stats": {
+            "dropped": 0,
+            "appended_total": 3456,
+            "acked_total": 3456,
+            "duplicate_appends": 0,
+            "pending": 0,
+            "capacity": 100000,
+            "journal_mode": "wal",
+            "oldest_ts": null,
+            "newest_ts": null
+          },
+          "last_seq": {
+            "t2p1-s5": 3168,
+            "t2p1-s5-lwc": 288
+          },
+          "integrity_check": [
+            "ok"
+          ],
+          "invariant_ok": true,
+          "node_counters": {
+            "t2p1-s5": {
+              "ingested": 1551,
+              "alerts": 3,
+              "sync_calls": 293,
+              "sync_attempts": 298,
+              "sync_failures": 291,
+              "sent": 3456
+            },
+            "t2p1-s5-lwc": {
+              "ingested": 141,
+              "alerts": 0,
+              "sync_calls": 0,
+              "sync_attempts": 0,
+              "sync_failures": 0,
+              "sent": 0
+            }
+          }
+        },
+        "flaky_counts": {
+          "attempts": 298,
+          "outage": 290,
+          "random_failure": 0,
+          "ack_lost": 1,
+          "delivered_batches": 8
+        }
+      },
+      "drain": {
+        "events_drained": 3456,
+        "wall_upload_s": 0.5707,
+        "events_per_s_wall": 6055.7,
+        "sim_first_attempt_after_outage_end_s": 13.4017,
+        "sim_reconnect_delay_s": 13.4017,
+        "sim_outage_end_to_empty_s": 15.4991,
+        "attempts_after_outage_end": 2,
+        "failed_attempts_after_outage_end": 1
+      },
+      "batches": {
+        "server_confirmed_batches": 8,
+        "server_reported_duplicates": 456,
+        "server_reported_accepted": 3456,
+        "wire_body_bytes_gzip": 128119,
+        "raw_json_bytes": 802559,
+        "batch_post_ms": {
+          "n": 8,
+          "min": 20.45,
+          "mean": 68.1437,
+          "p50": 69.93,
+          "p95": 91.937,
+          "max": 99.7
+        }
+      },
+      "ingest": {
+        "readings": 1692,
+        "ingest_call_ms": {
+          "n": 1692,
+          "min": 0.064,
+          "mean": 0.1635,
+          "p50": 0.0792,
+          "p95": 0.3384,
+          "p99": 0.916,
+          "max": 7.8289
+        },
+        "loop_events_per_s": 2107.4,
+        "note": "loop rate includes EdgeNode.sync() after every record (fails fast during the outage)"
+      },
+      "server_audit": {
+        "rows": 3456,
+        "expected": 3456,
+        "per_device": {
+          "t2p1-s5": {
+            "rows": 3168,
+            "distinct_seq": 3168,
+            "min_seq": 1,
+            "max_seq": 3168,
+            "contiguous": true
+          },
+          "t2p1-s5-lwc": {
+            "rows": 288,
+            "distinct_seq": 288,
+            "min_seq": 1,
+            "max_seq": 288,
+            "contiguous": true
+          }
+        },
+        "stored_duplicates_same_device_seq": 0,
+        "distinct_event_ids": 3456,
+        "missing": 0,
+        "unexpected": 0,
+        "value_mismatches": 0,
+        "value_mismatch_examples": []
+      },
+      "lost": 0,
+      "alerts": {
+        "reference_uninterrupted": 7,
+        "edge_after_kill_and_resume": 7,
+        "edge_equals_reference": true,
+        "cloud_recomputed": 7,
+        "cloud_equals_reference": true,
+        "only_in_reference": [],
+        "only_in_cloud": []
+      },
+      "payload_bytes_per_device_day": {
+        "t2p1-s5": {
+          "per_record_time_json": 217125.0,
+          "per_record_time_gzip": 60513.3,
+          "batch_500_json": 217032.0,
+          "batch_500_gzip": 34986.0,
+          "daily_batch_json": 217030.0,
+          "daily_batch_gzip": 34404.3,
+          "events": 1056.0,
+          "full_days": 3
+        },
+        "t2p1-s5-lwc": {
+          "per_record_time_json": 19356.0,
+          "per_record_time_gzip": 16768.7,
+          "batch_500_json": 19261.0,
+          "batch_500_gzip": 2929.3,
+          "daily_batch_json": 19261.0,
+          "daily_batch_gzip": 2929.3,
+          "events": 96.0,
+          "full_days": 3
+        }
+      }
+    }
+  ],
+  "P1_clean": [
+    {
+      "seed": 1,
+      "device": "t2p1c-s1",
+      "ack_loss_rate": 0.0,
+      "kill_target_h": 39.56,
+      "phase_A": {
+        "returncode": 1,
+        "killed": true,
+        "kill": {
+          "paused_at": {
+            "rec": 158,
+            "h": 39.75,
+            "seq": {
+              "t2p1c-s1": 1749,
+              "t2p1c-s1-lwc": 159
+            }
+          },
+          "requested_delay_ms": 0.54,
+          "actual_go_to_kill_ms": 0.95,
+          "wall_s_since_spawn": 1.624
+        },
+        "last_progress_reported": {
+          "rec": 158,
+          "h": 39.75,
+          "seq": {
+            "t2p1c-s1": 1749,
+            "t2p1c-s1-lwc": 159
+          },
+          "pending": 1908
+        },
+        "readings_written_after_resume_before_kill": 12,
+        "kill_landed_inside_a_record": false,
+        "hours_of_data_durable_at_kill": 40.0
+      },
+      "restart_open_check": {
+        "open_s": 0.0363,
+        "integrity_check": [
+          "ok"
+        ],
+        "stats": {
+          "dropped": 0,
+          "appended_total": 1920,
+          "acked_total": 0,
+          "duplicate_appends": 0,
+          "pending": 1920,
+          "capacity": 100000,
+          "journal_mode": "wal",
+          "oldest_ts": "2024-05-20T00:00:00+00:00",
+          "newest_ts": "2024-05-21T15:45:00+00:00"
+        },
+        "last_seq": {
+          "t2p1c-s1": 1760,
+          "t2p1c-s1-lwc": 160
+        },
+        "invariant_ok": true,
+        "alerts_in_db": 4,
+        "db_files": {
+          "db": 741376,
+          "db_wal": 4140632,
+          "db_shm": 32768,
+          "total": 4914776
+        },
+        "sqlite_pragmas": {
+          "page_size": 4096,
+          "wal_autocheckpoint": 1000,
+          "synchronous": 1,
+          "journal_mode": "wal"
+        }
+      },
+      "durability_all_reported_readings_present_after_kill": true,
+      "phase_B": {
+        "returncode": 0,
+        "first_new_record": 160,
+        "readings_ingested": 1536,
+        "readings_skipped_already_stored": 1920,
+        "seq_mismatch": 0,
+        "peak_pending": {
+          "pending": 3456,
+          "sim": "2024-05-22T23:45:00+00:00",
+          "db_files_at_end_of_ingest": {
+            "db": 1417216,
+            "db_wal": 4144752,
+            "db_shm": 32768,
+            "total": 5594736
+          }
+        },
+        "final": {
+          "stats": {
+            "dropped": 0,
+            "appended_total": 3456,
+            "acked_total": 3456,
+            "duplicate_appends": 0,
+            "pending": 0,
+            "capacity": 100000,
+            "journal_mode": "wal",
+            "oldest_ts": null,
+            "newest_ts": null
+          },
+          "last_seq": {
+            "t2p1c-s1": 3168,
+            "t2p1c-s1-lwc": 288
+          },
+          "integrity_check": [
+            "ok"
+          ],
+          "invariant_ok": true,
+          "node_counters": {
+            "t2p1c-s1": {
+              "ingested": 1408,
+              "alerts": 3,
+              "sync_calls": 292,
+              "sync_attempts": 297,
+              "sync_failures": 290,
+              "sent": 3456
+            },
+            "t2p1c-s1-lwc": {
+              "ingested": 128,
+              "alerts": 0,
+              "sync_calls": 0,
+              "sync_attempts": 0,
+              "sync_failures": 0,
+              "sent": 0
+            }
+          }
+        },
+        "flaky_counts": {
+          "attempts": 297,
+          "outage": 290,
+          "random_failure": 0,
+          "ack_lost": 0,
+          "delivered_batches": 7
+        }
+      },
+      "drain": {
+        "events_drained": 3456,
+        "wall_upload_s": 0.5072,
+        "events_per_s_wall": 6813.9,
+        "sim_first_attempt_after_outage_end_s": 26.7702,
+        "sim_reconnect_delay_s": 26.7702,
+        "sim_outage_end_to_empty_s": 26.7702,
+        "attempts_after_outage_end": 1,
+        "failed_attempts_after_outage_end": 0
+      },
+      "batches": {
+        "server_confirmed_batches": 7,
+        "server_reported_duplicates": 0,
+        "server_reported_accepted": 3456,
+        "wire_body_bytes_gzip": 113308,
+        "raw_json_bytes": 712292,
+        "batch_post_ms": {
+          "n": 7,
+          "min": 63.09,
+          "mean": 69.1914,
+          "p50": 67.58,
+          "p95": 79.429,
+          "max": 83.17
+        }
+      },
+      "ingest": {
+        "readings": 1536,
+        "ingest_call_ms": {
+          "n": 1536,
+          "min": 0.0636,
+          "mean": 0.1669,
+          "p50": 0.0786,
+          "p95": 0.3454,
+          "p99": 0.9758,
+          "max": 7.8407
+        },
+        "loop_events_per_s": 1971.3,
+        "note": "loop rate includes EdgeNode.sync() after every record (fails fast during the outage)"
+      },
+      "server_audit": {
+        "rows": 3456,
+        "expected": 3456,
+        "per_device": {
+          "t2p1c-s1": {
+            "rows": 3168,
+            "distinct_seq": 3168,
+            "min_seq": 1,
+            "max_seq": 3168,
+            "contiguous": true
+          },
+          "t2p1c-s1-lwc": {
+            "rows": 288,
+            "distinct_seq": 288,
+            "min_seq": 1,
+            "max_seq": 288,
+            "contiguous": true
+          }
+        },
+        "stored_duplicates_same_device_seq": 0,
+        "distinct_event_ids": 3456,
+        "missing": 0,
+        "unexpected": 0,
+        "value_mismatches": 0,
+        "value_mismatch_examples": []
+      },
+      "lost": 0,
+      "alerts": {
+        "reference_uninterrupted": 7,
+        "edge_after_kill_and_resume": 7,
+        "edge_equals_reference": true,
+        "cloud_recomputed": 7,
+        "cloud_equals_reference": true,
+        "only_in_reference": [],
+        "only_in_cloud": []
+      },
+      "payload_bytes_per_device_day": {
+        "t2p1c-s1": {
+          "per_record_time_json": 218168.3,
+          "per_record_time_gzip": 60550.0,
+          "batch_500_json": 218075.3,
+          "batch_500_gzip": 35080.0,
+          "daily_batch_json": 218073.3,
+          "daily_batch_gzip": 34481.7,
+          "events": 1056.0,
+          "full_days": 3
+        },
+        "t2p1c-s1-lwc": {
+          "per_record_time_json": 19452.0,
+          "per_record_time_gzip": 16819.3,
+          "batch_500_json": 19357.0,
+          "batch_500_gzip": 2922.0,
+          "daily_batch_json": 19357.0,
+          "daily_batch_gzip": 2922.0,
+          "events": 96.0,
+          "full_days": 3
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "device": "t2p1c-s2",
+      "ack_loss_rate": 0.0,
+      "kill_target_h": 36.25,
+      "phase_A": {
+        "returncode": 1,
+        "killed": true,
+        "kill": {
+          "paused_at": {
+            "rec": 144,
+            "h": 36.25,
+            "seq": {
+              "t2p1c-s2": 1595,
+              "t2p1c-s2-lwc": 145
+            }
+          },
+          "requested_delay_ms": 2.64,
+          "actual_go_to_kill_ms": 2.88,
+          "wall_s_since_spawn": 1.639
+        },
+        "last_progress_reported": {
+          "rec": 145,
+          "h": 36.5,
+          "seq": {
+            "t2p1c-s2": 1606,
+            "t2p1c-s2-lwc": 146
+          },
+          "pending": 1752
+        },
+        "readings_written_after_resume_before_kill": 22,
+        "kill_landed_inside_a_record": true,
+        "hours_of_data_durable_at_kill": 36.5
+      },
+      "restart_open_check": {
+        "open_s": 0.0248,
+        "integrity_check": [
+          "ok"
+        ],
+        "stats": {
+          "dropped": 0,
+          "appended_total": 1762,
+          "acked_total": 0,
+          "duplicate_appends": 0,
+          "pending": 1762,
+          "capacity": 100000,
+          "journal_mode": "wal",
+          "oldest_ts": "2024-05-20T00:00:00+00:00",
+          "newest_ts": "2024-05-21T12:30:00+00:00"
+        },
+        "last_seq": {
+          "t2p1c-s2": 1616,
+          "t2p1c-s2-lwc": 146
+        },
+        "invariant_ok": true,
+        "alerts_in_db": 4,
+        "db_files": {
+          "db": 671744,
+          "db_wal": 4140632,
+          "db_shm": 32768,
+          "total": 4845144
+        },
+        "sqlite_pragmas": {
+          "page_size": 4096,
+          "wal_autocheckpoint": 1000,
+          "synchronous": 1,
+          "journal_mode": "wal"
+        }
+      },
+      "durability_all_reported_readings_present_after_kill": true,
+      "phase_B": {
+        "returncode": 0,
+        "first_new_record": 146,
+        "readings_ingested": 1694,
+        "readings_skipped_already_stored": 1762,
+        "seq_mismatch": 0,
+        "peak_pending": {
+          "pending": 3456,
+          "sim": "2024-05-22T23:45:00+00:00",
+          "db_files_at_end_of_ingest": {
+            "db": 1409024,
+            "db_wal": 4157112,
+            "db_shm": 32768,
+            "total": 5598904
+          }
+        },
+        "final": {
+          "stats": {
+            "dropped": 0,
+            "appended_total": 3456,
+            "acked_total": 3456,
+            "duplicate_appends": 0,
+            "pending": 0,
+            "capacity": 100000,
+            "journal_mode": "wal",
+            "oldest_ts": null,
+            "newest_ts": null
+          },
+          "last_seq": {
+            "t2p1c-s2": 3168,
+            "t2p1c-s2-lwc": 288
+          },
+          "integrity_check": [
+            "ok"
+          ],
+          "invariant_ok": true,
+          "node_counters": {
+            "t2p1c-s2": {
+              "ingested": 1552,
+              "alerts": 3,
+              "sync_calls": 292,
+              "sync_attempts": 297,
+              "sync_failures": 290,
+              "sent": 3456
+            },
+            "t2p1c-s2-lwc": {
+              "ingested": 142,
+              "alerts": 0,
+              "sync_calls": 0,
+              "sync_attempts": 0,
+              "sync_failures": 0,
+              "sent": 0
+            }
+          }
+        },
+        "flaky_counts": {
+          "attempts": 297,
+          "outage": 290,
+          "random_failure": 0,
+          "ack_lost": 0,
+          "delivered_batches": 7
+        }
+      },
+      "drain": {
+        "events_drained": 3456,
+        "wall_upload_s": 0.6087,
+        "events_per_s_wall": 5677.7,
+        "sim_first_attempt_after_outage_end_s": 40.9267,
+        "sim_reconnect_delay_s": 40.9267,
+        "sim_outage_end_to_empty_s": 40.9267,
+        "attempts_after_outage_end": 1,
+        "failed_attempts_after_outage_end": 0
+      },
+      "batches": {
+        "server_confirmed_batches": 7,
+        "server_reported_duplicates": 0,
+        "server_reported_accepted": 3456,
+        "wire_body_bytes_gzip": 113340,
+        "raw_json_bytes": 712288,
+        "batch_post_ms": {
+          "n": 7,
+          "min": 66.34,
+          "mean": 82.6843,
+          "p50": 79.8,
+          "p95": 98.294,
+          "max": 98.81
+        }
+      },
+      "ingest": {
+        "readings": 1694,
+        "ingest_call_ms": {
+          "n": 1694,
+          "min": 0.0633,
+          "mean": 0.1658,
+          "p50": 0.0796,
+          "p95": 0.3389,
+          "p99": 0.9446,
+          "max": 7.6785
+        },
+        "loop_events_per_s": 1952.3,
+        "note": "loop rate includes EdgeNode.sync() after every record (fails fast during the outage)"
+      },
+      "server_audit": {
+        "rows": 3456,
+        "expected": 3456,
+        "per_device": {
+          "t2p1c-s2": {
+            "rows": 3168,
+            "distinct_seq": 3168,
+            "min_seq": 1,
+            "max_seq": 3168,
+            "contiguous": true
+          },
+          "t2p1c-s2-lwc": {
+            "rows": 288,
+            "distinct_seq": 288,
+            "min_seq": 1,
+            "max_seq": 288,
+            "contiguous": true
+          }
+        },
+        "stored_duplicates_same_device_seq": 0,
+        "distinct_event_ids": 3456,
+        "missing": 0,
+        "unexpected": 0,
+        "value_mismatches": 0,
+        "value_mismatch_examples": []
+      },
+      "lost": 0,
+      "alerts": {
+        "reference_uninterrupted": 7,
+        "edge_after_kill_and_resume": 7,
+        "edge_equals_reference": true,
+        "cloud_recomputed": 7,
+        "cloud_equals_reference": true,
+        "only_in_reference": [],
+        "only_in_cloud": []
+      },
+      "payload_bytes_per_device_day": {
+        "t2p1c-s2": {
+          "per_record_time_json": 218167.0,
+          "per_record_time_gzip": 60619.3,
+          "batch_500_json": 218074.0,
+          "batch_500_gzip": 35064.7,
+          "daily_batch_json": 218072.0,
+          "daily_batch_gzip": 34488.0,
+          "events": 1056.0,
+          "full_days": 3
+        },
+        "t2p1c-s2-lwc": {
+          "per_record_time_json": 19452.0,
+          "per_record_time_gzip": 16832.0,
+          "batch_500_json": 19357.0,
+          "batch_500_gzip": 2923.0,
+          "daily_batch_json": 19357.0,
+          "daily_batch_gzip": 2923.0,
+          "events": 96.0,
+          "full_days": 3
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "device": "t2p1c-s3",
+      "ack_loss_rate": 0.0,
+      "kill_target_h": 35.97,
+      "phase_A": {
+        "returncode": 1,
+        "killed": true,
+        "kill": {
+          "paused_at": {
+            "rec": 143,
+            "h": 36.0,
+            "seq": {
+              "t2p1c-s3": 1584,
+              "t2p1c-s3-lwc": 144
+            }
+          },
+          "requested_delay_ms": 2.29,
+          "actual_go_to_kill_ms": 2.59,
+          "wall_s_since_spawn": 1.645
+        },
+        "last_progress_reported": {
+          "rec": 144,
+          "h": 36.25,
+          "seq": {
+            "t2p1c-s3": 1595,
+            "t2p1c-s3-lwc": 145
+          },
+          "pending": 1740
+        },
+        "readings_written_after_resume_before_kill": 24,
+        "kill_landed_inside_a_record": false,
+        "hours_of_data_durable_at_kill": 36.5
+      },
+      "restart_open_check": {
+        "open_s": 0.0298,
+        "integrity_check": [
+          "ok"
+        ],
+        "stats": {
+          "dropped": 0,
+          "appended_total": 1752,
+          "acked_total": 0,
+          "duplicate_appends": 0,
+          "pending": 1752,
+          "capacity": 100000,
+          "journal_mode": "wal",
+          "oldest_ts": "2024-05-20T00:00:00+00:00",
+          "newest_ts": "2024-05-21T12:15:00+00:00"
+        },
+        "last_seq": {
+          "t2p1c-s3": 1606,
+          "t2p1c-s3-lwc": 146
+        },
+        "invariant_ok": true,
+        "alerts_in_db": 4,
+        "db_files": {
+          "db": 675840,
+          "db_wal": 4157112,
+          "db_shm": 32768,
+          "total": 4865720
+        },
+        "sqlite_pragmas": {
+          "page_size": 4096,
+          "wal_autocheckpoint": 1000,
+          "synchronous": 1,
+          "journal_mode": "wal"
+        }
+      },
+      "durability_all_reported_readings_present_after_kill": true,
+      "phase_B": {
+        "returncode": 0,
+        "first_new_record": 146,
+        "readings_ingested": 1704,
+        "readings_skipped_already_stored": 1752,
+        "seq_mismatch": 0,
+        "peak_pending": {
+          "pending": 3456,
+          "sim": "2024-05-22T23:45:00+00:00",
+          "db_files_at_end_of_ingest": {
+            "db": 1409024,
+            "db_wal": 4157112,
+            "db_shm": 32768,
+            "total": 5598904
+          }
+        },
+        "final": {
+          "stats": {
+            "dropped": 0,
+            "appended_total": 3456,
+            "acked_total": 3456,
+            "duplicate_appends": 0,
+            "pending": 0,
+            "capacity": 100000,
+            "journal_mode": "wal",
+            "oldest_ts": null,
+            "newest_ts": null
+          },
+          "last_seq": {
+            "t2p1c-s3": 3168,
+            "t2p1c-s3-lwc": 288
+          },
+          "integrity_check": [
+            "ok"
+          ],
+          "invariant_ok": true,
+          "node_counters": {
+            "t2p1c-s3": {
+              "ingested": 1562,
+              "alerts": 3,
+              "sync_calls": 292,
+              "sync_attempts": 297,
+              "sync_failures": 290,
+              "sent": 3456
+            },
+            "t2p1c-s3-lwc": {
+              "ingested": 142,
+              "alerts": 0,
+              "sync_calls": 0,
+              "sync_attempts": 0,
+              "sync_failures": 0,
+              "sent": 0
+            }
+          }
+        },
+        "flaky_counts": {
+          "attempts": 297,
+          "outage": 290,
+          "random_failure": 0,
+          "ack_lost": 0,
+          "delivered_batches": 7
+        }
+      },
+      "drain": {
+        "events_drained": 3456,
+        "wall_upload_s": 0.5544,
+        "events_per_s_wall": 6233.8,
+        "sim_first_attempt_after_outage_end_s": 33.7804,
+        "sim_reconnect_delay_s": 33.7804,
+        "sim_outage_end_to_empty_s": 33.7804,
+        "attempts_after_outage_end": 1,
+        "failed_attempts_after_outage_end": 0
+      },
+      "batches": {
+        "server_confirmed_batches": 7,
+        "server_reported_duplicates": 0,
+        "server_reported_accepted": 3456,
+        "wire_body_bytes_gzip": 113278,
+        "raw_json_bytes": 712289,
+        "batch_post_ms": {
+          "n": 7,
+          "min": 64.2,
+          "mean": 74.8486,
+          "p50": 74.87,
+          "p95": 87.036,
+          "max": 90.87
+        }
+      },
+      "ingest": {
+        "readings": 1704,
+        "ingest_call_ms": {
+          "n": 1704,
+          "min": 0.064,
+          "mean": 0.1679,
+          "p50": 0.0817,
+          "p95": 0.3421,
+          "p99": 0.9158,
+          "max": 7.8132
+        },
+        "loop_events_per_s": 2080.3,
+        "note": "loop rate includes EdgeNode.sync() after every record (fails fast during the outage)"
+      },
+      "server_audit": {
+        "rows": 3456,
+        "expected": 3456,
+        "per_device": {
+          "t2p1c-s3": {
+            "rows": 3168,
+            "distinct_seq": 3168,
+            "min_seq": 1,
+            "max_seq": 3168,
+            "contiguous": true
+          },
+          "t2p1c-s3-lwc": {
+            "rows": 288,
+            "distinct_seq": 288,
+            "min_seq": 1,
+            "max_seq": 288,
+            "contiguous": true
+          }
+        },
+        "stored_duplicates_same_device_seq": 0,
+        "distinct_event_ids": 3456,
+        "missing": 0,
+        "unexpected": 0,
+        "value_mismatches": 0,
+        "value_mismatch_examples": []
+      },
+      "lost": 0,
+      "alerts": {
+        "reference_uninterrupted": 7,
+        "edge_after_kill_and_resume": 7,
+        "edge_equals_reference": true,
+        "cloud_recomputed": 7,
+        "cloud_equals_reference": true,
+        "only_in_reference": [],
+        "only_in_cloud": []
+      },
+      "payload_bytes_per_device_day": {
+        "t2p1c-s3": {
+          "per_record_time_json": 218167.3,
+          "per_record_time_gzip": 60513.3,
+          "batch_500_json": 218074.3,
+          "batch_500_gzip": 35093.3,
+          "daily_batch_json": 218072.3,
+          "daily_batch_gzip": 34499.0,
+          "events": 1056.0,
+          "full_days": 3
+        },
+        "t2p1c-s3-lwc": {
+          "per_record_time_json": 19452.0,
+          "per_record_time_gzip": 16834.3,
+          "batch_500_json": 19357.0,
+          "batch_500_gzip": 2920.0,
+          "daily_batch_json": 19357.0,
+          "daily_batch_gzip": 2920.0,
+          "events": 96.0,
+          "full_days": 3
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "device": "t2p1c-s4",
+      "ack_loss_rate": 0.0,
+      "kill_target_h": 35.05,
+      "phase_A": {
+        "returncode": 1,
+        "killed": true,
+        "kill": {
+          "paused_at": {
+            "rec": 140,
+            "h": 35.25,
+            "seq": {
+              "t2p1c-s4": 1551,
+              "t2p1c-s4-lwc": 141
+            }
+          },
+          "requested_delay_ms": 5.86,
+          "actual_go_to_kill_ms": 6.14,
+          "wall_s_since_spawn": 1.555
+        },
+        "last_progress_reported": {
+          "rec": 140,
+          "h": 35.25,
+          "seq": {
+            "t2p1c-s4": 1551,
+            "t2p1c-s4-lwc": 141
+          },
+          "pending": 1692
+        },
+        "readings_written_after_resume_before_kill": 12,
+        "kill_landed_inside_a_record": false,
+        "hours_of_data_durable_at_kill": 35.5
+      },
+      "restart_open_check": {
+        "open_s": 0.0274,
+        "integrity_check": [
+          "ok"
+        ],
+        "stats": {
+          "dropped": 0,
+          "appended_total": 1704,
+          "acked_total": 0,
+          "duplicate_appends": 0,
+          "pending": 1704,
+          "capacity": 100000,
+          "journal_mode": "wal",
+          "oldest_ts": "2024-05-20T00:00:00+00:00",
+          "newest_ts": "2024-05-21T11:15:00+00:00"
+        },
+        "last_seq": {
+          "t2p1c-s4": 1562,
+          "t2p1c-s4-lwc": 142
+        },
+        "invariant_ok": true,
+        "alerts_in_db": 4,
+        "db_files": {
+          "db": 679936,
+          "db_wal": 4136512,
+          "db_shm": 32768,
+          "total": 4849216
+        },
+        "sqlite_pragmas": {
+          "page_size": 4096,
+          "wal_autocheckpoint": 1000,
+          "synchronous": 1,
+          "journal_mode": "wal"
+        }
+      },
+      "durability_all_reported_readings_present_after_kill": true,
+      "phase_B": {
+        "returncode": 0,
+        "first_new_record": 142,
+        "readings_ingested": 1752,
+        "readings_skipped_already_stored": 1704,
+        "seq_mismatch": 0,
+        "peak_pending": {
+          "pending": 3456,
+          "sim": "2024-05-22T23:45:00+00:00",
+          "db_files_at_end_of_ingest": {
+            "db": 1404928,
+            "db_wal": 4144752,
+            "db_shm": 32768,
+            "total": 5582448
+          }
+        },
+        "final": {
+          "stats": {
+            "dropped": 0,
+            "appended_total": 3456,
+            "acked_total": 3456,
+            "duplicate_appends": 0,
+            "pending": 0,
+            "capacity": 100000,
+            "journal_mode": "wal",
+            "oldest_ts": null,
+            "newest_ts": null
+          },
+          "last_seq": {
+            "t2p1c-s4": 3168,
+            "t2p1c-s4-lwc": 288
+          },
+          "integrity_check": [
+            "ok"
+          ],
+          "invariant_ok": true,
+          "node_counters": {
+            "t2p1c-s4": {
+              "ingested": 1606,
+              "alerts": 3,
+              "sync_calls": 292,
+              "sync_attempts": 297,
+              "sync_failures": 290,
+              "sent": 3456
+            },
+            "t2p1c-s4-lwc": {
+              "ingested": 146,
+              "alerts": 0,
+              "sync_calls": 0,
+              "sync_attempts": 0,
+              "sync_failures": 0,
+              "sent": 0
+            }
+          }
+        },
+        "flaky_counts": {
+          "attempts": 297,
+          "outage": 290,
+          "random_failure": 0,
+          "ack_lost": 0,
+          "delivered_batches": 7
+        }
+      },
+      "drain": {
+        "events_drained": 3456,
+        "wall_upload_s": 0.54,
+        "events_per_s_wall": 6400.0,
+        "sim_first_attempt_after_outage_end_s": 56.2877,
+        "sim_reconnect_delay_s": 56.2877,
+        "sim_outage_end_to_empty_s": 56.2877,
+        "attempts_after_outage_end": 1,
+        "failed_attempts_after_outage_end": 0
+      },
+      "batches": {
+        "server_confirmed_batches": 7,
+        "server_reported_duplicates": 0,
+        "server_reported_accepted": 3456,
+        "wire_body_bytes_gzip": 113258,
+        "raw_json_bytes": 712283,
+        "batch_post_ms": {
+          "n": 7,
+          "min": 69.86,
+          "mean": 73.8957,
+          "p50": 72.25,
+          "p95": 79.331,
+          "max": 80.75
+        }
+      },
+      "ingest": {
+        "readings": 1752,
+        "ingest_call_ms": {
+          "n": 1752,
+          "min": 0.0638,
+          "mean": 0.1623,
+          "p50": 0.0791,
+          "p95": 0.3331,
+          "p99": 0.9366,
+          "max": 8.3069
+        },
+        "loop_events_per_s": 2165.1,
+        "note": "loop rate includes EdgeNode.sync() after every record (fails fast during the outage)"
+      },
+      "server_audit": {
+        "rows": 3456,
+        "expected": 3456,
+        "per_device": {
+          "t2p1c-s4": {
+            "rows": 3168,
+            "distinct_seq": 3168,
+            "min_seq": 1,
+            "max_seq": 3168,
+            "contiguous": true
+          },
+          "t2p1c-s4-lwc": {
+            "rows": 288,
+            "distinct_seq": 288,
+            "min_seq": 1,
+            "max_seq": 288,
+            "contiguous": true
+          }
+        },
+        "stored_duplicates_same_device_seq": 0,
+        "distinct_event_ids": 3456,
+        "missing": 0,
+        "unexpected": 0,
+        "value_mismatches": 0,
+        "value_mismatch_examples": []
+      },
+      "lost": 0,
+      "alerts": {
+        "reference_uninterrupted": 7,
+        "edge_after_kill_and_resume": 7,
+        "edge_equals_reference": true,
+        "cloud_recomputed": 7,
+        "cloud_equals_reference": true,
+        "only_in_reference": [],
+        "only_in_cloud": []
+      },
+      "payload_bytes_per_device_day": {
+        "t2p1c-s4": {
+          "per_record_time_json": 218165.3,
+          "per_record_time_gzip": 60562.7,
+          "batch_500_json": 218072.3,
+          "batch_500_gzip": 35067.7,
+          "daily_batch_json": 218070.3,
+          "daily_batch_gzip": 34475.7,
+          "events": 1056.0,
+          "full_days": 3
+        },
+        "t2p1c-s4-lwc": {
+          "per_record_time_json": 19452.0,
+          "per_record_time_gzip": 16849.0,
+          "batch_500_json": 19357.0,
+          "batch_500_gzip": 2924.0,
+          "daily_batch_json": 19357.0,
+          "daily_batch_gzip": 2924.0,
+          "events": 96.0,
+          "full_days": 3
+        }
+      }
+    },
+    {
+      "seed": 5,
+      "device": "t2p1c-s5",
+      "ack_loss_rate": 0.0,
+      "kill_target_h": 35.8,
+      "phase_A": {
+        "returncode": 1,
+        "killed": true,
+        "kill": {
+          "paused_at": {
+            "rec": 143,
+            "h": 36.0,
+            "seq": {
+              "t2p1c-s5": 1584,
+              "t2p1c-s5-lwc": 144
+            }
+          },
+          "requested_delay_ms": 5.43,
+          "actual_go_to_kill_ms": 5.72,
+          "wall_s_since_spawn": 1.592
+        },
+        "last_progress_reported": {
+          "rec": 145,
+          "h": 36.5,
+          "seq": {
+            "t2p1c-s5": 1606,
+            "t2p1c-s5-lwc": 146
+          },
+          "pending": 1752
+        },
+        "readings_written_after_resume_before_kill": 36,
+        "kill_landed_inside_a_record": false,
+        "hours_of_data_durable_at_kill": 36.75
+      },
+      "restart_open_check": {
+        "open_s": 0.0269,
+        "integrity_check": [
+          "ok"
+        ],
+        "stats": {
+          "dropped": 0,
+          "appended_total": 1764,
+          "acked_total": 0,
+          "duplicate_appends": 0,
+          "pending": 1764,
+          "capacity": 100000,
+          "journal_mode": "wal",
+          "oldest_ts": "2024-05-20T00:00:00+00:00",
+          "newest_ts": "2024-05-21T12:30:00+00:00"
+        },
+        "last_seq": {
+          "t2p1c-s5": 1617,
+          "t2p1c-s5-lwc": 147
+        },
+        "invariant_ok": true,
+        "alerts_in_db": 4,
+        "db_files": {
+          "db": 679936,
+          "db_wal": 4144752,
+          "db_shm": 32768,
+          "total": 4857456
+        },
+        "sqlite_pragmas": {
+          "page_size": 4096,
+          "wal_autocheckpoint": 1000,
+          "synchronous": 1,
+          "journal_mode": "wal"
+        }
+      },
+      "durability_all_reported_readings_present_after_kill": true,
+      "phase_B": {
+        "returncode": 0,
+        "first_new_record": 147,
+        "readings_ingested": 1692,
+        "readings_skipped_already_stored": 1764,
+        "seq_mismatch": 0,
+        "peak_pending": {
+          "pending": 3456,
+          "sim": "2024-05-22T23:45:00+00:00",
+          "db_files_at_end_of_ingest": {
+            "db": 1409024,
+            "db_wal": 4152992,
+            "db_shm": 32768,
+            "total": 5594784
+          }
+        },
+        "final": {
+          "stats": {
+            "dropped": 0,
+            "appended_total": 3456,
+            "acked_total": 3456,
+            "duplicate_appends": 0,
+            "pending": 0,
+            "capacity": 100000,
+            "journal_mode": "wal",
+            "oldest_ts": null,
+            "newest_ts": null
+          },
+          "last_seq": {
+            "t2p1c-s5": 3168,
+            "t2p1c-s5-lwc": 288
+          },
+          "integrity_check": [
+            "ok"
+          ],
+          "invariant_ok": true,
+          "node_counters": {
+            "t2p1c-s5": {
+              "ingested": 1551,
+              "alerts": 3,
+              "sync_calls": 292,
+              "sync_attempts": 297,
+              "sync_failures": 290,
+              "sent": 3456
+            },
+            "t2p1c-s5-lwc": {
+              "ingested": 141,
+              "alerts": 0,
+              "sync_calls": 0,
+              "sync_attempts": 0,
+              "sync_failures": 0,
+              "sent": 0
+            }
+          }
+        },
+        "flaky_counts": {
+          "attempts": 297,
+          "outage": 290,
+          "random_failure": 0,
+          "ack_lost": 0,
+          "delivered_batches": 7
+        }
+      },
+      "drain": {
+        "events_drained": 3456,
+        "wall_upload_s": 0.5235,
+        "events_per_s_wall": 6601.7,
+        "sim_first_attempt_after_outage_end_s": 13.4017,
+        "sim_reconnect_delay_s": 13.4017,
+        "sim_outage_end_to_empty_s": 13.4017,
+        "attempts_after_outage_end": 1,
+        "failed_attempts_after_outage_end": 0
+      },
+      "batches": {
+        "server_confirmed_batches": 7,
+        "server_reported_duplicates": 0,
+        "server_reported_accepted": 3456,
+        "wire_body_bytes_gzip": 113340,
+        "raw_json_bytes": 712330,
+        "batch_post_ms": {
+          "n": 7,
+          "min": 67.34,
+          "mean": 71.52,
+          "p50": 72.67,
+          "p95": 75.354,
+          "max": 75.9
+        }
+      },
+      "ingest": {
+        "readings": 1692,
+        "ingest_call_ms": {
+          "n": 1692,
+          "min": 0.0634,
+          "mean": 0.1632,
+          "p50": 0.0787,
+          "p95": 0.3265,
+          "p99": 0.8874,
+          "max": 7.3788
+        },
+        "loop_events_per_s": 2121.9,
+        "note": "loop rate includes EdgeNode.sync() after every record (fails fast during the outage)"
+      },
+      "server_audit": {
+        "rows": 3456,
+        "expected": 3456,
+        "per_device": {
+          "t2p1c-s5": {
+            "rows": 3168,
+            "distinct_seq": 3168,
+            "min_seq": 1,
+            "max_seq": 3168,
+            "contiguous": true
+          },
+          "t2p1c-s5-lwc": {
+            "rows": 288,
+            "distinct_seq": 288,
+            "min_seq": 1,
+            "max_seq": 288,
+            "contiguous": true
+          }
+        },
+        "stored_duplicates_same_device_seq": 0,
+        "distinct_event_ids": 3456,
+        "missing": 0,
+        "unexpected": 0,
+        "value_mismatches": 0,
+        "value_mismatch_examples": []
+      },
+      "lost": 0,
+      "alerts": {
+        "reference_uninterrupted": 7,
+        "edge_after_kill_and_resume": 7,
+        "edge_equals_reference": true,
+        "cloud_recomputed": 7,
+        "cloud_equals_reference": true,
+        "only_in_reference": [],
+        "only_in_cloud": []
+      },
+      "payload_bytes_per_device_day": {
+        "t2p1c-s5": {
+          "per_record_time_json": 218181.0,
+          "per_record_time_gzip": 60584.3,
+          "batch_500_json": 218088.0,
+          "batch_500_gzip": 35079.3,
+          "daily_batch_json": 218086.0,
+          "daily_batch_gzip": 34496.7,
+          "events": 1056.0,
+          "full_days": 3
+        },
+        "t2p1c-s5-lwc": {
+          "per_record_time_json": 19452.0,
+          "per_record_time_gzip": 16843.0,
+          "batch_500_json": 19357.0,
+          "batch_500_gzip": 2927.3,
+          "daily_batch_json": 19357.0,
+          "daily_batch_gzip": 2927.3,
+          "events": 96.0,
+          "full_days": 3
+        }
+      }
+    }
+  ],
+  "P2": [
+    {
+      "seed": 1,
+      "device": "t2p2-s1",
+      "crash_after_server_confirmed_batch": 2,
+      "phase_A": {
+        "returncode": 137,
+        "batches_confirmed_before_crash": 2,
+        "events_in_crash_batch": 500
+      },
+      "restart_open_check": {
+        "open_s": 0.0322,
+        "integrity_check": [
+          "ok"
+        ],
+        "stats": {
+          "dropped": 0,
+          "appended_total": 3456,
+          "acked_total": 0,
+          "duplicate_appends": 0,
+          "pending": 3456,
+          "capacity": 100000,
+          "journal_mode": "wal",
+          "oldest_ts": "2024-05-20T00:00:00+00:00",
+          "newest_ts": "2024-05-22T23:45:00+00:00"
+        },
+        "last_seq": {
+          "t2p2-s1": 3168,
+          "t2p2-s1-lwc": 288
+        },
+        "invariant_ok": true,
+        "alerts_in_db": 7,
+        "db_files": {
+          "db": 1355776,
+          "db_wal": 4148872,
+          "db_shm": 32768,
+          "total": 5537416
+        },
+        "sqlite_pragmas": {
+          "page_size": 4096,
+          "wal_autocheckpoint": 1000,
+          "synchronous": 1,
+          "journal_mode": "wal"
+        }
+      },
+      "phase_B": {
+        "returncode": 0,
+        "readings_ingested": 0,
+        "first_batch_after_restart": {
+          "n": 1,
+          "events": 500,
+          "accepted": 0,
+          "duplicates": 500,
+          "ms": 43.23,
+          "body_bytes": 16111,
+          "raw_json_bytes": 102061,
+          "sim": "2024-05-23T00:00:26.770205+00:00"
+        },
+        "final": {
+          "stats": {
+            "dropped": 0,
+            "appended_total": 3456,
+            "acked_total": 3456,
+            "duplicate_appends": 0,
+            "pending": 0,
+            "capacity": 100000,
+            "journal_mode": "wal",
+            "oldest_ts": null,
+            "newest_ts": null
+          },
+          "last_seq": {
+            "t2p2-s1": 3168,
+            "t2p2-s1-lwc": 288
+          },
+          "integrity_check": [
+            "ok"
+          ],
+          "invariant_ok": true,
+          "node_counters": {
+            "t2p2-s1": {
+              "ingested": 0,
+              "alerts": 0,
+              "sync_calls": 293,
+              "sync_attempts": 298,
+              "sync_failures": 291,
+              "sent": 3456
+            },
+            "t2p2-s1-lwc": {
+              "ingested": 0,
+              "alerts": 0,
+              "sync_calls": 0,
+              "sync_attempts": 0,
+              "sync_failures": 0,
+              "sent": 0
+            }
+          }
+        }
+      },
+      "drain_after_restart": {
+        "events_drained": 3456,
+        "wall_upload_s": 0.6019,
+        "events_per_s_wall": 5741.8,
+        "sim_first_attempt_after_outage_end_s": 26.7702,
+        "sim_reconnect_delay_s": 354.958,
+        "sim_outage_end_to_empty_s": 354.958,
+        "attempts_after_outage_end": 2,
+        "failed_attempts_after_outage_end": 1
+      },
+      "batches": {
+        "server_confirmed_batches": 10,
+        "server_reported_duplicates": 1500,
+        "server_reported_accepted": 3456,
+        "wire_body_bytes_gzip": 161512,
+        "raw_json_bytes": 1015019,
+        "batch_post_ms": {
+          "n": 10,
+          "min": 27.81,
+          "mean": 68.158,
+          "p50": 79.44,
+          "p95": 93.2905,
+          "max": 98.38
+        }
+      },
+      "server_audit": {
+        "rows": 3456,
+        "expected": 3456,
+        "per_device": {
+          "t2p2-s1": {
+            "rows": 3168,
+            "distinct_seq": 3168,
+            "min_seq": 1,
+            "max_seq": 3168,
+            "contiguous": true
+          },
+          "t2p2-s1-lwc": {
+            "rows": 288,
+            "distinct_seq": 288,
+            "min_seq": 1,
+            "max_seq": 288,
+            "contiguous": true
+          }
+        },
+        "stored_duplicates_same_device_seq": 0,
+        "distinct_event_ids": 3456,
+        "missing": 0,
+        "unexpected": 0,
+        "value_mismatches": 0,
+        "value_mismatch_examples": []
+      },
+      "lost": 0
+    },
+    {
+      "seed": 2,
+      "device": "t2p2-s2",
+      "crash_after_server_confirmed_batch": 3,
+      "phase_A": {
+        "returncode": 137,
+        "batches_confirmed_before_crash": 3,
+        "events_in_crash_batch": 500
+      },
+      "restart_open_check": {
+        "open_s": 0.0287,
+        "integrity_check": [
+          "ok"
+        ],
+        "stats": {
+          "dropped": 0,
+          "appended_total": 3456,
+          "acked_total": 1000,
+          "duplicate_appends": 0,
+          "pending": 2456,
+          "capacity": 100000,
+          "journal_mode": "wal",
+          "oldest_ts": "2024-05-20T20:45:00+00:00",
+          "newest_ts": "2024-05-22T23:45:00+00:00"
+        },
+        "last_seq": {
+          "t2p2-s2": 3168,
+          "t2p2-s2-lwc": 288
+        },
+        "invariant_ok": true,
+        "alerts_in_db": 7,
+        "db_files": {
+          "db": 1355776,
+          "db_wal": 4161232,
+          "db_shm": 32768,
+          "total": 5549776
+        },
+        "sqlite_pragmas": {
+          "page_size": 4096,
+          "wal_autocheckpoint": 1000,
+          "synchronous": 1,
+          "journal_mode": "wal"
+        }
+      },
+      "phase_B": {
+        "returncode": 0,
+        "readings_ingested": 0,
+        "first_batch_after_restart": {
+          "n": 1,
+          "events": 500,
+          "accepted": 0,
+          "duplicates": 500,
+          "ms": 31.15,
+          "body_bytes": 16123,
+          "raw_json_bytes": 102609,
+          "sim": "2024-05-23T00:00:40.926729+00:00"
+        },
+        "final": {
+          "stats": {
+            "dropped": 0,
+            "appended_total": 3456,
+            "acked_total": 3456,
+            "duplicate_appends": 0,
+            "pending": 0,
+            "capacity": 100000,
+            "journal_mode": "wal",
+            "oldest_ts": null,
+            "newest_ts": null
+          },
+          "last_seq": {
+            "t2p2-s2": 3168,
+            "t2p2-s2-lwc": 288
+          },
+          "integrity_check": [
+            "ok"
+          ],
+          "invariant_ok": true,
+          "node_counters": {
+            "t2p2-s2": {
+              "ingested": 0,
+              "alerts": 0,
+              "sync_calls": 294,
+              "sync_attempts": 297,
+              "sync_failures": 292,
+              "sent": 2456
+            },
+            "t2p2-s2-lwc": {
+              "ingested": 0,
+              "alerts": 0,
+              "sync_calls": 0,
+              "sync_attempts": 0,
+              "sync_failures": 0,
+              "sent": 0
+            }
+          }
+        }
+      },
+      "drain_after_restart": {
+        "events_drained": 2456,
+        "wall_upload_s": 0.4101,
+        "events_per_s_wall": 5988.8,
+        "sim_first_attempt_after_outage_end_s": 40.9267,
+        "sim_reconnect_delay_s": 40.9267,
+        "sim_outage_end_to_empty_s": 46.6719,
+        "attempts_after_outage_end": 3,
+        "failed_attempts_after_outage_end": 2
+      },
+      "batches": {
+        "server_confirmed_batches": 10,
+        "server_reported_duplicates": 1500,
+        "server_reported_accepted": 3456,
+        "wire_body_bytes_gzip": 162165,
+        "raw_json_bytes": 1016857,
+        "batch_post_ms": {
+          "n": 10,
+          "min": 24.37,
+          "mean": 64.85,
+          "p50": 74.565,
+          "p95": 92.319,
+          "max": 103.56
+        }
+      },
+      "server_audit": {
+        "rows": 3456,
+        "expected": 3456,
+        "per_device": {
+          "t2p2-s2": {
+            "rows": 3168,
+            "distinct_seq": 3168,
+            "min_seq": 1,
+            "max_seq": 3168,
+            "contiguous": true
+          },
+          "t2p2-s2-lwc": {
+            "rows": 288,
+            "distinct_seq": 288,
+            "min_seq": 1,
+            "max_seq": 288,
+            "contiguous": true
+          }
+        },
+        "stored_duplicates_same_device_seq": 0,
+        "distinct_event_ids": 3456,
+        "missing": 0,
+        "unexpected": 0,
+        "value_mismatches": 0,
+        "value_mismatch_examples": []
+      },
+      "lost": 0
+    },
+    {
+      "seed": 3,
+      "device": "t2p2-s3",
+      "crash_after_server_confirmed_batch": 1,
+      "phase_A": {
+        "returncode": 137,
+        "batches_confirmed_before_crash": 1,
+        "events_in_crash_batch": 500
+      },
+      "restart_open_check": {
+        "open_s": 0.024,
+        "integrity_check": [
+          "ok"
+        ],
+        "stats": {
+          "dropped": 0,
+          "appended_total": 3456,
+          "acked_total": 0,
+          "duplicate_appends": 0,
+          "pending": 3456,
+          "capacity": 100000,
+          "journal_mode": "wal",
+          "oldest_ts": "2024-05-20T00:00:00+00:00",
+          "newest_ts": "2024-05-22T23:45:00+00:00"
+        },
+        "last_seq": {
+          "t2p2-s3": 3168,
+          "t2p2-s3-lwc": 288
+        },
+        "invariant_ok": true,
+        "alerts_in_db": 7,
+        "db_files": {
+          "db": 1359872,
+          "db_wal": 4148872,
+          "db_shm": 32768,
+          "total": 5541512
+        },
+        "sqlite_pragmas": {
+          "page_size": 4096,
+          "wal_autocheckpoint": 1000,
+          "synchronous": 1,
+          "journal_mode": "wal"
+        }
+      },
+      "phase_B": {
+        "returncode": 0,
+        "readings_ingested": 0,
+        "first_batch_after_restart": {
+          "n": 1,
+          "events": 500,
+          "accepted": 0,
+          "duplicates": 500,
+          "ms": 30.33,
+          "body_bytes": 16120,
+          "raw_json_bytes": 102061,
+          "sim": "2024-05-23T00:00:33.780408+00:00"
+        },
+        "final": {
+          "stats": {
+            "dropped": 0,
+            "appended_total": 3456,
+            "acked_total": 3456,
+            "duplicate_appends": 0,
+            "pending": 0,
+            "capacity": 100000,
+            "journal_mode": "wal",
+            "oldest_ts": null,
+            "newest_ts": null
+          },
+          "last_seq": {
+            "t2p2-s3": 3168,
+            "t2p2-s3-lwc": 288
+          },
+          "integrity_check": [
+            "ok"
+          ],
+          "invariant_ok": true,
+          "node_counters": {
+            "t2p2-s3": {
+              "ingested": 0,
+              "alerts": 0,
+              "sync_calls": 294,
+              "sync_attempts": 299,
+              "sync_failures": 292,
+              "sent": 3456
+            },
+            "t2p2-s3-lwc": {
+              "ingested": 0,
+              "alerts": 0,
+              "sync_calls": 0,
+              "sync_attempts": 0,
+              "sync_failures": 0,
+              "sent": 0
+            }
+          }
+        }
+      },
+      "drain_after_restart": {
+        "events_drained": 3456,
+        "wall_upload_s": 0.7017,
+        "events_per_s_wall": 4925.2,
+        "sim_first_attempt_after_outage_end_s": 33.7804,
+        "sim_reconnect_delay_s": 33.7804,
+        "sim_outage_end_to_empty_s": 39.6566,
+        "attempts_after_outage_end": 3,
+        "failed_attempts_after_outage_end": 2
+      },
+      "batches": {
+        "server_confirmed_batches": 10,
+        "server_reported_duplicates": 1500,
+        "server_reported_accepted": 3456,
+        "wire_body_bytes_gzip": 162529,
+        "raw_json_bytes": 1016516,
+        "batch_post_ms": {
+          "n": 10,
+          "min": 25.26,
+          "mean": 76.131,
+          "p50": 88.55,
+          "p95": 111.336,
+          "max": 116.43
+        }
+      },
+      "server_audit": {
+        "rows": 3456,
+        "expected": 3456,
+        "per_device": {
+          "t2p2-s3": {
+            "rows": 3168,
+            "distinct_seq": 3168,
+            "min_seq": 1,
+            "max_seq": 3168,
+            "contiguous": true
+          },
+          "t2p2-s3-lwc": {
+            "rows": 288,
+            "distinct_seq": 288,
+            "min_seq": 1,
+            "max_seq": 288,
+            "contiguous": true
+          }
+        },
+        "stored_duplicates_same_device_seq": 0,
+        "distinct_event_ids": 3456,
+        "missing": 0,
+        "unexpected": 0,
+        "value_mismatches": 0,
+        "value_mismatch_examples": []
+      },
+      "lost": 0
+    },
+    {
+      "seed": 4,
+      "device": "t2p2-s4",
+      "crash_after_server_confirmed_batch": 2,
+      "phase_A": {
+        "returncode": 137,
+        "batches_confirmed_before_crash": 2,
+        "events_in_crash_batch": 500
+      },
+      "restart_open_check": {
+        "open_s": 0.0306,
+        "integrity_check": [
+          "ok"
+        ],
+        "stats": {
+          "dropped": 0,
+          "appended_total": 3456,
+          "acked_total": 500,
+          "duplicate_appends": 0,
+          "pending": 2956,
+          "capacity": 100000,
+          "journal_mode": "wal",
+          "oldest_ts": "2024-05-20T10:15:00+00:00",
+          "newest_ts": "2024-05-22T23:45:00+00:00"
+        },
+        "last_seq": {
+          "t2p2-s4": 3168,
+          "t2p2-s4-lwc": 288
+        },
+        "invariant_ok": true,
+        "alerts_in_db": 7,
+        "db_files": {
+          "db": 1351680,
+          "db_wal": 4157112,
+          "db_shm": 32768,
+          "total": 5541560
+        },
+        "sqlite_pragmas": {
+          "page_size": 4096,
+          "wal_autocheckpoint": 1000,
+          "synchronous": 1,
+          "journal_mode": "wal"
+        }
+      },
+      "phase_B": {
+        "returncode": 0,
+        "readings_ingested": 0,
+        "first_batch_after_restart": {
+          "n": 1,
+          "events": 500,
+          "accepted": 0,
+          "duplicates": 500,
+          "ms": 56.33,
+          "body_bytes": 16326,
+          "raw_json_bytes": 102194,
+          "sim": "2024-05-23T00:00:56.287713+00:00"
+        },
+        "final": {
+          "stats": {
+            "dropped": 0,
+            "appended_total": 3456,
+            "acked_total": 3456,
+            "duplicate_appends": 0,
+            "pending": 0,
+            "capacity": 100000,
+            "journal_mode": "wal",
+            "oldest_ts": null,
+            "newest_ts": null
+          },
+          "last_seq": {
+            "t2p2-s4": 3168,
+            "t2p2-s4-lwc": 288
+          },
+          "integrity_check": [
+            "ok"
+          ],
+          "invariant_ok": true,
+          "node_counters": {
+            "t2p2-s4": {
+              "ingested": 0,
+              "alerts": 0,
+              "sync_calls": 294,
+              "sync_attempts": 298,
+              "sync_failures": 292,
+              "sent": 2956
+            },
+            "t2p2-s4-lwc": {
+              "ingested": 0,
+              "alerts": 0,
+              "sync_calls": 0,
+              "sync_attempts": 0,
+              "sync_failures": 0,
+              "sent": 0
+            }
+          }
+        }
+      },
+      "drain_after_restart": {
+        "events_drained": 2956,
+        "wall_upload_s": 0.548,
+        "events_per_s_wall": 5394.2,
+        "sim_first_attempt_after_outage_end_s": 56.2877,
+        "sim_reconnect_delay_s": 56.2877,
+        "sim_outage_end_to_empty_s": 60.3324,
+        "attempts_after_outage_end": 3,
+        "failed_attempts_after_outage_end": 2
+      },
+      "batches": {
+        "server_confirmed_batches": 10,
+        "server_reported_duplicates": 1500,
+        "server_reported_accepted": 3456,
+        "wire_body_bytes_gzip": 162116,
+        "raw_json_bytes": 1016308,
+        "batch_post_ms": {
+          "n": 10,
+          "min": 22.05,
+          "mean": 68.854,
+          "p50": 79.61,
+          "p95": 91.7945,
+          "max": 97.73
+        }
+      },
+      "server_audit": {
+        "rows": 3456,
+        "expected": 3456,
+        "per_device": {
+          "t2p2-s4": {
+            "rows": 3168,
+            "distinct_seq": 3168,
+            "min_seq": 1,
+            "max_seq": 3168,
+            "contiguous": true
+          },
+          "t2p2-s4-lwc": {
+            "rows": 288,
+            "distinct_seq": 288,
+            "min_seq": 1,
+            "max_seq": 288,
+            "contiguous": true
+          }
+        },
+        "stored_duplicates_same_device_seq": 0,
+        "distinct_event_ids": 3456,
+        "missing": 0,
+        "unexpected": 0,
+        "value_mismatches": 0,
+        "value_mismatch_examples": []
+      },
+      "lost": 0
+    },
+    {
+      "seed": 5,
+      "device": "t2p2-s5",
+      "crash_after_server_confirmed_batch": 3,
+      "phase_A": {
+        "returncode": 137,
+        "batches_confirmed_before_crash": 3,
+        "events_in_crash_batch": 500
+      },
+      "restart_open_check": {
+        "open_s": 0.03,
+        "integrity_check": [
+          "ok"
+        ],
+        "stats": {
+          "dropped": 0,
+          "appended_total": 3456,
+          "acked_total": 1000,
+          "duplicate_appends": 0,
+          "pending": 2456,
+          "capacity": 100000,
+          "journal_mode": "wal",
+          "oldest_ts": "2024-05-20T20:45:00+00:00",
+          "newest_ts": "2024-05-22T23:45:00+00:00"
+        },
+        "last_seq": {
+          "t2p2-s5": 3168,
+          "t2p2-s5-lwc": 288
+        },
+        "invariant_ok": true,
+        "alerts_in_db": 7,
+        "db_files": {
+          "db": 1363968,
+          "db_wal": 4173592,
+          "db_shm": 32768,
+          "total": 5570328
+        },
+        "sqlite_pragmas": {
+          "page_size": 4096,
+          "wal_autocheckpoint": 1000,
+          "synchronous": 1,
+          "journal_mode": "wal"
+        }
+      },
+      "phase_B": {
+        "returncode": 0,
+        "readings_ingested": 0,
+        "first_batch_after_restart": {
+          "n": 1,
+          "events": 500,
+          "accepted": 0,
+          "duplicates": 500,
+          "ms": 35.61,
+          "body_bytes": 16124,
+          "raw_json_bytes": 102617,
+          "sim": "2024-05-23T00:00:13.401707+00:00"
+        },
+        "final": {
+          "stats": {
+            "dropped": 0,
+            "appended_total": 3456,
+            "acked_total": 3456,
+            "duplicate_appends": 0,
+            "pending": 0,
+            "capacity": 100000,
+            "journal_mode": "wal",
+            "oldest_ts": null,
+            "newest_ts": null
+          },
+          "last_seq": {
+            "t2p2-s5": 3168,
+            "t2p2-s5-lwc": 288
+          },
+          "integrity_check": [
+            "ok"
+          ],
+          "invariant_ok": true,
+          "node_counters": {
+            "t2p2-s5": {
+              "ingested": 0,
+              "alerts": 0,
+              "sync_calls": 292,
+              "sync_attempts": 295,
+              "sync_failures": 290,
+              "sent": 2456
+            },
+            "t2p2-s5-lwc": {
+              "ingested": 0,
+              "alerts": 0,
+              "sync_calls": 0,
+              "sync_attempts": 0,
+              "sync_failures": 0,
+              "sent": 0
+            }
+          }
+        }
+      },
+      "drain_after_restart": {
+        "events_drained": 2456,
+        "wall_upload_s": 0.3667,
+        "events_per_s_wall": 6697.6,
+        "sim_first_attempt_after_outage_end_s": 13.4017,
+        "sim_reconnect_delay_s": 13.4017,
+        "sim_outage_end_to_empty_s": 13.4017,
+        "attempts_after_outage_end": 1,
+        "failed_attempts_after_outage_end": 0
+      },
+      "batches": {
+        "server_confirmed_batches": 8,
+        "server_reported_duplicates": 500,
+        "server_reported_accepted": 3456,
+        "wire_body_bytes_gzip": 129210,
+        "raw_json_bytes": 811491,
+        "batch_post_ms": {
+          "n": 8,
+          "min": 35.61,
+          "mean": 75.8513,
+          "p50": 79.0,
+          "p95": 93.296,
+          "max": 97.86
+        }
+      },
+      "server_audit": {
+        "rows": 3456,
+        "expected": 3456,
+        "per_device": {
+          "t2p2-s5": {
+            "rows": 3168,
+            "distinct_seq": 3168,
+            "min_seq": 1,
+            "max_seq": 3168,
+            "contiguous": true
+          },
+          "t2p2-s5-lwc": {
+            "rows": 288,
+            "distinct_seq": 288,
+            "min_seq": 1,
+            "max_seq": 288,
+            "contiguous": true
+          }
+        },
+        "stored_duplicates_same_device_seq": 0,
+        "distinct_event_ids": 3456,
+        "missing": 0,
+        "unexpected": 0,
+        "value_mismatches": 0,
+        "value_mismatch_examples": []
+      },
+      "lost": 0
+    }
+  ],
+  "D7": {
+    "device": "t2d7-s1",
+    "seed": 1,
+    "hours": 168.0,
+    "capacity": 100000,
+    "readings_generated": 8064,
+    "returncode": 0,
+    "peak_pending": 8064,
+    "buffer_files_at_peak_bytes": {
+      "db": 3096576,
+      "db_wal": 4148872,
+      "db_shm": 32768,
+      "total": 7278216
+    },
+    "sqlite_pragmas": {
+      "page_size": 4096,
+      "wal_autocheckpoint": 1000,
+      "synchronous": 1,
+      "journal_mode": "wal"
+    },
+    "bytes_per_buffered_event_all_files": 902.6,
+    "bytes_per_buffered_event_main_db_file": 384.0,
+    "capacity_utilisation_at_peak": 0.0806,
+    "capacity_headroom_factor": 12.4,
+    "days_of_12ch_15min_data_capacity_holds": 86.8,
+    "extrapolated_buffer_bytes_at_capacity": 42581640,
+    "extrapolation_method": "main DB bytes per pending event (measured at the peak) x capacity + the WAL and SHM sizes measured at the peak (the WAL is bounded by SQLite's auto-checkpoint, see sqlite_pragmas); a linear extrapolation, not a measurement at 100,000 events",
+    "dropped_by_capacity": 0,
+    "invariant_ok": true,
+    "integrity_check": [
+      "ok"
+    ],
+    "drain": {
+      "events_drained": 8064,
+      "wall_upload_s": 1.6879,
+      "events_per_s_wall": 4777.5,
+      "sim_first_attempt_after_outage_end_s": 253.5787,
+      "sim_reconnect_delay_s": 563.4674,
+      "sim_outage_end_to_empty_s": 577.303,
+      "attempts_after_outage_end": 7,
+      "failed_attempts_after_outage_end": 6
+    },
+    "batches": {
+      "server_confirmed_batches": 23,
+      "server_reported_duplicates": 3000,
+      "server_reported_accepted": 8064,
+      "wire_body_bytes_gzip": 364337,
+      "raw_json_bytes": 2271485,
+      "batch_post_ms": {
+        "n": 23,
+        "min": 20.71,
+        "mean": 67.5487,
+        "p50": 83.29,
+        "p95": 90.969,
+        "max": 102.58
+      }
+    },
+    "ingest": {
+      "readings": 8064,
+      "ingest_call_ms": {
+        "n": 8064,
+        "min": 0.0628,
+        "mean": 0.1688,
+        "p50": 0.0806,
+        "p95": 0.377,
+        "p99": 0.9204,
+        "max": 11.1915
+      },
+      "loop_events_per_s": 3130.3,
+      "note": "loop rate includes EdgeNode.sync() after every record (fails fast during the outage)"
+    },
+    "server_audit": {
+      "rows": 8064,
+      "expected": 8064,
+      "per_device": {
+        "t2d7-s1": {
+          "rows": 7392,
+          "distinct_seq": 7392,
+          "min_seq": 1,
+          "max_seq": 7392,
+          "contiguous": true
+        },
+        "t2d7-s1-lwc": {
+          "rows": 672,
+          "distinct_seq": 672,
+          "min_seq": 1,
+          "max_seq": 672,
+          "contiguous": true
+        }
+      },
+      "stored_duplicates_same_device_seq": 0,
+      "distinct_event_ids": 8064,
+      "missing": 0,
+      "unexpected": 0,
+      "value_mismatches": 0,
+      "value_mismatch_examples": []
+    },
+    "unaccounted_loss": 0
+  },
+  "D7_capacity_4000": {
+    "device": "t2cap-s1",
+    "seed": 1,
+    "hours": 168.0,
+    "capacity": 4000,
+    "readings_generated": 8064,
+    "returncode": 0,
+    "peak_pending": 4000,
+    "buffer_files_at_peak_bytes": {
+      "db": 1699840,
+      "db_wal": 4165352,
+      "db_shm": 32768,
+      "total": 5897960
+    },
+    "sqlite_pragmas": {
+      "page_size": 4096,
+      "wal_autocheckpoint": 1000,
+      "synchronous": 1,
+      "journal_mode": "wal"
+    },
+    "bytes_per_buffered_event_all_files": 1474.5,
+    "bytes_per_buffered_event_main_db_file": 425.0,
+    "capacity_utilisation_at_peak": 1.0,
+    "capacity_headroom_factor": 1.0,
+    "days_of_12ch_15min_data_capacity_holds": 3.5,
+    "extrapolated_buffer_bytes_at_capacity": 5897960,
+    "extrapolation_method": "main DB bytes per pending event (measured at the peak) x capacity + the WAL and SHM sizes measured at the peak (the WAL is bounded by SQLite's auto-checkpoint, see sqlite_pragmas); a linear extrapolation, not a measurement at 100,000 events",
+    "dropped_by_capacity": 4064,
+    "invariant_ok": true,
+    "integrity_check": [
+      "ok"
+    ],
+    "drain": {
+      "events_drained": 4000,
+      "wall_upload_s": 0.9259,
+      "events_per_s_wall": 4320.1,
+      "sim_first_attempt_after_outage_end_s": 253.5787,
+      "sim_reconnect_delay_s": 563.4674,
+      "sim_outage_end_to_empty_s": 569.1939,
+      "attempts_after_outage_end": 4,
+      "failed_attempts_after_outage_end": 3
+    },
+    "batches": {
+      "server_confirmed_batches": 11,
+      "server_reported_duplicates": 1500,
+      "server_reported_accepted": 4000,
+      "wire_body_bytes_gzip": 181869,
+      "raw_json_bytes": 1135593,
+      "batch_post_ms": {
+        "n": 11,
+        "min": 23.74,
+        "mean": 77.4209,
+        "p50": 88.47,
+        "p95": 109.44,
+        "max": 110.3
+      }
+    },
+    "ingest": {
+      "readings": 8064,
+      "ingest_call_ms": {
+        "n": 8064,
+        "min": 0.0631,
+        "mean": 0.2329,
+        "p50": 0.1152,
+        "p95": 0.514,
+        "p99": 1.5733,
+        "max": 31.6369
+      },
+      "loop_events_per_s": 2514.5,
+      "note": "loop rate includes EdgeNode.sync() after every record (fails fast during the outage)"
+    },
+    "server_audit": {
+      "rows": 4000,
+      "expected": 4000,
+      "per_device": {
+        "t2cap-s1": {
+          "rows": 3666,
+          "distinct_seq": 3666,
+          "min_seq": 3727,
+          "max_seq": 7392,
+          "contiguous": true
+        },
+        "t2cap-s1-lwc": {
+          "rows": 334,
+          "distinct_seq": 334,
+          "min_seq": 339,
+          "max_seq": 672,
+          "contiguous": true
+        }
+      },
+      "stored_duplicates_same_device_seq": 0,
+      "distinct_event_ids": 4000,
+      "missing": 0,
+      "unexpected": 0,
+      "value_mismatches": 0,
+      "value_mismatch_examples": []
+    },
+    "unaccounted_loss": 0
+  },
+  "summary": {
+    "P1_power_loss_mid_outage_ack_loss_15pct": {
+      "runs": 5,
+      "ack_loss_rate": 0.15,
+      "readings_per_run": [
+        3456,
+        3456,
+        3456,
+        3456,
+        3456
+      ],
+      "kill_landed_inside_a_record_per_run": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "hours_of_data_durable_at_kill_per_run": [
+        39.75,
+        36.5,
+        36.25,
+        35.5,
+        36.75
+      ],
+      "readings_written_between_go_and_kill_per_run": [
+        9,
+        16,
+        19,
+        12,
+        36
+      ],
+      "lost_per_run": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stored_duplicates_per_run": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "value_mismatches_per_run": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "redeliveries_server_reported_per_run": [
+        500,
+        1000,
+        1000,
+        1000,
+        456
+      ],
+      "kill_point_h_per_run": [
+        39.75,
+        36.5,
+        36.25,
+        35.25,
+        36.5
+      ],
+      "durable_after_kill_all_runs": true,
+      "integrity_check_after_kill": [
+        "ok"
+      ],
+      "invariant_after_kill_all_runs": true,
+      "edge_alerts_equal_uninterrupted_reference_all_runs": true,
+      "cloud_alerts_equal_reference_all_runs": true,
+      "sim_first_attempt_after_outage_end_s": {
+        "n": 5,
+        "min": 13.4017,
+        "mean": 34.2334,
+        "p50": 33.7804,
+        "max": 56.2877
+      },
+      "failed_attempts_after_outage_end_per_run": [
+        1,
+        2,
+        2,
+        2,
+        1
+      ],
+      "sim_reconnect_delay_s": {
+        "n": 5,
+        "min": 13.4017,
+        "mean": 99.8709,
+        "p50": 40.9267,
+        "max": 354.958
+      },
+      "sim_outage_end_to_buffer_empty_s": {
+        "n": 5,
+        "min": 15.4991,
+        "mean": 103.4236,
+        "p50": 46.6719,
+        "max": 354.958
+      },
+      "wall_upload_s_3456_events": {
+        "n": 5,
+        "min": 0.4972,
+        "mean": 0.5389,
+        "p50": 0.5298,
+        "max": 0.5781
+      },
+      "drain_events_per_s_wall": {
+        "n": 5,
+        "min": 5978.2,
+        "mean": 6434.42,
+        "p50": 6523.2,
+        "max": 6950.9
+      },
+      "ingest_call_ms_p50_per_run": [
+        0.0825,
+        0.0803,
+        0.0798,
+        0.0799,
+        0.0792
+      ],
+      "ingest_call_ms_p95_per_run": [
+        0.3478,
+        0.3481,
+        0.3436,
+        0.3451,
+        0.3384
+      ],
+      "wire_gzip_bytes_per_device_day_incl_redeliveries": {
+        "n": 5,
+        "min": 21353.1667,
+        "mean": 23168.8,
+        "p50": 24240.3333,
+        "max": 24389.1667
+      },
+      "payload_sizes_daily_batch_gzip_station": {
+        "n": 5,
+        "min": 34390.0,
+        "mean": 34414.52,
+        "p50": 34416.0,
+        "max": 34441.0
+      },
+      "payload_sizes_batch_500_gzip_station": {
+        "n": 5,
+        "min": 34980.3,
+        "mean": 35005.66,
+        "p50": 35013.3,
+        "max": 35030.0
+      },
+      "payload_sizes_per_record_time_gzip_station": {
+        "n": 5,
+        "min": 60469.7,
+        "mean": 60505.66,
+        "p50": 60509.0,
+        "max": 60560.0
+      },
+      "payload_sizes_daily_batch_json_station": {
+        "n": 5,
+        "min": 217014.3,
+        "mean": 217018.78,
+        "p50": 217016.3,
+        "max": 217030.0
+      },
+      "payload_sizes_batch_500_gzip_lwc": {
+        "n": 5,
+        "min": 2921.7,
+        "mean": 2925.74,
+        "p50": 2926.0,
+        "max": 2929.3
+      }
+    },
+    "P1_power_loss_mid_outage_no_ack_loss": {
+      "runs": 5,
+      "ack_loss_rate": 0.0,
+      "readings_per_run": [
+        3456,
+        3456,
+        3456,
+        3456,
+        3456
+      ],
+      "kill_landed_inside_a_record_per_run": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "hours_of_data_durable_at_kill_per_run": [
+        40.0,
+        36.5,
+        36.5,
+        35.5,
+        36.75
+      ],
+      "readings_written_between_go_and_kill_per_run": [
+        12,
+        22,
+        24,
+        12,
+        36
+      ],
+      "lost_per_run": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stored_duplicates_per_run": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "value_mismatches_per_run": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "redeliveries_server_reported_per_run": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "kill_point_h_per_run": [
+        39.75,
+        36.5,
+        36.25,
+        35.25,
+        36.5
+      ],
+      "durable_after_kill_all_runs": true,
+      "integrity_check_after_kill": [
+        "ok"
+      ],
+      "invariant_after_kill_all_runs": true,
+      "edge_alerts_equal_uninterrupted_reference_all_runs": true,
+      "cloud_alerts_equal_reference_all_runs": true,
+      "sim_first_attempt_after_outage_end_s": {
+        "n": 5,
+        "min": 13.4017,
+        "mean": 34.2334,
+        "p50": 33.7804,
+        "max": 56.2877
+      },
+      "failed_attempts_after_outage_end_per_run": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sim_reconnect_delay_s": {
+        "n": 5,
+        "min": 13.4017,
+        "mean": 34.2334,
+        "p50": 33.7804,
+        "max": 56.2877
+      },
+      "sim_outage_end_to_buffer_empty_s": {
+        "n": 5,
+        "min": 13.4017,
+        "mean": 34.2334,
+        "p50": 33.7804,
+        "max": 56.2877
+      },
+      "wall_upload_s_3456_events": {
+        "n": 5,
+        "min": 0.5072,
+        "mean": 0.5468,
+        "p50": 0.54,
+        "max": 0.6087
+      },
+      "drain_events_per_s_wall": {
+        "n": 5,
+        "min": 5677.7,
+        "mean": 6345.42,
+        "p50": 6400.0,
+        "max": 6813.9
+      },
+      "ingest_call_ms_p50_per_run": [
+        0.0786,
+        0.0796,
+        0.0817,
+        0.0791,
+        0.0787
+      ],
+      "ingest_call_ms_p95_per_run": [
+        0.3454,
+        0.3389,
+        0.3421,
+        0.3331,
+        0.3265
+      ],
+      "wire_gzip_bytes_per_device_day_incl_redeliveries": {
+        "n": 5,
+        "min": 18876.3333,
+        "mean": 18884.1333,
+        "p50": 18884.6667,
+        "max": 18890.0
+      },
+      "payload_sizes_daily_batch_gzip_station": {
+        "n": 5,
+        "min": 34475.7,
+        "mean": 34488.22,
+        "p50": 34488.0,
+        "max": 34499.0
+      },
+      "payload_sizes_batch_500_gzip_station": {
+        "n": 5,
+        "min": 35064.7,
+        "mean": 35077.0,
+        "p50": 35079.3,
+        "max": 35093.3
+      },
+      "payload_sizes_per_record_time_gzip_station": {
+        "n": 5,
+        "min": 60513.3,
+        "mean": 60565.92,
+        "p50": 60562.7,
+        "max": 60619.3
+      },
+      "payload_sizes_daily_batch_json_station": {
+        "n": 5,
+        "min": 218070.3,
+        "mean": 218074.78,
+        "p50": 218072.3,
+        "max": 218086.0
+      },
+      "payload_sizes_batch_500_gzip_lwc": {
+        "n": 5,
+        "min": 2920.0,
+        "mean": 2923.26,
+        "p50": 2923.0,
+        "max": 2927.3
+      }
+    },
+    "P2_power_loss_during_upload": {
+      "runs": 5,
+      "lost_per_run": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stored_duplicates_per_run": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "value_mismatches_per_run": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "redeliveries_server_reported_per_run": [
+        1500,
+        1500,
+        1500,
+        1500,
+        500
+      ],
+      "crash_exit_codes": [
+        137,
+        137,
+        137,
+        137,
+        137
+      ],
+      "first_batch_after_restart_duplicates": [
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "integrity_check_after_crash": [
+        "ok"
+      ],
+      "invariant_after_crash_all_runs": true
+    }
+  },
+  "api_log_tail": [
+    "AGRODUET_EDGE_AUTH=off: edge uploads and the observation listing need no token (lab use only)"
+  ]
+}

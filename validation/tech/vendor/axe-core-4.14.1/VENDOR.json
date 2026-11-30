@@ -1,0 +1,22 @@
+{
+  "package": "axe-core",
+  "version": "4.14.1",
+  "publisher": "Deque Systems, Inc.",
+  "license": "MPL-2.0 (see LICENSE in this folder; file copied unmodified)",
+  "npm_publish_time": "2026-11-16T11:56:28.504Z",
+  "downloaded_at": "2026-11-30",
+  "files": {
+    "axe.min.js": {
+      "url": "https://cdn.jsdelivr.net/npm/axe-core@4.14.1/axe.min.js",
+      "bytes": 653780,
+      "sha256": "29348999450cdf2849a8e70b7912fc2da85a849da39c0d0d5394f51d4a9ed95c",
+      "verified_against": "https://data.jsdelivr.com/v1/packages/npm/axe-core@4.14.1 (file hash, base64 SHA-256 KTSJmUUM3yhJqOcLeRL8LahahJ2jnA0NU5T1HUqe2Vw=)"
+    },
+    "LICENSE": {
+      "url": "https://cdn.jsdelivr.net/npm/axe-core@4.14.1/LICENSE",
+      "bytes": 15921,
+      "sha256": "af175b9d96ee93c21a036152e1b905b0b95304d4ae8c2c921c7609100ba8df7e"
+    }
+  },
+  "used_by": "validation/tech/t4_pwa.py (injected into the page under test only; not part of the PWA)"
+}

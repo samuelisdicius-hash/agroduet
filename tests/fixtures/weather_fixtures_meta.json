@@ -1,0 +1,238 @@
+{
+ "generated_at": "2026-11-30T11:22:15+00:00",
+ "generator": "python -m agroduet.data.weather fixtures",
+ "source": {
+  "id": "open-meteo-era5",
+  "name": "ERA5 / ERA5-Land reanalysis (archive) and weather forecasts via Open-Meteo",
+  "provider": "Open-Meteo.com; reanalysis by ECMWF / Copernicus Climate Change Service (C3S)",
+  "url": "https://open-meteo.com/en/docs/historical-weather-api",
+  "license": "CC BY 4.0 (Open-Meteo); contains modified Copernicus Climate Change Service information",
+  "nostradamus_component": null
+ },
+ "archive_model": "era5_seamless",
+ "files": {
+  "weather_daily_dlg.csv": {
+   "kind": "daily",
+   "site_id": "dlg-bernburg",
+   "lat": 51.812,
+   "lon": 11.707,
+   "start": "1991-01-01",
+   "end": "2025-12-31",
+   "rows": 12784,
+   "missing_values": {
+    "tmin": 0,
+    "tmax": 0,
+    "tmean": 0,
+    "precip": 0,
+    "rh_mean": 0,
+    "et0": 0,
+    "sm_0_7": 0,
+    "sm_7_28": 0,
+    "sm_28_100": 0,
+    "leaf_wet_hours": 0,
+    "wind_mean": 0
+   },
+   "utc_offset_hours": 1,
+   "time_reference": "local standard time UTC+1 (no DST)",
+   "grid_lat": 51.800003,
+   "grid_lon": 11.699997,
+   "grid_elevation_m": 88.0,
+   "origins": {
+    "network": [
+     1991,
+     1992,
+     1993,
+     1994,
+     1995,
+     1996,
+     1997,
+     1998,
+     1999,
+     2000,
+     2001,
+     2002,
+     2003,
+     2004,
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "cache": [
+     2018
+    ]
+   },
+   "retrieved_at": "2026-11-30T11:25:21+00:00"
+  },
+  "weather_daily_ach.csv": {
+   "kind": "daily",
+   "site_id": "ari-acheleia",
+   "lat": 34.727,
+   "lon": 32.47,
+   "start": "1991-01-01",
+   "end": "2025-12-31",
+   "rows": 12784,
+   "missing_values": {
+    "tmin": 0,
+    "tmax": 0,
+    "tmean": 0,
+    "precip": 0,
+    "rh_mean": 0,
+    "et0": 0,
+    "sm_0_7": 0,
+    "sm_7_28": 0,
+    "sm_28_100": 0,
+    "leaf_wet_hours": 0,
+    "wind_mean": 0
+   },
+   "utc_offset_hours": 2,
+   "time_reference": "local standard time UTC+2 (no DST)",
+   "grid_lat": 34.800003,
+   "grid_lon": 32.40001,
+   "grid_elevation_m": 18.0,
+   "origins": {
+    "network": [
+     1991,
+     1992,
+     1993,
+     1994,
+     1995,
+     1996,
+     1997,
+     1998,
+     1999,
+     2000,
+     2001,
+     2002,
+     2003,
+     2004,
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ]
+   },
+   "retrieved_at": "2026-11-30T11:28:29+00:00"
+  },
+  "weather_hourly_dlg_2024.csv": {
+   "kind": "hourly",
+   "site_id": "dlg-bernburg",
+   "lat": 51.812,
+   "lon": 11.707,
+   "start": "2024-03-01",
+   "end": "2024-07-31",
+   "rows": 3672,
+   "missing_values": {
+    "temp": 0,
+    "rh": 0,
+    "precip": 0,
+    "dewpoint": 0,
+    "wind": 0,
+    "leaf_wet": 0,
+    "sm_0_7": 0
+   },
+   "utc_offset_hours": 1,
+   "time_reference": "local standard time UTC+1 (no DST)",
+   "grid_lat": 51.800003,
+   "grid_lon": 11.699997,
+   "grid_elevation_m": 88.0,
+   "origins": {
+    "cache": [
+     2024
+    ]
+   },
+   "retrieved_at": "2026-11-30T11:25:20+00:00"
+  },
+  "weather_hourly_dlg_2018.csv": {
+   "kind": "hourly",
+   "site_id": "dlg-bernburg",
+   "lat": 51.812,
+   "lon": 11.707,
+   "start": "2018-03-01",
+   "end": "2018-07-31",
+   "rows": 3672,
+   "missing_values": {
+    "temp": 0,
+    "rh": 0,
+    "precip": 0,
+    "dewpoint": 0,
+    "wind": 0,
+    "leaf_wet": 0,
+    "sm_0_7": 0
+   },
+   "utc_offset_hours": 1,
+   "time_reference": "local standard time UTC+1 (no DST)",
+   "grid_lat": 51.800003,
+   "grid_lon": 11.699997,
+   "grid_elevation_m": 88.0,
+   "origins": {
+    "cache": [
+     2018
+    ]
+   },
+   "retrieved_at": "2026-11-30T11:22:02+00:00"
+  },
+  "weather_hourly_ach_2025.csv": {
+   "kind": "hourly",
+   "site_id": "ari-acheleia",
+   "lat": 34.727,
+   "lon": 32.47,
+   "start": "2025-01-01",
+   "end": "2025-05-31",
+   "rows": 3624,
+   "missing_values": {
+    "temp": 0,
+    "rh": 0,
+    "precip": 0,
+    "dewpoint": 0,
+    "wind": 0,
+    "leaf_wet": 0,
+    "sm_0_7": 0
+   },
+   "utc_offset_hours": 2,
+   "time_reference": "local standard time UTC+2 (no DST)",
+   "grid_lat": 34.800003,
+   "grid_lon": 32.40001,
+   "grid_elevation_m": 18.0,
+   "origins": {
+    "cache": [
+     2025
+    ]
+   },
+   "retrieved_at": "2026-11-30T11:28:29+00:00"
+  }
+ }
+}

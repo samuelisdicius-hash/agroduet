@@ -1,0 +1,62 @@
+{
+ "_comment": "Qualitative references for validation/science/disease_plausibility.py (S4). Compiled on 2026-11-30 from documents that were actually retrieved and read (URLs below). All sources are from Saxony (LfULG, the plant-protection service of the neighbouring central-German state); no year-by-year disease statistics for Saxony-Anhalt or for Bernburg were found online. Evidence is paraphrased, not quoted. This is a plausibility reference, not ground truth for the DLG plots.",
+ "sources": [
+  {
+   "id": "lfulg_thate_2021",
+   "publisher": "Saechsisches Landesamt fuer Umwelt, Landwirtschaft und Geologie (LfULG), Referat Pflanzenschutz",
+   "authors": "Thate A",
+   "title": "Aktuelle Situation zum Krankheitsauftreten im Getreide und zur Fungizidresistenz (Fachinformationsveranstaltung FBZ Kamenz, 01.02.2021)",
+   "url": "https://lfulg.sachsen.de/download/lfulg/Nachlese_FBZ-KAM_Getreide_Krankheiten.pdf",
+   "retrieved": "2026-11-30",
+   "basis": "Saxon pest monitoring (Schaderregerueberwachung), about 30-45 winter-wheat fields per year",
+   "statements": [
+    {"disease": "septoria_tritici", "years": [2016, 2017, 2018, 2019, 2020], "pressure": "low",
+     "evidence": "In recent years Septoria leaf blotch was of minor importance and rarely needed treatment because of dry weather; general shift towards rusts and away from Septoria."},
+    {"disease": "yellow_rust", "years": [2018], "pressure": "elevated",
+     "evidence": "In 2018 yellow rust was found on 42 % of the monitored winter-wheat fields during the season."},
+    {"disease": "yellow_rust", "years": [2019, 2020], "pressure": "low-moderate",
+     "evidence": "In the last two years yellow rust rarely caused additional fungicide treatments at stem elongation; it occurred only regionally in susceptible varieties."}
+   ]
+  },
+  {
+   "id": "lfulg_fungizide_ww_2019",
+   "publisher": "LfULG, Pflanzenschutz-Versuchsbericht",
+   "title": "Fungizide in Winterweizen 2019 (WW_Fung19)",
+   "url": "https://landwirtschaft.sachsen.de/download/WW_Fung19_.pdf",
+   "retrieved": "2026-11-30",
+   "basis": "fungicide field trials at several Saxon sites (e.g. Nossen, Pommritz, Christgruen)",
+   "statements": [
+    {"disease": "septoria_tritici", "years": [2019], "pressure": "moderate",
+     "evidence": "At one trial (Christgruen) the control thresholds of yellow rust and Septoria were exceeded at the T3 assessment on 23 May 2019; a dry season with fast, almost emergency ripening is reported for another trial."},
+    {"disease": "yellow_rust", "years": [2019], "pressure": "moderate",
+     "evidence": "Same trial: yellow-rust control threshold exceeded on 23 May 2019."}
+   ]
+  },
+  {
+   "id": "lfulg_fungizide_ww_2023",
+   "publisher": "LfULG, Pflanzenschutz-Versuchsbericht",
+   "title": "Fungizide in Winterweizen - Pflanzenschutz-Versuchsbericht 2023",
+   "url": "https://www.landwirtschaft.sachsen.de/download/Krankheitsbekaempfung_in_Winterweizen_2023_.pdf",
+   "retrieved": "2026-11-30",
+   "basis": "fungicide trials at Malschwitz, Christgruen, Nossen, Pommritz, Salbitz",
+   "statements": [
+    {"disease": "septoria_tritici", "years": [2023], "pressure": "moderate (early, then stopped)",
+     "evidence": "Septoria threshold exceeded at the late-April (BBCH 32) and mid-May (BBCH 37-39) assessments at one site, not yet reached at another; afterwards hardly any new infections because of the weather; other diseases of minor importance."}
+   ]
+  },
+  {
+   "id": "lfulg_fungizide_ww_2024",
+   "publisher": "LfULG, Pflanzenschutz-Versuchsbericht",
+   "title": "Fungizide in Winterweizen - Pflanzenschutz-Versuchsbericht 2024",
+   "url": "https://www.landwirtschaft.sachsen.de/download/Krankheitsbekaempfung_in_Winterweizen_2024.pdf",
+   "retrieved": "2026-11-30",
+   "basis": "fungicide trials at Pommritz and Salbitz",
+   "statements": [
+    {"disease": "septoria_tritici", "years": [2024], "pressure": "high",
+     "evidence": "Septoria threshold exceeded at both treatment timings (end of April, second half of May) at both sites; brown rust from April/May spreading strongly until flowering."},
+    {"disease": "yellow_rust", "years": [2024], "pressure": "present",
+     "evidence": "Yellow rust appeared at the second treatment timing (T2) at one site."}
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1736 @@
+{
+  "task": "T4 PWA checks",
+  "generated_at": "2026-11-30T18:02:22+00:00",
+  "machine": {
+    "note": "All timings, rates and memory figures were measured on this machine (x86-64 laptop), NOT on Raspberry-Pi-class edge hardware.",
+    "os": "Windows 11 (10.0.26300)",
+    "machine": "AMD64",
+    "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+    "logical_cpus": 24,
+    "python": "3.14.3",
+    "python_impl": "CPython",
+    "ram_bytes": 33413771264,
+    "physical_cores": 12,
+    "system_cpu_load_percent_1s_at_start": 2.4,
+    "python_processes_running_at_start": 4
+  },
+  "versions": {
+    "playwright": "1.65.2",
+    "fastapi": "0.165.0",
+    "starlette": "1.10.0",
+    "uvicorn": "0.55.0"
+  },
+  "axe_core": {
+    "version": "4.14.1",
+    "sha256": "29348999450cdf2849a8e70b7912fc2da85a849da39c0d0d5394f51d4a9ed95c",
+    "verified": true
+  },
+  "network_profile_slow_3g": {
+    "offline": false,
+    "latency": 2000,
+    "downloadThroughput": 50000,
+    "uploadThroughput": 50000
+  },
+  "api_spawn_to_health_s": 1.32,
+  "server_warmup": {
+    "requests": 22,
+    "wall_s": 6.68,
+    "non_200": {}
+  },
+  "static_checks": {
+    "manifest": {
+      "status": 200,
+      "content_type": "application/manifest+json",
+      "name": "AgroDuet",
+      "short_name": "AgroDuet",
+      "start_url": "./#/",
+      "scope": "./",
+      "display": "standalone",
+      "theme_color": "#1f5f3a",
+      "background_color": "#f4f6f3",
+      "lang": "en",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "declared": "192x192",
+          "purpose": "any",
+          "status": 200,
+          "actual_px": [
+            192,
+            192
+          ]
+        },
+        {
+          "src": "icons/icon-512.png",
+          "declared": "512x512",
+          "purpose": "any",
+          "status": 200,
+          "actual_px": [
+            512,
+            512
+          ]
+        },
+        {
+          "src": "icons/icon-maskable-512.png",
+          "declared": "512x512",
+          "purpose": "maskable",
+          "status": 200,
+          "actual_px": [
+            512,
+            512
+          ]
+        },
+        {
+          "src": "icons/icon.svg",
+          "declared": "any",
+          "purpose": "any",
+          "status": 200,
+          "actual_px": null
+        }
+      ],
+      "has_192_png": true,
+      "has_512_png": true,
+      "has_maskable": true,
+      "display_standalone_or_fullscreen": true
+    },
+    "index_html": {
+      "status": 200,
+      "html_lang": "en",
+      "meta_viewport": true,
+      "meta_description": true,
+      "theme_color": true,
+      "csp_meta": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'",
+      "title": "AgroDuet",
+      "apple_touch_icon": true,
+      "manifest_link": true,
+      "noscript_fallback": true
+    },
+    "served_shell": {
+      "files": 37,
+      "all_200": true,
+      "compressed_responses": 29,
+      "bytes_sent_uncompressed": 451599,
+      "bytes_sent_on_the_wire": 159156,
+      "cache_control_values": [
+        "no-cache",
+        "public, max-age=86400"
+      ],
+      "with_etag": 37
+    }
+  },
+  "app_shell_on_disk": {
+    "files": 37,
+    "precache_list_entries": 36,
+    "sw_version": "0.1.0-20261130.4",
+    "raw_bytes_total": 451599,
+    "gzip6_bytes_total": 158816,
+    "own_code_raw_bytes": 282738,
+    "own_code_gzip6_bytes": 105619,
+    "leaflet_raw_bytes": 168861,
+    "leaflet_gzip6_bytes": 53197,
+    "largest": [
+      {
+        "file": "vendor/leaflet/leaflet.js",
+        "bytes": 147552,
+        "gzip6": 43040
+      },
+      {
+        "file": "i18n/el.json",
+        "bytes": 31382,
+        "gzip6": 8858
+      },
+      {
+        "file": "styles.css",
+        "bytes": 24455,
+        "gzip6": 5681
+      },
+      {
+        "file": "i18n/lt.json",
+        "bytes": 21211,
+        "gzip6": 7382
+      },
+      {
+        "file": "i18n/de.json",
+        "bytes": 21089,
+        "gzip6": 7344
+      },
+      {
+        "file": "i18n/en.json",
+        "bytes": 19327,
+        "gzip6": 6426
+      },
+      {
+        "file": "src/app.js",
+        "bytes": 18987,
+        "gzip6": 6259
+      },
+      {
+        "file": "vendor/leaflet/leaflet.css",
+        "bytes": 14806,
+        "gzip6": 3539
+      }
+    ],
+    "per_file": [
+      {
+        "file": "sw.js",
+        "bytes": 11682,
+        "gzip6": 4234
+      },
+      {
+        "file": "index.html",
+        "bytes": 2659,
+        "gzip6": 1094
+      },
+      {
+        "file": "styles.css",
+        "bytes": 24455,
+        "gzip6": 5681
+      },
+      {
+        "file": "manifest.webmanifest",
+        "bytes": 836,
+        "gzip6": 385
+      },
+      {
+        "file": "src/app.js",
+        "bytes": 18987,
+        "gzip6": 6259
+      },
+      {
+        "file": "src/api.js",
+        "bytes": 11577,
+        "gzip6": 3789
+      },
+      {
+        "file": "src/banners.js",
+        "bytes": 2552,
+        "gzip6": 1111
+      },
+      {
+        "file": "src/dom.js",
+        "bytes": 2736,
+        "gzip6": 1182
+      },
+      {
+        "file": "src/economics.js",
+        "bytes": 4278,
+        "gzip6": 1485
+      },
+      {
+        "file": "src/i18n.js",
+        "bytes": 8387,
+        "gzip6": 3113
+      },
+      {
+        "file": "src/icons.js",
+        "bytes": 5297,
+        "gzip6": 1934
+      },
+      {
+        "file": "src/map.js",
+        "bytes": 4528,
+        "gzip6": 2005
+      },
+      {
+        "file": "src/outbox.js",
+        "bytes": 3950,
+        "gzip6": 1688
+      },
+      {
+        "file": "src/outbox-core.js",
+        "bytes": 7454,
+        "gzip6": 2672
+      },
+      {
+        "file": "src/settings.js",
+        "bytes": 2717,
+        "gzip6": 1170
+      },
+      {
+        "file": "src/views/common.js",
+        "bytes": 9195,
+        "gzip6": 3120
+      },
+      {
+        "file": "src/views/fieldList.js",
+        "bytes": 4588,
+        "gzip6": 1830
+      },
+      {
+        "file": "src/views/fieldView.js",
+        "bytes": 6345,
+        "gzip6": 2422
+      },
+      {
+        "file": "src/views/riskCard.js",
+        "bytes": 11830,
+        "gzip6": 3775
+      },
+      {
+        "file": "src/views/scout.js",
+        "bytes": 12045,
+        "gzip6": 4037
+      },
+      {
+        "file": "src/views/settingsView.js",
+        "bytes": 5923,
+        "gzip6": 1921
+      },
+      {
+        "file": "src/views/why.js",
+        "bytes": 5720,
+        "gzip6": 2166
+      },
+      {
+        "file": "i18n/en.json",
+        "bytes": 19327,
+        "gzip6": 6426
+      },
+      {
+        "file": "i18n/de.json",
+        "bytes": 21089,
+        "gzip6": 7344
+      },
+      {
+        "file": "i18n/lt.json",
+        "bytes": 21211,
+        "gzip6": 7382
+      },
+      {
+        "file": "i18n/el.json",
+        "bytes": 31382,
+        "gzip6": 8858
+      },
+      {
+        "file": "icons/icon.svg",
+        "bytes": 5104,
+        "gzip6": 2107
+      },
+      {
+        "file": "icons/icon-192.png",
+        "bytes": 3185,
+        "gzip6": 3202
+      },
+      {
+        "file": "icons/icon-512.png",
+        "bytes": 8581,
+        "gzip6": 8426
+      },
+      {
+        "file": "icons/icon-maskable-512.png",
+        "bytes": 5118,
+        "gzip6": 4801
+      },
+      {
+        "file": "vendor/leaflet/leaflet.js",
+        "bytes": 147552,
+        "gzip6": 43040
+      },
+      {
+        "file": "vendor/leaflet/leaflet.css",
+        "bytes": 14806,
+        "gzip6": 3539
+      },
+      {
+        "file": "vendor/leaflet/images/layers.png",
+        "bytes": 696,
+        "gzip6": 719
+      },
+      {
+        "file": "vendor/leaflet/images/layers-2x.png",
+        "bytes": 1259,
+        "gzip6": 1282
+      },
+      {
+        "file": "vendor/leaflet/images/marker-icon.png",
+        "bytes": 1466,
+        "gzip6": 1489
+      },
+      {
+        "file": "vendor/leaflet/images/marker-icon-2x.png",
+        "bytes": 2464,
+        "gzip6": 2487
+      },
+      {
+        "file": "vendor/leaflet/images/marker-shadow.png",
+        "bytes": 618,
+        "gzip6": 641
+      }
+    ],
+    "method": "sizes of the files listed in pwa/sw.js SHELL (+ sw.js) on disk; gzip6 = Python gzip level 6 of every file (the API compresses the text files with level 6 since the fix of D7, not the PNG images; static_checks.served_shell shows what it actually sent)"
+  },
+  "browser": {
+    "version": "158.0.8127.37",
+    "channel": "chrome (installed)",
+    "headless": true
+  },
+  "transfer_unthrottled": {
+    "first_visit_page": {
+      "navigation_bytes": 1394,
+      "shell_and_static": 66193,
+      "api_json": 52359,
+      "other": 0,
+      "requests": 36,
+      "decoded_bytes_shell": 182099
+    },
+    "first_visit_sw_precache": {
+      "requests": 37,
+      "transfer_bytes": 166022,
+      "decoded_bytes": 447371
+    },
+    "first_visit_total_bytes": 285968,
+    "repeat_visit_page": {
+      "navigation_bytes": 2959,
+      "navigation_served_by_sw": true,
+      "shell_and_static": 0,
+      "api_json": 0,
+      "other": 0,
+      "requests": 29,
+      "resources_served_by_sw": 29
+    },
+    "repeat_visit_sw_network": {
+      "requests": 8,
+      "transfer_bytes": 52659,
+      "urls": [
+        "/#/",
+        "/api/v1/fields",
+        "/api/v1/fields/ach-wb-01/riskcard?lang=en",
+        "/api/v1/fields/dlg-wb-01/riskcard?lang=en",
+        "/api/v1/fields/dlg-ww-01/riskcard?lang=en",
+        "/api/v1/fields/dlg-ww-02-irr/riskcard?lang=en",
+        "/api/v1/i18n/en",
+        "/api/v1/sites"
+      ]
+    },
+    "console_errors": [],
+    "note": "Resource Timing transferSize (headers + body as received); the service worker's precache requests are read from the worker's own performance timeline"
+  },
+  "slow3g": {
+    "field_list_mobile": {
+      "route": "#/",
+      "network": {
+        "offline": false,
+        "latency": 2000,
+        "downloadThroughput": 50000,
+        "uploadThroughput": 50000
+      },
+      "cpu_slowdown": 1,
+      "runs": 3,
+      "first_visit": {
+        "first_paint_ms": {
+          "n": 3,
+          "min": 4456.0,
+          "mean": 4470.67,
+          "p50": 4468.0,
+          "max": 4488.0
+        },
+        "fcp_ms": {
+          "n": 3,
+          "min": 4456.0,
+          "mean": 4470.67,
+          "p50": 4468.0,
+          "max": 4488.0
+        },
+        "lcp_ms": {
+          "n": 3,
+          "min": 17920.0,
+          "mean": 18021.33,
+          "p50": 17944.0,
+          "max": 18200.0
+        },
+        "dcl_ms": {
+          "n": 3,
+          "min": 11113.9,
+          "mean": 11139.13,
+          "p50": 11142.2,
+          "max": 11161.3
+        },
+        "load_ms": {
+          "n": 3,
+          "min": 11114.2,
+          "mean": 11139.4,
+          "p50": 11142.4,
+          "max": 11161.6
+        },
+        "content_ready_ms": {
+          "n": 3,
+          "min": 20472.5,
+          "mean": 20506.43,
+          "p50": 20518.0,
+          "max": 20528.8
+        }
+      },
+      "repeat_visit_sw": {
+        "first_paint_ms": {
+          "n": 2,
+          "min": 52.0,
+          "mean": 52.0,
+          "p50": 52.0,
+          "max": 52.0
+        },
+        "fcp_ms": {
+          "n": 2,
+          "min": 52.0,
+          "mean": 52.0,
+          "p50": 52.0,
+          "max": 52.0
+        },
+        "lcp_ms": {
+          "n": 2,
+          "min": 84.0,
+          "mean": 86.0,
+          "p50": 86.0,
+          "max": 88.0
+        },
+        "dcl_ms": {
+          "n": 3,
+          "min": 34.7,
+          "mean": 43.23,
+          "p50": 44.3,
+          "max": 50.7
+        },
+        "load_ms": {
+          "n": 3,
+          "min": 35.6,
+          "mean": 43.63,
+          "p50": 44.5,
+          "max": 50.8
+        },
+        "content_ready_ms": {
+          "n": 3,
+          "min": 66.5,
+          "mean": 73.47,
+          "p50": 76.5,
+          "max": 77.4
+        }
+      },
+      "first_visit_runs": [
+        {
+          "first_paint_ms": 4488,
+          "fcp_ms": 4488,
+          "lcp_ms": 17944,
+          "dcl_ms": 11142.2,
+          "load_ms": 11142.4,
+          "content_ready_ms": 20518,
+          "nav_transfer_bytes": 1394,
+          "navigation_served_by_sw": false,
+          "resource_transfer_bytes": {
+            "shell_and_static": 66193,
+            "api_json": 52359,
+            "other": 0,
+            "requests": 32
+          },
+          "resources_served_by_sw": 3,
+          "console_errors": []
+        },
+        {
+          "first_paint_ms": 4468,
+          "fcp_ms": 4468,
+          "lcp_ms": 17920,
+          "dcl_ms": 11113.9,
+          "load_ms": 11114.2,
+          "content_ready_ms": 20472.5,
+          "nav_transfer_bytes": 1394,
+          "navigation_served_by_sw": false,
+          "resource_transfer_bytes": {
+            "shell_and_static": 66193,
+            "api_json": 52359,
+            "other": 0,
+            "requests": 32
+          },
+          "resources_served_by_sw": 3,
+          "console_errors": []
+        },
+        {
+          "first_paint_ms": 4456,
+          "fcp_ms": 4456,
+          "lcp_ms": 18200,
+          "dcl_ms": 11161.3,
+          "load_ms": 11161.6,
+          "content_ready_ms": 20528.8,
+          "nav_transfer_bytes": 1394,
+          "navigation_served_by_sw": false,
+          "resource_transfer_bytes": {
+            "shell_and_static": 66193,
+            "api_json": 52359,
+            "other": 0,
+            "requests": 32
+          },
+          "resources_served_by_sw": 3,
+          "console_errors": []
+        }
+      ],
+      "repeat_visit_runs": [
+        {
+          "first_paint_ms": null,
+          "fcp_ms": null,
+          "lcp_ms": null,
+          "dcl_ms": 34.7,
+          "load_ms": 35.6,
+          "content_ready_ms": 76.5,
+          "nav_transfer_bytes": 2959,
+          "navigation_served_by_sw": true,
+          "resource_transfer_bytes": {
+            "shell_and_static": 0,
+            "api_json": 0,
+            "other": 0,
+            "requests": 29
+          },
+          "resources_served_by_sw": 29
+        },
+        {
+          "first_paint_ms": 52,
+          "fcp_ms": 52,
+          "lcp_ms": 88,
+          "dcl_ms": 50.7,
+          "load_ms": 50.8,
+          "content_ready_ms": 77.4,
+          "nav_transfer_bytes": 2959,
+          "navigation_served_by_sw": true,
+          "resource_transfer_bytes": {
+            "shell_and_static": 0,
+            "api_json": 0,
+            "other": 0,
+            "requests": 29
+          },
+          "resources_served_by_sw": 29
+        },
+        {
+          "first_paint_ms": 52,
+          "fcp_ms": 52,
+          "lcp_ms": 84,
+          "dcl_ms": 44.3,
+          "load_ms": 44.5,
+          "content_ready_ms": 66.5,
+          "nav_transfer_bytes": 2959,
+          "navigation_served_by_sw": true,
+          "resource_transfer_bytes": {
+            "shell_and_static": 0,
+            "api_json": 0,
+            "other": 0,
+            "requests": 29
+          },
+          "resources_served_by_sw": 29
+        }
+      ],
+      "sw_precache_during_first_visit": [
+        {
+          "requests": 40,
+          "transfer_bytes": 183558
+        },
+        {
+          "requests": 40,
+          "transfer_bytes": 183558
+        },
+        {
+          "requests": 40,
+          "transfer_bytes": 183558
+        }
+      ]
+    },
+    "field_list_mobile_cpu4x": {
+      "route": "#/",
+      "network": {
+        "offline": false,
+        "latency": 2000,
+        "downloadThroughput": 50000,
+        "uploadThroughput": 50000
+      },
+      "cpu_slowdown": 4,
+      "runs": 3,
+      "first_visit": {
+        "first_paint_ms": {
+          "n": 3,
+          "min": 4520.0,
+          "mean": 4536.0,
+          "p50": 4540.0,
+          "max": 4548.0
+        },
+        "fcp_ms": {
+          "n": 3,
+          "min": 4520.0,
+          "mean": 4536.0,
+          "p50": 4540.0,
+          "max": 4548.0
+        },
+        "lcp_ms": {
+          "n": 3,
+          "min": 17968.0,
+          "mean": 18014.67,
+          "p50": 18000.0,
+          "max": 18076.0
+        },
+        "dcl_ms": {
+          "n": 3,
+          "min": 11176.7,
+          "mean": 11205.53,
+          "p50": 11179.0,
+          "max": 11260.9
+        },
+        "load_ms": {
+          "n": 3,
+          "min": 11178.5,
+          "mean": 11207.37,
+          "p50": 11180.5,
+          "max": 11263.1
+        },
+        "content_ready_ms": {
+          "n": 3,
+          "min": 20587.3,
+          "mean": 20640.87,
+          "p50": 20624.3,
+          "max": 20711.0
+        }
+      },
+      "repeat_visit_sw": {
+        "first_paint_ms": {
+          "n": 3,
+          "min": 84.0,
+          "mean": 98.67,
+          "p50": 88.0,
+          "max": 124.0
+        },
+        "fcp_ms": {
+          "n": 3,
+          "min": 84.0,
+          "mean": 98.67,
+          "p50": 88.0,
+          "max": 124.0
+        },
+        "lcp_ms": {
+          "n": 3,
+          "min": 228.0,
+          "mean": 258.67,
+          "p50": 244.0,
+          "max": 304.0
+        },
+        "dcl_ms": {
+          "n": 3,
+          "min": 116.9,
+          "mean": 136.6,
+          "p50": 131.1,
+          "max": 161.8
+        },
+        "load_ms": {
+          "n": 3,
+          "min": 117.6,
+          "mean": 137.27,
+          "p50": 131.9,
+          "max": 162.3
+        },
+        "content_ready_ms": {
+          "n": 3,
+          "min": 230.1,
+          "mean": 262.87,
+          "p50": 245.8,
+          "max": 312.7
+        }
+      },
+      "first_visit_runs": [
+        {
+          "first_paint_ms": 4540,
+          "fcp_ms": 4540,
+          "lcp_ms": 18000,
+          "dcl_ms": 11179,
+          "load_ms": 11180.5,
+          "content_ready_ms": 20587.3,
+          "nav_transfer_bytes": 1394,
+          "navigation_served_by_sw": false,
+          "resource_transfer_bytes": {
+            "shell_and_static": 66193,
+            "api_json": 52359,
+            "other": 0,
+            "requests": 32
+          },
+          "resources_served_by_sw": 3,
+          "console_errors": []
+        },
+        {
+          "first_paint_ms": 4548,
+          "fcp_ms": 4548,
+          "lcp_ms": 18076,
+          "dcl_ms": 11260.9,
+          "load_ms": 11263.1,
+          "content_ready_ms": 20711,
+          "nav_transfer_bytes": 1394,
+          "navigation_served_by_sw": false,
+          "resource_transfer_bytes": {
+            "shell_and_static": 66193,
+            "api_json": 52359,
+            "other": 0,
+            "requests": 32
+          },
+          "resources_served_by_sw": 3,
+          "console_errors": []
+        },
+        {
+          "first_paint_ms": 4520,
+          "fcp_ms": 4520,
+          "lcp_ms": 17968,
+          "dcl_ms": 11176.7,
+          "load_ms": 11178.5,
+          "content_ready_ms": 20624.3,
+          "nav_transfer_bytes": 1394,
+          "navigation_served_by_sw": false,
+          "resource_transfer_bytes": {
+            "shell_and_static": 66193,
+            "api_json": 52359,
+            "other": 0,
+            "requests": 32
+          },
+          "resources_served_by_sw": 3,
+          "console_errors": []
+        }
+      ],
+      "repeat_visit_runs": [
+        {
+          "first_paint_ms": 84,
+          "fcp_ms": 84,
+          "lcp_ms": 244,
+          "dcl_ms": 131.1,
+          "load_ms": 131.9,
+          "content_ready_ms": 245.8,
+          "nav_transfer_bytes": 2959,
+          "navigation_served_by_sw": true,
+          "resource_transfer_bytes": {
+            "shell_and_static": 0,
+            "api_json": 0,
+            "other": 0,
+            "requests": 29
+          },
+          "resources_served_by_sw": 29
+        },
+        {
+          "first_paint_ms": 124,
+          "fcp_ms": 124,
+          "lcp_ms": 304,
+          "dcl_ms": 161.8,
+          "load_ms": 162.3,
+          "content_ready_ms": 312.7,
+          "nav_transfer_bytes": 2959,
+          "navigation_served_by_sw": true,
+          "resource_transfer_bytes": {
+            "shell_and_static": 0,
+            "api_json": 0,
+            "other": 0,
+            "requests": 29
+          },
+          "resources_served_by_sw": 29
+        },
+        {
+          "first_paint_ms": 88,
+          "fcp_ms": 88,
+          "lcp_ms": 228,
+          "dcl_ms": 116.9,
+          "load_ms": 117.6,
+          "content_ready_ms": 230.1,
+          "nav_transfer_bytes": 2959,
+          "navigation_served_by_sw": true,
+          "resource_transfer_bytes": {
+            "shell_and_static": 0,
+            "api_json": 0,
+            "other": 0,
+            "requests": 29
+          },
+          "resources_served_by_sw": 29
+        }
+      ],
+      "sw_precache_during_first_visit": [
+        {
+          "requests": 40,
+          "transfer_bytes": 183558
+        },
+        {
+          "requests": 40,
+          "transfer_bytes": 183558
+        },
+        {
+          "requests": 40,
+          "transfer_bytes": 183558
+        }
+      ]
+    },
+    "risk_card_mobile": {
+      "route": "#/field/dlg-ww-01?date=2024-05-20",
+      "network": {
+        "offline": false,
+        "latency": 2000,
+        "downloadThroughput": 50000,
+        "uploadThroughput": 50000
+      },
+      "cpu_slowdown": 1,
+      "runs": 3,
+      "first_visit": {
+        "first_paint_ms": {
+          "n": 3,
+          "min": 4436.0,
+          "mean": 4456.0,
+          "p50": 4464.0,
+          "max": 4468.0
+        },
+        "fcp_ms": {
+          "n": 3,
+          "min": 4436.0,
+          "mean": 4456.0,
+          "p50": 4464.0,
+          "max": 4468.0
+        },
+        "lcp_ms": {
+          "n": 3,
+          "min": 20348.0,
+          "mean": 20362.67,
+          "p50": 20368.0,
+          "max": 20372.0
+        },
+        "dcl_ms": {
+          "n": 3,
+          "min": 11137.3,
+          "mean": 11147.67,
+          "p50": 11142.0,
+          "max": 11163.7
+        },
+        "load_ms": {
+          "n": 3,
+          "min": 11137.5,
+          "mean": 11147.9,
+          "p50": 11142.2,
+          "max": 11164.0
+        },
+        "content_ready_ms": {
+          "n": 3,
+          "min": 20302.3,
+          "mean": 20313.3,
+          "p50": 20316.7,
+          "max": 20320.9
+        }
+      },
+      "repeat_visit_sw": {
+        "first_paint_ms": {
+          "n": 3,
+          "min": 48.0,
+          "mean": 50.67,
+          "p50": 52.0,
+          "max": 52.0
+        },
+        "fcp_ms": {
+          "n": 3,
+          "min": 48.0,
+          "mean": 50.67,
+          "p50": 52.0,
+          "max": 52.0
+        },
+        "lcp_ms": {
+          "n": 3,
+          "min": 104.0,
+          "mean": 133.33,
+          "p50": 104.0,
+          "max": 192.0
+        },
+        "dcl_ms": {
+          "n": 3,
+          "min": 41.9,
+          "mean": 46.5,
+          "p50": 45.4,
+          "max": 52.2
+        },
+        "load_ms": {
+          "n": 3,
+          "min": 41.9,
+          "mean": 46.6,
+          "p50": 45.6,
+          "max": 52.3
+        },
+        "content_ready_ms": {
+          "n": 3,
+          "min": 60.8,
+          "mean": 66.9,
+          "p50": 65.4,
+          "max": 74.5
+        }
+      },
+      "first_visit_runs": [
+        {
+          "first_paint_ms": 4436,
+          "fcp_ms": 4436,
+          "lcp_ms": 20368,
+          "dcl_ms": 11137.3,
+          "load_ms": 11137.5,
+          "content_ready_ms": 20316.7,
+          "nav_transfer_bytes": 1394,
+          "navigation_served_by_sw": false,
+          "resource_transfer_bytes": {
+            "shell_and_static": 70032,
+            "api_json": 29324,
+            "other": 0,
+            "requests": 29
+          },
+          "resources_served_by_sw": 3,
+          "console_errors": []
+        },
+        {
+          "first_paint_ms": 4468,
+          "fcp_ms": 4468,
+          "lcp_ms": 20372,
+          "dcl_ms": 11163.7,
+          "load_ms": 11164,
+          "content_ready_ms": 20320.9,
+          "nav_transfer_bytes": 1394,
+          "navigation_served_by_sw": false,
+          "resource_transfer_bytes": {
+            "shell_and_static": 70032,
+            "api_json": 29324,
+            "other": 0,
+            "requests": 29
+          },
+          "resources_served_by_sw": 3,
+          "console_errors": []
+        },
+        {
+          "first_paint_ms": 4464,
+          "fcp_ms": 4464,
+          "lcp_ms": 20348,
+          "dcl_ms": 11142,
+          "load_ms": 11142.2,
+          "content_ready_ms": 20302.3,
+          "nav_transfer_bytes": 1394,
+          "navigation_served_by_sw": false,
+          "resource_transfer_bytes": {
+            "shell_and_static": 70032,
+            "api_json": 29324,
+            "other": 0,
+            "requests": 29
+          },
+          "resources_served_by_sw": 3,
+          "console_errors": []
+        }
+      ],
+      "repeat_visit_runs": [
+        {
+          "first_paint_ms": 52,
+          "fcp_ms": 52,
+          "lcp_ms": 192,
+          "dcl_ms": 41.9,
+          "load_ms": 41.9,
+          "content_ready_ms": 60.8,
+          "nav_transfer_bytes": 2959,
+          "navigation_served_by_sw": true,
+          "resource_transfer_bytes": {
+            "shell_and_static": 0,
+            "api_json": 0,
+            "other": 0,
+            "requests": 27
+          },
+          "resources_served_by_sw": 27
+        },
+        {
+          "first_paint_ms": 48,
+          "fcp_ms": 48,
+          "lcp_ms": 104,
+          "dcl_ms": 52.2,
+          "load_ms": 52.3,
+          "content_ready_ms": 74.5,
+          "nav_transfer_bytes": 2959,
+          "navigation_served_by_sw": true,
+          "resource_transfer_bytes": {
+            "shell_and_static": 0,
+            "api_json": 0,
+            "other": 0,
+            "requests": 27
+          },
+          "resources_served_by_sw": 27
+        },
+        {
+          "first_paint_ms": 52,
+          "fcp_ms": 52,
+          "lcp_ms": 104,
+          "dcl_ms": 45.4,
+          "load_ms": 45.6,
+          "content_ready_ms": 65.4,
+          "nav_transfer_bytes": 2959,
+          "navigation_served_by_sw": true,
+          "resource_transfer_bytes": {
+            "shell_and_static": 0,
+            "api_json": 0,
+            "other": 0,
+            "requests": 27
+          },
+          "resources_served_by_sw": 27
+        }
+      ],
+      "sw_precache_during_first_visit": [
+        {
+          "requests": 40,
+          "transfer_bytes": 195346
+        },
+        {
+          "requests": 40,
+          "transfer_bytes": 195346
+        },
+        {
+          "requests": 40,
+          "transfer_bytes": 195346
+        }
+      ]
+    },
+    "validity_note": "Network.emulateNetworkConditions throttles the page target only; requests that the service worker itself sends to the network are not throttled. First visits (no service worker yet) are fully throttled and valid. With the API as shipped, the worker re-fetched no app-shell file on the repeat visit (see transfer_unthrottled.repeat_visit_sw_network for the requests it made): the shell came from its caches, as in the counter-check. The counter-check repeat visit (Vary removed from static files) is served from the caches."
+  },
+  "accessibility_axe": [
+    {
+      "view": "field_list",
+      "lang": "en",
+      "viewport": "mobile",
+      "html_lang": "en",
+      "axe_version": "4.14.1",
+      "violation_rules_by_impact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violation_nodes_by_impact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violation_rules": [],
+      "wcag_tagged_violation_rules": [],
+      "best_practice_only_rules": [],
+      "incomplete_needs_review": [],
+      "rules_passed": 44,
+      "rules_inapplicable": 46,
+      "screenshot": "validation/results/tech_t4_screenshots/axe_field_list_en_mobile.png",
+      "console_errors": []
+    },
+    {
+      "view": "field_list",
+      "lang": "en",
+      "viewport": "desktop",
+      "html_lang": "en",
+      "axe_version": "4.14.1",
+      "violation_rules_by_impact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violation_nodes_by_impact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violation_rules": [],
+      "wcag_tagged_violation_rules": [],
+      "best_practice_only_rules": [],
+      "incomplete_needs_review": [],
+      "rules_passed": 44,
+      "rules_inapplicable": 46,
+      "screenshot": "validation/results/tech_t4_screenshots/axe_field_list_en_desktop.png",
+      "console_errors": []
+    },
+    {
+      "view": "field_list",
+      "lang": "de",
+      "viewport": "mobile",
+      "html_lang": "de",
+      "axe_version": "4.14.1",
+      "violation_rules_by_impact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violation_nodes_by_impact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violation_rules": [],
+      "wcag_tagged_violation_rules": [],
+      "best_practice_only_rules": [],
+      "incomplete_needs_review": [],
+      "rules_passed": 44,
+      "rules_inapplicable": 46,
+      "screenshot": "validation/results/tech_t4_screenshots/axe_field_list_de_mobile.png",
+      "console_errors": []
+    },
+    {
+      "view": "field_list",
+      "lang": "de",
+      "viewport": "desktop",
+      "html_lang": "de",
+      "axe_version": "4.14.1",
+      "violation_rules_by_impact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violation_nodes_by_impact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violation_rules": [],
+      "wcag_tagged_violation_rules": [],
+      "best_practice_only_rules": [],
+      "incomplete_needs_review": [],
+      "rules_passed": 44,
+      "rules_inapplicable": 46,
+      "screenshot": "validation/results/tech_t4_screenshots/axe_field_list_de_desktop.png",
+      "console_errors": []
+    },
+    {
+      "view": "risk_card",
+      "lang": "en",
+      "viewport": "mobile",
+      "html_lang": "en",
+      "axe_version": "4.14.1",
+      "violation_rules_by_impact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violation_nodes_by_impact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violation_rules": [],
+      "wcag_tagged_violation_rules": [],
+      "best_practice_only_rules": [],
+      "incomplete_needs_review": [
+        "color-contrast (4 nodes)",
+        "label-content-name-mismatch (2 nodes)"
+      ],
+      "rules_passed": 49,
+      "rules_inapplicable": 41,
+      "screenshot": "validation/results/tech_t4_screenshots/axe_risk_card_en_mobile.png",
+      "console_errors": []
+    },
+    {
+      "view": "risk_card",
+      "lang": "en",
+      "viewport": "desktop",
+      "html_lang": "en",
+      "axe_version": "4.14.1",
+      "violation_rules_by_impact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violation_nodes_by_impact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violation_rules": [],
+      "wcag_tagged_violation_rules": [],
+      "best_practice_only_rules": [],
+      "incomplete_needs_review": [
+        "color-contrast (6 nodes)",
+        "label-content-name-mismatch (2 nodes)"
+      ],
+      "rules_passed": 49,
+      "rules_inapplicable": 41,
+      "screenshot": "validation/results/tech_t4_screenshots/axe_risk_card_en_desktop.png",
+      "console_errors": []
+    },
+    {
+      "view": "risk_card",
+      "lang": "de",
+      "viewport": "mobile",
+      "html_lang": "de",
+      "axe_version": "4.14.1",
+      "violation_rules_by_impact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violation_nodes_by_impact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violation_rules": [],
+      "wcag_tagged_violation_rules": [],
+      "best_practice_only_rules": [],
+      "incomplete_needs_review": [
+        "color-contrast (4 nodes)",
+        "label-content-name-mismatch (2 nodes)"
+      ],
+      "rules_passed": 49,
+      "rules_inapplicable": 41,
+      "screenshot": "validation/results/tech_t4_screenshots/axe_risk_card_de_mobile.png",
+      "console_errors": []
+    },
+    {
+      "view": "risk_card",
+      "lang": "de",
+      "viewport": "desktop",
+      "html_lang": "de",
+      "axe_version": "4.14.1",
+      "violation_rules_by_impact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violation_nodes_by_impact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violation_rules": [],
+      "wcag_tagged_violation_rules": [],
+      "best_practice_only_rules": [],
+      "incomplete_needs_review": [
+        "color-contrast (6 nodes)",
+        "label-content-name-mismatch (2 nodes)"
+      ],
+      "rules_passed": 49,
+      "rules_inapplicable": 41,
+      "screenshot": "validation/results/tech_t4_screenshots/axe_risk_card_de_desktop.png",
+      "console_errors": []
+    },
+    {
+      "view": "why_drawer",
+      "lang": "en",
+      "viewport": "mobile",
+      "html_lang": "en",
+      "axe_version": "4.14.1",
+      "violation_rules_by_impact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violation_nodes_by_impact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violation_rules": [],
+      "wcag_tagged_violation_rules": [],
+      "best_practice_only_rules": [],
+      "incomplete_needs_review": [],
+      "rules_passed": 26,
+      "rules_inapplicable": 64,
+      "screenshot": "validation/results/tech_t4_screenshots/axe_why_drawer_en_mobile.png",
+      "console_errors": []
+    },
+    {
+      "view": "why_drawer",
+      "lang": "de",
+      "viewport": "mobile",
+      "html_lang": "de",
+      "axe_version": "4.14.1",
+      "violation_rules_by_impact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violation_nodes_by_impact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violation_rules": [],
+      "wcag_tagged_violation_rules": [],
+      "best_practice_only_rules": [],
+      "incomplete_needs_review": [],
+      "rules_passed": 26,
+      "rules_inapplicable": 64,
+      "screenshot": "validation/results/tech_t4_screenshots/axe_why_drawer_de_mobile.png",
+      "console_errors": []
+    }
+  ],
+  "offline_api_as_shipped": {
+    "reload_while_offline": {
+      "server": "agroduet.api.main:app",
+      "reload_offline": true,
+      "card_cached_with_fetch_time": "2026-11-30T18:06:09.375Z",
+      "offline_reload_ok": true,
+      "offline_reload_card_visible_s": 0.11,
+      "offline_growth_stage_equals_online": true,
+      "offline_banner": "You are offline. Showing data saved on Nov 30, 2026, 08:06 PM; observations wait in the outbox.",
+      "responses_504_from_service_worker": [],
+      "offline_start_url_ok": true,
+      "offline_start_url_render_s": 0.18,
+      "net_status_offline": "Offline",
+      "navigator_onLine": false,
+      "outbox_after_offline_submit": [
+        {
+          "status": "pending",
+          "endpoint": "/api/v1/observations"
+        }
+      ],
+      "outbox_count_chip": "1 to send",
+      "api_restart_s": 1.35,
+      "reconnect_to_stored_s": 0.28,
+      "reconnect_to_outbox_empty_s": 0.28,
+      "stored_copies": 1,
+      "stored_observation_matches": true,
+      "outbox_chip_hidden_after_sync": true,
+      "console_errors": []
+    },
+    "outbox_connection_lost_while_open": {
+      "server": "agroduet.api.main:app",
+      "reload_offline": false,
+      "card_cached_with_fetch_time": "2026-11-30T18:06:19.032Z",
+      "net_status_offline": "Offline",
+      "navigator_onLine": false,
+      "outbox_after_offline_submit": [
+        {
+          "status": "pending",
+          "endpoint": "/api/v1/observations"
+        }
+      ],
+      "outbox_count_chip": "1 to send",
+      "api_restart_s": 1.37,
+      "reconnect_to_stored_s": 0.29,
+      "reconnect_to_outbox_empty_s": 0.29,
+      "stored_copies": 1,
+      "stored_observation_matches": true,
+      "outbox_chip_hidden_after_sync": true,
+      "console_errors": []
+    }
+  },
+  "counter_check_no_vary_on_static_files": {
+    "server": "validation/tech/t4_novary_app.py (test-only wrapper)",
+    "reload_while_offline_and_outbox": {
+      "server": "t4_novary_app:app",
+      "reload_offline": true,
+      "card_cached_with_fetch_time": "2026-11-30T18:06:32.612Z",
+      "offline_reload_ok": true,
+      "offline_reload_card_visible_s": 0.47,
+      "offline_growth_stage_equals_online": true,
+      "offline_banner": "You are offline. Showing data saved on Nov 30, 2026, 08:06 PM; observations wait in the outbox.",
+      "responses_504_from_service_worker": [],
+      "offline_start_url_ok": true,
+      "offline_start_url_render_s": 0.18,
+      "net_status_offline": "Offline",
+      "navigator_onLine": false,
+      "outbox_after_offline_submit": [
+        {
+          "status": "pending",
+          "endpoint": "/api/v1/observations"
+        }
+      ],
+      "outbox_count_chip": "1 to send",
+      "api_restart_s": 1.34,
+      "reconnect_to_stored_s": 0.27,
+      "reconnect_to_outbox_empty_s": 0.27,
+      "stored_copies": 1,
+      "stored_observation_matches": true,
+      "outbox_chip_hidden_after_sync": true,
+      "console_errors": []
+    },
+    "transfer_unthrottled": {
+      "first_visit_page": {
+        "navigation_bytes": 1394,
+        "shell_and_static": 66193,
+        "api_json": 52359,
+        "other": 0,
+        "requests": 32,
+        "decoded_bytes_shell": 182099
+      },
+      "first_visit_sw_precache": {
+        "requests": 37,
+        "transfer_bytes": 166022,
+        "decoded_bytes": 447371
+      },
+      "first_visit_total_bytes": 285968,
+      "repeat_visit_page": {
+        "navigation_bytes": 2959,
+        "navigation_served_by_sw": true,
+        "shell_and_static": 0,
+        "api_json": 0,
+        "other": 0,
+        "requests": 29,
+        "resources_served_by_sw": 29
+      },
+      "repeat_visit_sw_network": {
+        "requests": 8,
+        "transfer_bytes": 52659,
+        "urls": [
+          "/#/",
+          "/api/v1/fields",
+          "/api/v1/fields/ach-wb-01/riskcard?lang=en",
+          "/api/v1/fields/dlg-wb-01/riskcard?lang=en",
+          "/api/v1/fields/dlg-ww-01/riskcard?lang=en",
+          "/api/v1/fields/dlg-ww-02-irr/riskcard?lang=en",
+          "/api/v1/i18n/en",
+          "/api/v1/sites"
+        ]
+      },
+      "console_errors": [],
+      "note": "Resource Timing transferSize (headers + body as received); the service worker's precache requests are read from the worker's own performance timeline"
+    },
+    "slow3g_field_list_mobile": {
+      "route": "#/",
+      "network": {
+        "offline": false,
+        "latency": 2000,
+        "downloadThroughput": 50000,
+        "uploadThroughput": 50000
+      },
+      "cpu_slowdown": 1,
+      "runs": 3,
+      "first_visit": {
+        "first_paint_ms": {
+          "n": 3,
+          "min": 4444.0,
+          "mean": 4457.33,
+          "p50": 4456.0,
+          "max": 4472.0
+        },
+        "fcp_ms": {
+          "n": 3,
+          "min": 4444.0,
+          "mean": 4457.33,
+          "p50": 4456.0,
+          "max": 4472.0
+        },
+        "lcp_ms": {
+          "n": 3,
+          "min": 17760.0,
+          "mean": 17888.0,
+          "p50": 17936.0,
+          "max": 17968.0
+        },
+        "dcl_ms": {
+          "n": 3,
+          "min": 11135.9,
+          "mean": 11158.53,
+          "p50": 11138.8,
+          "max": 11200.9
+        },
+        "load_ms": {
+          "n": 3,
+          "min": 11136.2,
+          "mean": 11158.77,
+          "p50": 11139.0,
+          "max": 11201.1
+        },
+        "content_ready_ms": {
+          "n": 3,
+          "min": 20500.3,
+          "mean": 20517.13,
+          "p50": 20504.0,
+          "max": 20547.1
+        }
+      },
+      "repeat_visit_sw": {
+        "first_paint_ms": {
+          "n": 3,
+          "min": 52.0,
+          "mean": 58.67,
+          "p50": 52.0,
+          "max": 72.0
+        },
+        "fcp_ms": {
+          "n": 3,
+          "min": 52.0,
+          "mean": 58.67,
+          "p50": 52.0,
+          "max": 72.0
+        },
+        "lcp_ms": {
+          "n": 3,
+          "min": 88.0,
+          "mean": 88.0,
+          "p50": 88.0,
+          "max": 88.0
+        },
+        "dcl_ms": {
+          "n": 3,
+          "min": 39.7,
+          "mean": 46.3,
+          "p50": 46.7,
+          "max": 52.5
+        },
+        "load_ms": {
+          "n": 3,
+          "min": 40.7,
+          "mean": 46.73,
+          "p50": 46.9,
+          "max": 52.6
+        },
+        "content_ready_ms": {
+          "n": 3,
+          "min": 67.6,
+          "mean": 75.9,
+          "p50": 79.1,
+          "max": 81.0
+        }
+      },
+      "first_visit_runs": [
+        {
+          "first_paint_ms": 4472,
+          "fcp_ms": 4472,
+          "lcp_ms": 17968,
+          "dcl_ms": 11200.9,
+          "load_ms": 11201.1,
+          "content_ready_ms": 20547.1,
+          "nav_transfer_bytes": 1394,
+          "navigation_served_by_sw": false,
+          "resource_transfer_bytes": {
+            "shell_and_static": 66193,
+            "api_json": 52359,
+            "other": 0,
+            "requests": 32
+          },
+          "resources_served_by_sw": 3,
+          "console_errors": []
+        },
+        {
+          "first_paint_ms": 4456,
+          "fcp_ms": 4456,
+          "lcp_ms": 17760,
+          "dcl_ms": 11138.8,
+          "load_ms": 11139,
+          "content_ready_ms": 20504,
+          "nav_transfer_bytes": 1394,
+          "navigation_served_by_sw": false,
+          "resource_transfer_bytes": {
+            "shell_and_static": 66193,
+            "api_json": 52359,
+            "other": 0,
+            "requests": 32
+          },
+          "resources_served_by_sw": 3,
+          "console_errors": []
+        },
+        {
+          "first_paint_ms": 4444,
+          "fcp_ms": 4444,
+          "lcp_ms": 17936,
+          "dcl_ms": 11135.9,
+          "load_ms": 11136.2,
+          "content_ready_ms": 20500.3,
+          "nav_transfer_bytes": 1394,
+          "navigation_served_by_sw": false,
+          "resource_transfer_bytes": {
+            "shell_and_static": 66193,
+            "api_json": 52359,
+            "other": 0,
+            "requests": 32
+          },
+          "resources_served_by_sw": 3,
+          "console_errors": []
+        }
+      ],
+      "repeat_visit_runs": [
+        {
+          "first_paint_ms": 52,
+          "fcp_ms": 52,
+          "lcp_ms": 88,
+          "dcl_ms": 46.7,
+          "load_ms": 46.9,
+          "content_ready_ms": 67.6,
+          "nav_transfer_bytes": 2959,
+          "navigation_served_by_sw": true,
+          "resource_transfer_bytes": {
+            "shell_and_static": 0,
+            "api_json": 0,
+            "other": 0,
+            "requests": 29
+          },
+          "resources_served_by_sw": 29
+        },
+        {
+          "first_paint_ms": 52,
+          "fcp_ms": 52,
+          "lcp_ms": 88,
+          "dcl_ms": 52.5,
+          "load_ms": 52.6,
+          "content_ready_ms": 79.1,
+          "nav_transfer_bytes": 2959,
+          "navigation_served_by_sw": true,
+          "resource_transfer_bytes": {
+            "shell_and_static": 0,
+            "api_json": 0,
+            "other": 0,
+            "requests": 29
+          },
+          "resources_served_by_sw": 29
+        },
+        {
+          "first_paint_ms": 72,
+          "fcp_ms": 72,
+          "lcp_ms": 88,
+          "dcl_ms": 39.7,
+          "load_ms": 40.7,
+          "content_ready_ms": 81,
+          "nav_transfer_bytes": 2959,
+          "navigation_served_by_sw": true,
+          "resource_transfer_bytes": {
+            "shell_and_static": 0,
+            "api_json": 0,
+            "other": 0,
+            "requests": 29
+          },
+          "resources_served_by_sw": 29
+        }
+      ],
+      "sw_precache_during_first_visit": [
+        {
+          "requests": 40,
+          "transfer_bytes": 183558
+        },
+        {
+          "requests": 40,
+          "transfer_bytes": 183558
+        },
+        {
+          "requests": 40,
+          "transfer_bytes": 183558
+        }
+      ]
+    }
+  },
+  "api_log_tail": [
+    "AGRODUET_EDGE_AUTH=off: edge uploads and the observation listing need no token (lab use only)",
+    "offline: no cached STAC search for 2020-01-01/2020-12-31",
+    "offline: no cached STAC search for 2021-01-01/2021-12-31",
+    "offline: no cached STAC search for 2022-01-01/2022-12-31",
+    "offline: no cached STAC search for 2023-01-01/2023-12-31",
+    "offline: no cached STAC search for 2024-01-01/2024-12-31",
+    "offline: no cached STAC search for 2020-01-01/2020-12-31",
+    "offline: no cached STAC search for 2025-01-01/2025-12-31",
+    "offline: no cached STAC search for 2021-01-01/2021-12-31",
+    "offline: no cached STAC search for 2026-01-01/2026-12-31",
+    "offline: no cached STAC search for 2022-01-01/2022-12-31",
+    "offline: no cached STAC search for 2023-01-01/2023-12-31",
+    "offline: no cached STAC search for 2024-01-01/2024-12-31",
+    "offline: no cached STAC search for 2025-01-01/2025-12-31",
+    "offline: no cached STAC search for 2026-01-01/2026-12-31",
+    "offline: no cached STAC search for 2025-01-01/2025-12-31",
+    "offline: no cached STAC search for 2026-01-01/2026-12-31",
+    "offline: no cached STAC search for 2025-01-01/2025-12-31",
+    "offline: no cached STAC search for 2026-01-01/2026-12-31",
+    "AGRODUET_EDGE_AUTH=off: edge uploads and the observation listing need no token (lab use only)"
+  ],
+  "duplicate_screenshots_removed": {
+    "validation/results/tech_t4_screenshots/shipped_noreload_offline_outbox_pending_mobile.png": "validation/results/tech_t4_screenshots/novary_offline_outbox_pending_mobile.png",
+    "validation/results/tech_t4_screenshots/shipped_noreload_online_after_outbox_sync_mobile.png": "validation/results/tech_t4_screenshots/novary_online_after_outbox_sync_mobile.png",
+    "validation/results/tech_t4_screenshots/shipped_offline_outbox_pending_mobile.png": "validation/results/tech_t4_screenshots/novary_offline_outbox_pending_mobile.png",
+    "validation/results/tech_t4_screenshots/shipped_offline_reload_risk_card_mobile.png": "validation/results/tech_t4_screenshots/novary_offline_reload_risk_card_mobile.png",
+    "validation/results/tech_t4_screenshots/shipped_offline_start_url_field_list_mobile.png": "validation/results/tech_t4_screenshots/novary_offline_start_url_field_list_mobile.png",
+    "validation/results/tech_t4_screenshots/shipped_online_after_outbox_sync_mobile.png": "validation/results/tech_t4_screenshots/novary_online_after_outbox_sync_mobile.png"
+  }
+}

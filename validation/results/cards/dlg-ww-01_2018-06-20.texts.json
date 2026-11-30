@@ -1,0 +1,14 @@
+{
+  "dlg-ww-01:2018-06-20:scouting:drought": {
+    "en": "Drought class: Warning. Check the crop for drought symptoms (leaf rolling, wilting, early senescence) and record them in the scouting form.",
+    "de": "Trockenheitsklasse: Warnung. Bestand auf Trockenstresssymptome (Blattrollen, Welke, vorzeitige Abreife) kontrollieren und im Bonitur-Formular erfassen.",
+    "lt": "Sausros klasė: Įspėjimas. Apžiūrėkite pasėlį, ar nėra sausros požymių (susisukusių lapų, vytimo, ankstyvo senėjimo), ir užregistruokite juos apžiūros formoje.",
+    "el": "Κατηγορία ξηρασίας: Προειδοποίηση. Ελέγξτε την καλλιέργεια για συμπτώματα ξηρασίας (κύλιση φύλλων, μάρανση, πρόωρη γήρανση) και καταγράψτε τα στη φόρμα επιθεώρησης."
+  },
+  "dlg-ww-01:2018-06-20:no_fungicide:powdery_mildew": {
+    "en": "No fungicide needed now. Disease closest to the treatment threshold: Powdery mildew, risk 36% (moderate); growth stage: Grain filling (GS 75). At an attainable yield of 7.9 t/ha (drought class: Warning) a treatment would not pay off: net benefit -45 €/ha.",
+    "de": "Derzeit ist keine Fungizidbehandlung nötig. Krankheit, die der Behandlungsschwelle am nächsten ist: Echter Mehltau, Risiko 36 % (mittel); Entwicklungsstadium: Kornfüllung (BBCH 75). Bei einem erreichbaren Ertrag von 7,9 t/ha (Trockenheitsklasse: Warnung) würde sich eine Behandlung nicht lohnen: Nettonutzen -45 €/ha.",
+    "lt": "Purkšti fungicidu dabar nereikia. Arčiausiai purškimo slenksčio esanti liga: Miltligė, rizika 36 % (vidutinė); augimo tarpsnis: Grūdų brendimas (BBCH 75). Kai pasiekiamas derlius 7,9 t/ha (sausros klasė: Įspėjimas), purškimas neatsipirktų: grynoji nauda -45 €/ha.",
+    "el": "Δεν απαιτείται ψεκασμός με μυκητοκτόνο προς το παρόν. Ασθένεια πλησιέστερα στο όριο επέμβασης: Ωίδιο, κίνδυνος 36 % (μέτριος), στάδιο ανάπτυξης: Γέμισμα του κόκκου (BBCH 75). Με εφικτή απόδοση 7,9 t/ha (κατηγορία ξηρασίας: Προειδοποίηση) ένας ψεκασμός δεν θα ήταν συμφέρων: καθαρό όφελος -45 €/ha."
+  }
+}

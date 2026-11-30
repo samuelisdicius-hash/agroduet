@@ -1,0 +1,360 @@
+{
+  "generated_at": "2026-11-30T17:57:15+00:00",
+  "api": "http://127.0.0.1:8000",
+  "browser": "158.0.8127.37",
+  "note": "PWA served by the real AgroDuet API; risk cards computed by the engine (replay dates use ERA5 reanalysis and the perfect-forecast assumption); map tiles off.",
+  "screenshots": [
+    {
+      "file": "real_mobile_field_list.png",
+      "url": "http://127.0.0.1:8000/#/",
+      "lang": "en",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "device_scale_factor": 2,
+      "levels": [
+        [
+          "dlg-ww-01",
+          "moderate",
+          "Drought: Warning"
+        ],
+        [
+          "dlg-ww-02-irr",
+          "moderate",
+          "Drought: Warning"
+        ],
+        [
+          "dlg-wb-01",
+          "moderate",
+          "Drought: Warning"
+        ],
+        [
+          "ach-wb-01",
+          "low",
+          "Drought: Normal"
+        ]
+      ],
+      "html_lang": "en",
+      "raw_i18n_keys_on_page": [],
+      "mock_banner": false,
+      "bytes": 126527,
+      "console_errors": []
+    },
+    {
+      "file": "real_desktop_field_list.png",
+      "url": "http://127.0.0.1:8000/#/",
+      "lang": "en",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "device_scale_factor": 1,
+      "levels": [
+        [
+          "dlg-ww-01",
+          "moderate",
+          "Drought: Warning"
+        ],
+        [
+          "dlg-ww-02-irr",
+          "moderate",
+          "Drought: Warning"
+        ],
+        [
+          "dlg-wb-01",
+          "moderate",
+          "Drought: Warning"
+        ],
+        [
+          "ach-wb-01",
+          "low",
+          "Drought: Normal"
+        ]
+      ],
+      "html_lang": "en",
+      "raw_i18n_keys_on_page": [],
+      "mock_banner": false,
+      "bytes": 66458,
+      "console_errors": []
+    },
+    {
+      "file": "real_mobile_card_dlg-ww-01_2018-06-20.png",
+      "url": "http://127.0.0.1:8000/#/field/dlg-ww-01?date=2018-06-20",
+      "lang": "en",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "device_scale_factor": 2,
+      "growth_stage": "Z75 · Grain filling",
+      "html_lang": "en",
+      "raw_i18n_keys_on_page": [],
+      "mock_banner": false,
+      "bytes": 876729,
+      "console_errors": []
+    },
+    {
+      "file": "real_desktop_card_dlg-ww-01_2018-06-20.png",
+      "url": "http://127.0.0.1:8000/#/field/dlg-ww-01?date=2018-06-20",
+      "lang": "en",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "device_scale_factor": 1,
+      "growth_stage": "Z75 · Grain filling",
+      "html_lang": "en",
+      "raw_i18n_keys_on_page": [],
+      "mock_banner": false,
+      "bytes": 273339,
+      "console_errors": []
+    },
+    {
+      "file": "real_mobile_card_dlg-ww-01_2024-05-20_why.png",
+      "url": "http://127.0.0.1:8000/#/field/dlg-ww-01?date=2024-05-20",
+      "lang": "en",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "device_scale_factor": 2,
+      "growth_stage": "Z61 · Flowering",
+      "why_dialog_raw_keys": [],
+      "html_lang": "en",
+      "raw_i18n_keys_on_page": [],
+      "mock_banner": false,
+      "bytes": 162238,
+      "console_errors": []
+    },
+    {
+      "file": "real_desktop_card_dlg-ww-01_2024-05-20_why.png",
+      "url": "http://127.0.0.1:8000/#/field/dlg-ww-01?date=2024-05-20",
+      "lang": "en",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "device_scale_factor": 1,
+      "growth_stage": "Z61 · Flowering",
+      "why_dialog_raw_keys": [],
+      "html_lang": "en",
+      "raw_i18n_keys_on_page": [],
+      "mock_banner": false,
+      "bytes": 92389,
+      "console_errors": []
+    },
+    {
+      "file": "real_mobile_de_card_dlg-ww-01_2024-05-20.png",
+      "url": "http://127.0.0.1:8000/#/field/dlg-ww-01?date=2024-05-20",
+      "lang": "de",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "device_scale_factor": 2,
+      "growth_stage": "Z61 · Blüte",
+      "html_lang": "de",
+      "raw_i18n_keys_on_page": [],
+      "mock_banner": false,
+      "bytes": 1124189,
+      "console_errors": []
+    },
+    {
+      "file": "real_desktop_de_card_dlg-ww-01_2024-05-20.png",
+      "url": "http://127.0.0.1:8000/#/field/dlg-ww-01?date=2024-05-20",
+      "lang": "de",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "device_scale_factor": 1,
+      "growth_stage": "Z61 · Blüte",
+      "html_lang": "de",
+      "raw_i18n_keys_on_page": [],
+      "mock_banner": false,
+      "bytes": 342741,
+      "console_errors": []
+    },
+    {
+      "file": "real_mobile_de_field_list.png",
+      "url": "http://127.0.0.1:8000/#/",
+      "lang": "de",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "device_scale_factor": 2,
+      "levels": [
+        [
+          "dlg-ww-01",
+          "moderate",
+          "Trockenheit: Warnung"
+        ],
+        [
+          "dlg-ww-02-irr",
+          "moderate",
+          "Trockenheit: Warnung"
+        ],
+        [
+          "dlg-wb-01",
+          "moderate",
+          "Trockenheit: Warnung"
+        ],
+        [
+          "ach-wb-01",
+          "low",
+          "Trockenheit: Normal"
+        ]
+      ],
+      "html_lang": "de",
+      "raw_i18n_keys_on_page": [],
+      "mock_banner": false,
+      "bytes": 133306,
+      "console_errors": []
+    },
+    {
+      "file": "real_desktop_de_field_list.png",
+      "url": "http://127.0.0.1:8000/#/",
+      "lang": "de",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "device_scale_factor": 1,
+      "levels": [
+        [
+          "dlg-ww-01",
+          "moderate",
+          "Trockenheit: Warnung"
+        ],
+        [
+          "dlg-ww-02-irr",
+          "moderate",
+          "Trockenheit: Warnung"
+        ],
+        [
+          "dlg-wb-01",
+          "moderate",
+          "Trockenheit: Warnung"
+        ],
+        [
+          "ach-wb-01",
+          "low",
+          "Trockenheit: Normal"
+        ]
+      ],
+      "html_lang": "de",
+      "raw_i18n_keys_on_page": [],
+      "mock_banner": false,
+      "bytes": 71029,
+      "console_errors": []
+    },
+    {
+      "file": "real_mobile_lt_card_dlg-ww-02-irr_2018-06-20.png",
+      "url": "http://127.0.0.1:8000/#/field/dlg-ww-02-irr?date=2018-06-20",
+      "lang": "lt",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "device_scale_factor": 2,
+      "growth_stage": "Z75 · Grūdų brendimas",
+      "html_lang": "lt",
+      "raw_i18n_keys_on_page": [],
+      "mock_banner": false,
+      "bytes": 928312,
+      "console_errors": []
+    },
+    {
+      "file": "real_desktop_lt_card_dlg-ww-02-irr_2018-06-20.png",
+      "url": "http://127.0.0.1:8000/#/field/dlg-ww-02-irr?date=2018-06-20",
+      "lang": "lt",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "device_scale_factor": 1,
+      "growth_stage": "Z75 · Grūdų brendimas",
+      "html_lang": "lt",
+      "raw_i18n_keys_on_page": [],
+      "mock_banner": false,
+      "bytes": 287462,
+      "console_errors": []
+    },
+    {
+      "file": "real_mobile_lt_field_list.png",
+      "url": "http://127.0.0.1:8000/#/",
+      "lang": "lt",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "device_scale_factor": 2,
+      "levels": [
+        [
+          "dlg-ww-01",
+          "moderate",
+          "Sausra: Įspėjimas"
+        ],
+        [
+          "dlg-ww-02-irr",
+          "moderate",
+          "Sausra: Įspėjimas"
+        ],
+        [
+          "dlg-wb-01",
+          "moderate",
+          "Sausra: Įspėjimas"
+        ],
+        [
+          "ach-wb-01",
+          "low",
+          "Sausra: Normali"
+        ]
+      ],
+      "html_lang": "lt",
+      "raw_i18n_keys_on_page": [],
+      "mock_banner": false,
+      "bytes": 138141,
+      "console_errors": []
+    },
+    {
+      "file": "real_desktop_lt_field_list.png",
+      "url": "http://127.0.0.1:8000/#/",
+      "lang": "lt",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "device_scale_factor": 1,
+      "levels": [
+        [
+          "dlg-ww-01",
+          "moderate",
+          "Sausra: Įspėjimas"
+        ],
+        [
+          "dlg-ww-02-irr",
+          "moderate",
+          "Sausra: Įspėjimas"
+        ],
+        [
+          "dlg-wb-01",
+          "moderate",
+          "Sausra: Įspėjimas"
+        ],
+        [
+          "ach-wb-01",
+          "low",
+          "Sausra: Normali"
+        ]
+      ],
+      "html_lang": "lt",
+      "raw_i18n_keys_on_page": [],
+      "mock_banner": false,
+      "bytes": 67617,
+      "console_errors": []
+    }
+  ]
+}

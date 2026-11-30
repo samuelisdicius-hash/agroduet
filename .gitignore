@@ -1,0 +1,43 @@
+# Python / tooling
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# JavaScript tooling (the PWA has no build step; nothing here is needed to run it)
+node_modules/
+
+# Download cache (Open-Meteo, NOSTRADAMUS STAC, EO scenes, DWD) and local runtime state;
+# re-created on demand from config.CACHE_DIR. Offline tests use tests/fixtures/ instead.
+.cache/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Secrets / local environment (IoTO keys are issued at onboarding and must never be committed)
+.env
+.env.*
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# validation/tech/vendor/ (axe-core 4.14.1, about 0.65 MB, MPL-2.0, SHA-256 recorded in VENDOR.json)
+# is deliberately versioned so that the accessibility scan (T4) can be re-run offline.
+# Uncomment the next line to stop versioning it:
+# validation/tech/vendor/
+
+# Edge simulator reports written by the README examples (local runs, not evidence)
+edge_run*.json
