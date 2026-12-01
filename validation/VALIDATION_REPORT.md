@@ -4,7 +4,7 @@
 | | |
 |---|---|
 | Software | AgroDuet 0.1.0 (`agroduet/__init__.py`), lab prototype |
-| Report date | 2026-11-30 |
+| Report date | 2026-11-30; status of P4 updated on 2026-12-01 after publication (Section 8) |
 | Evidence runs | 2026-11-30; re-run on the same day after the fixes of an independent review (Section 8.1), once more after the fixes of the defects D1-D3 and D5-D8 found by this validation (Section 8), and, for the test suite (T1) and the drought-effect replay search, after a second review (Section 8.2). The timestamp is recorded inside every evidence file |
 | Prepared by | MB Synergius Lab (Lithuania) |
 | Scope | Lab validation of all three tiers (edge node, cloud logic and API, PWA) on recorded and live open data |
@@ -86,12 +86,12 @@ suite (T1) and the drought-effect replay search were run once more after a secon
 * The 34 findings of an independent review of 2026-11-30 (honesty, correctness, repository hygiene) were all
   verified and fixed on the same day, except two items that need an external step: the base-image digest,
   pinned afterwards (P3; the image has not been built), and the private vulnerability-reporting channel, which
-  GitHub offers only for public repositories and which is therefore to be switched on right after publication
-  (P4, open). The evidence in this report was re-generated after both rounds of fixes (Sections 8 and 8.1).
+  GitHub offers only for public repositories and which was switched on right after publication on 2026-11-30
+  (P4, resolved). The evidence in this report was re-generated after both rounds of fixes (Sections 8 and 8.1).
   A second review of the defect fixes and of this report found 12 issues in texts and evidence handling,
   among them an overstated IoT Observatory claim and an evidence file older than the code it describes;
-  repeating its publication check found one more (mixed line endings). All were fixed (P4 itself stays open
-  until publication), and T1 and the drought-effect replay search were run once more (Section 8.2).
+  repeating its publication check found one more (mixed line endings). All were fixed, and T1 and the
+  drought-effect replay search were run once more (Section 8.2).
 
 **Verified, but not validated:** the disease and economic decision layer (disease scores → economics →
 recommendations) is covered by unit tests and a plausibility check only (S4: 5 of 9 documented statements
@@ -723,7 +723,7 @@ Items to resolve before the repository is made public:
 | P1 | `validation/results/pytest_full.txt`, `pytest_network.txt` and `pytest_offline.txt` contained absolute local paths that include the developer's user name. | Replace or anonymise them. | resolved: `pytest_network.txt` and `pytest_offline.txt` deleted (the anonymised T1 logs `tech_t1_pytest_*.txt` cover them); `pytest_full.txt` regenerated with shortened paths |
 | P2 | `science_drought_backtest_years.csv` and Figure S2 contained winter-wheat yields of the Statistisches Landesamt Sachsen-Anhalt (no consent for publication). | Remove them from the public files. | resolved: the per-year yields are written only to the local, git-ignored cache; CSV and figure contain no yield values; NOTICE and DD-10 corrected |
 | P3 | No base-image digest in the `Dockerfile` (the image was never built, and no container registry was queried from the development environment). | Pin `python:3.14-slim@sha256:...` at the first build. | resolved: both `FROM` lines pin `python:3.14-slim@sha256:f57c4c23...a604`, looked up on 2026-11-30 from Docker Hub's public API (header of the `Dockerfile`); the image has still not been built |
-| P4 | `SECURITY.md` points to GitHub private vulnerability reporting, which GitHub offers only for public repositories, so it cannot be enabled before publication. | Release order: push to a private repository, make it public, enable private vulnerability reporting at once and check that *Report a vulnerability* is shown. Until it is on, `SECURITY.md` asks reporters to request a private contact through an issue without details. | open (a step at publication) |
+| P4 | `SECURITY.md` points to GitHub private vulnerability reporting, which GitHub offers only for public repositories, so it cannot be enabled before publication. | Release order: push to a private repository, make it public, enable private vulnerability reporting at once and check that *Report a vulnerability* is shown. Until it is on, `SECURITY.md` asks reporters to request a private contact through an issue without details. | resolved at publication: the repository was created public and empty, the code was pushed on 2026-11-30 (19:38 UTC) and private vulnerability reporting was enabled within three minutes. Checked on 2026-12-01: the GitHub API reports it as enabled and the repository's *Security* page shows *Report a vulnerability* |
 
 ### 8.1 Independent review of 2026-11-30: findings and status
 
@@ -765,7 +765,7 @@ evidence was re-generated (S1-S6, reference cards, API smoke test, edge runs, sc
 | R30 | hygiene | API served all of `pwa/`, no security headers, floating Swagger UI | fixed: app-shell allow-list, security headers, Swagger UI 5.17.14 with SRI, `AGRODUET_API_DOCS=off`; tests |
 | R31 | hygiene | Test runs overwrote evidence screenshots | fixed: temporary folder unless `AGRODUET_WRITE_EVIDENCE=1`; `edge_run*.json` git-ignored |
 | R32 | hygiene | CC BY 4.0 links, Sentinel attribution, SPDX of CONTRACT.md | fixed |
-| R33 | hygiene | No private channel for vulnerability reports | fixed: `SECURITY.md`; GitHub's private reporting can be enabled only once the repository is public, right after publication (P4, open) |
+| R33 | hygiene | No private channel for vulnerability reports | fixed: `SECURITY.md`; GitHub's private reporting, which can be enabled only once the repository is public, was enabled right after publication (P4, resolved) |
 | R34 | hygiene | Duplicate PNGs | fixed: two duplicates deleted; T4 removes byte-identical screenshots within its own folder. Two byte-identical pairs are kept on purpose, because each copy is referenced by the evidence file of its own script: the desktop field list in EN and DE as rendered by T4 (`tech_t4_screenshots/axe_field_list_en_desktop.png`, `axe_field_list_de_desktop.png`) and by `pwa_screenshots.py` (`screenshots/real_desktop_field_list.png`, `real_desktop_de_field_list.png`) |
 
 ### 8.2 Second review of 2026-11-30: the defect fixes and this report
@@ -780,7 +780,7 @@ evidence files; none was rejected. One more issue (F13) was found when their pub
 | ID | Finding (short) | Status and evidence |
 |---|---|---|
 | F1 | Section 1, README and `docs/NOSTRADAMUS_INTEGRATION.md` called all IoT Observatory requests byte-identical to direct SDK calls; T5 compares only the `send_data` requests | fixed: the texts say what T5 checks (`send_data` byte-identical; query and collection creation on the SDK paths with the correct key, collection body valid against the SDK model; `tech_t5_interop.json`) |
-| F2 | `SECURITY.md`, Section 1 and P4 disagreed on when the private reporting channel can be enabled | fixed: GitHub offers private vulnerability reporting only for public repositories; all texts give the same release order (push to a private repository, make it public, enable the reporting at once), and `SECURITY.md` names a fallback until it is on (an issue that only asks for a private contact). P4 stays open until publication |
+| F2 | `SECURITY.md`, Section 1 and P4 disagreed on when the private reporting channel can be enabled | fixed: GitHub offers private vulnerability reporting only for public repositories; all texts give the same release order (push to a private repository, make it public, enable the reporting at once), and `SECURITY.md` names a fallback until it is on (an issue that only asks for a private contact). P4 was resolved at publication (Section 8) |
 | F3 | R34 said that the axe/field-list screenshot pairs were no longer identical; two pairs are byte-identical | fixed: R34 corrected; both copies are kept because each is referenced by its own evidence file |
 | F4 | D9 quoted a T4 size of the 30 non-vendor shell files that is in no evidence file | fixed: D9 cites `before/tech_t4_pwa.json` (280,973 B) and `tech_t4_pwa.json` (282,738 B) |
 | F5 | `docs/ARCHITECTURE.md` gave 140 keys per text catalogue | fixed: 143 (`cards/summary.json`, `catalog_sizes`) |
