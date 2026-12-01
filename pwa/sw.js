@@ -19,7 +19,7 @@
 
 importScripts('src/outbox-core.js');
 
-const VERSION = '0.1.0-20261130.4';
+const VERSION = '0.1.0-20261201.1';
 const SHELL_CACHE = `agroduet-shell-${VERSION}`;
 const RUNTIME_CACHE = `agroduet-runtime-${VERSION}`;
 /** Data cache is versioned by its storage format only, so saved field data survives app updates. */

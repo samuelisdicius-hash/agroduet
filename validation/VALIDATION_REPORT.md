@@ -4,7 +4,7 @@
 | | |
 |---|---|
 | Software | AgroDuet 0.1.0 (`agroduet/__init__.py`), lab prototype |
-| Report date | 2026-11-30; on 2026-12-01, after publication, the status of P4 and the wording of F2 were updated (Section 8) and a per-year yield anomaly was removed from S2 (DD-10) |
+| Report date | 2026-11-30; on 2026-12-01, after publication, the status of P4 and the wording of F2 were updated (Section 8) and a per-year yield anomaly was removed from S2 (DD-10); defect D10 was found and fixed on the same day (Section 8) |
 | Evidence runs | 2026-11-30; re-run on the same day after the fixes of an independent review (Section 8.1), once more after the fixes of the defects D1-D3 and D5-D8 found by this validation (Section 8), and, for the test suite (T1) and the drought-effect replay search, after a second review (Section 8.2). The timestamp is recorded inside every evidence file |
 | Prepared by | MB Synergius Lab (Lithuania) |
 | Scope | Lab validation of all three tiers (edge node, cloud logic and API, PWA) on recorded and live open data |
@@ -76,6 +76,8 @@ suite (T1) and the drought-effect replay search were run once more after a secon
   cache without `ignoreVary`), and D2, two OpenAPI mismatches (undeclared 404; 422 body shape). D1-D3 and D5-D8
   were fixed afterwards, each with a regression test; the re-run confirms every fix (T2, T4, T5, T6, S5). The
   evidence of the run before these fixes that Section 8 cites is kept in `validation/results/before_defect_fixes/`.
+  D10, a stray "null" after the growth stage on the field cards, was found on 2026-12-01 in the field-list
+  screenshots and fixed the same day with a regression test; those screenshots were taken before the fix.
 * **D4 - open.** The phenology calibration temperatures were retrieved with a different Open-Meteo model
   setting and time zone than the engine uses (effect on the predicted stage dates of the demo field: mean
   absolute 0.14-0.29 days, at most 2 days). [S3]
@@ -715,6 +717,7 @@ the review fixes of Section 8.1), whose files are kept in `validation/results/be
 | D7 | The API serves the PWA uncompressed and without `Cache-Control`; the shell is downloaded twice on the first visit. | First visit 687,064 B: the page loads part of the uncompressed shell and the API data, and the service worker downloads the whole shell again (449,745 B); gzip-6 would make the shell 158,168 B. | T4 before the fix: `before/tech_t4_pwa.json` | Compression and caching headers for static files. | **fixed** as proposed (compression and caching headers): gzip for the shell's text files, `Cache-Control` (`no-cache` with ETag; one day for `vendor/` and `icons/`); test `tests/test_api.py::test_static_app_shell_is_compressed_and_has_cache_control`. T4 re-run: 29 of 37 files compressed, first visit 285,968 B. The double download remains: the service worker still downloads the whole shell once more on the first visit (166,022 B, compressed) |
 | D8 | Two landmarks share the label "Economic check per hectare" on cards with two "treat" items. | Moderate accessibility issue (axe `landmark-unique`, 1 node on each of the 4 risk-card scans). | T4 before the fix: `before/tech_t4_axe.json` | Unique labels per recommendation. | **fixed**: each economic box is named after its recommendation (EN/DE/LT/EL); browser test with axe-core's `landmark-unique` rule in the four languages. T4 re-run: 0 violations of any impact (`tech_t4_pwa.json`, `tech_t4_axe.json`) |
 | D9 | `pwa/README.md` stated the app shell as 252,954 B, less than T4 measured for the same 30 non-vendor files. | Documentation only; still under the README's 300 kB budget. | T4 (the file of the run that found D9 was not kept; the run before the defect fixes measured 280,973 B: `before/tech_t4_pwa.json`, `app_shell_on_disk.own_code_raw_bytes`) | Update the number. | fixed: `pwa/README.md` updated (R8); it states the 282,738 B of the last run (`tech_t4_pwa.json`) |
+| D10 | Found on 2026-12-01, after this report, in the field-list screenshots: every field card with a risk card shows a stray "null" after the growth stage, because `pwa/src/views/fieldList.js` passed `null` to the DOM's `replaceChildren()`, which renders it as text. | Cosmetic; on every field card with a risk card, real and mock. | `screenshots/real_desktop_field_list.png`, `screenshots/real_mobile_field_list.png` and the other field-list screenshots of 2026-11-30 | Skip empty children. | **fixed** on 2026-12-01: the card uses the app's `append()` helper, which skips null; regression test `pwa/tests/test_pwa_offline.py::test_field_cards_show_no_stray_null` (fails on the code before the fix); service-worker version `0.1.0-20261201.1`. The screenshots and the T4 evidence of 2026-11-30 were not re-taken and still show the text |
 
 Items to resolve before the repository is made public:
 

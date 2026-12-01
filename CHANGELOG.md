@@ -8,8 +8,9 @@ All notable changes to AgroDuet are documented here. The format follows
 
 Independent reviewers checked v0.1.0 for honesty, correctness and repository hygiene on 2026-11-30. The review
 fixes below were made on the same day; the version number is unchanged. The validation evidence affected by them
-was re-generated (see Section 8 of the validation report). The last section records the publication of the
-repository, the texts updated for it and the removal of a restricted value found after publication.
+was re-generated (see Section 8 of the validation report). The last two sections record the publication of the
+repository (the texts updated for it and the removal of a restricted value found after publication) and a defect
+fixed after publication.
 
 ### Fixed - correctness
 
@@ -163,6 +164,15 @@ run once more after a second review (see the next section).
   public push, was removed on 2026-12-01 from the text and from the branch history (the commits were rewritten).
   Per-year values of the Statistisches Landesamt Sachsen-Anhalt yields and their detrended anomalies may not be
   redistributed (NOTICE, DD-10).
+
+### Fixed - after publication
+
+* PWA, field list: every field card with a risk card showed a stray "null" after the growth stage (defect D10,
+  found on 2026-12-01 in the field-list screenshots). `views/fieldList.js` passed `null` to the DOM's
+  `replaceChildren()`, which renders it as text; the card now uses the app's `append()` helper, which skips empty
+  children. Regression test `pwa/tests/test_pwa_offline.py::test_field_cards_show_no_stray_null`; service-worker
+  version `0.1.0-20261201.1`. The field-list screenshots in `validation/results/` were taken before the fix and
+  still show the text.
 
 ## [0.1.0] - 2026-11-30
 

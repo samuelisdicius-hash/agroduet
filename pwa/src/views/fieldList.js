@@ -4,7 +4,7 @@
  * selected date. Risk cards are requested in parallel; each card fills in when its data arrives.
  * @module views/fieldList
  */
-import { h } from '../dom.js';
+import { h, append, clear } from '../dom.js';
 import { icon } from '../icons.js';
 import { t, fmtNum, fmtDate, getLang, stageLabel } from '../i18n.js';
 import { fieldIdOf, todayIso } from '../api.js';
@@ -88,8 +88,12 @@ function fieldCard(feature, date, ctx) {
     if (fallback) link.dataset.savedDate = card.date;
     link.classList.add(`edge-${card.overall_level}`);
     levelSlot.replaceChildren(levelBadge(card.overall_level, { overall: true, testid: 'field-card-level' }));
-    gsSlot.replaceChildren(icon('leaf', { size: 16 }), h('span', {}, `${t('gs.zadoks', { z: card.growth_stage.zadoks })} · ${stageLabel(card.growth_stage)}`),
-      fallback ? h('span', { class: 'small muted block', 'data-testid': 'saved-card-date' }, t('list.saved_card', { date: fmtDate(card.date) })) : null);
+    // append() skips null; the DOM's replaceChildren() would render a null child as the text "null"
+    append(clear(gsSlot), [
+      icon('leaf', { size: 16 }),
+      h('span', {}, `${t('gs.zadoks', { z: card.growth_stage.zadoks })} · ${stageLabel(card.growth_stage)}`),
+      fallback ? h('span', { class: 'small muted block', 'data-testid': 'saved-card-date' }, t('list.saved_card', { date: fmtDate(card.date) })) : null,
+    ]);
     droughtSlot.replaceChildren(droughtBadge(card.drought.cdi_class, { prefix: true }));
   }).catch((err) => {
     if (!ctx.isCurrent()) return;

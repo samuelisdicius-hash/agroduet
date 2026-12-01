@@ -308,6 +308,25 @@ def test_accessibility_basics_at_360px(browser, server):
         context.close()
 
 
+def test_field_cards_show_no_stray_null(browser, server):
+    """Regression: each field card on the start page filled its growth-stage line with the DOM's
+    replaceChildren() and passed null when the card was not a fallback; the DOM turns null into the
+    text "null", so every card read "Z61 · Flowering" followed by "null" (found on 2026-12-01 in the
+    field-list screenshots). The line must hold the stage and, for a fallback card only, the saved date."""
+    context, page, errors = open_page(browser, DESKTOP)
+    try:
+        page.goto(server.base_url + "?mock=1#/?date=2024-05-20")
+        expect(page.get_by_test_id("field-card-level")).to_have_count(4)      # all four cards settled
+        lines = page.locator('[data-testid="field-card"] .fc-gs').all_inner_texts()
+        assert len(lines) == 4, lines
+        assert sum(bool(re.search(r"Z\d+ · ", s)) for s in lines) == 2, lines   # mock cards of 2024-05-20
+        assert [s for s in lines if "null" in s] == [], lines
+        expect(page.get_by_test_id("saved-card-date")).to_have_count(0)
+        assert_no_app_errors(errors)
+    finally:
+        context.close()
+
+
 PWA_DIR = Path(__file__).resolve().parent.parent
 # axe-core as vendored and SHA-256-checked for T4 (validation/tech/t4_pwa.py); used here for one rule only
 AXE = PWA_DIR.parent / "validation" / "tech" / "vendor" / "axe-core-4.14.1" / "axe.min.js"

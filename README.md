@@ -11,7 +11,7 @@ risk into one field-level risk card with economically checked actions.**
 > ([Section 8](validation/VALIDATION_REPORT.md#8-defects-and-open-issues-status-at-2026-11-30)), among them D1
 > (the PWA could not start offline when the AgroDuet API served it), were fixed afterwards, each with a
 > regression test ([CHANGELOG.md](CHANGELOG.md)), and the lab validation was re-run after the fixes; D4 is
-> still open.
+> still open. D10, a stray "null" on the field list, was found and fixed on 2026-12-01.
 > Lab evidence: [validation/VALIDATION_REPORT.md](validation/VALIDATION_REPORT.md).
 
 AgroDuet is developed independently by MB Synergius Lab. It is not part of, or endorsed by, the NOSTRADAMUS
