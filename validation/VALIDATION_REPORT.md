@@ -4,7 +4,7 @@
 | | |
 |---|---|
 | Software | AgroDuet 0.1.0 (`agroduet/__init__.py`), lab prototype |
-| Report date | 2026-11-30; status of P4 updated on 2026-12-01 after publication (Section 8) |
+| Report date | 2026-11-30; on 2026-12-01, after publication, the status of P4 and the wording of F2 were updated (Section 8) and a per-year yield anomaly was removed from S2 (DD-10) |
 | Evidence runs | 2026-11-30; re-run on the same day after the fixes of an independent review (Section 8.1), once more after the fixes of the defects D1-D3 and D5-D8 found by this validation (Section 8), and, for the test suite (T1) and the drought-effect replay search, after a second review (Section 8.2). The timestamp is recorded inside every evidence file |
 | Prepared by | MB Synergius Lab (Lithuania) |
 | Scope | Lab validation of all three tiers (edge node, cloud logic and API, PWA) on recorded and live open data |
@@ -780,7 +780,7 @@ evidence files; none was rejected. One more issue (F13) was found when their pub
 | ID | Finding (short) | Status and evidence |
 |---|---|---|
 | F1 | Section 1, README and `docs/NOSTRADAMUS_INTEGRATION.md` called all IoT Observatory requests byte-identical to direct SDK calls; T5 compares only the `send_data` requests | fixed: the texts say what T5 checks (`send_data` byte-identical; query and collection creation on the SDK paths with the correct key, collection body valid against the SDK model; `tech_t5_interop.json`) |
-| F2 | `SECURITY.md`, Section 1 and P4 disagreed on when the private reporting channel can be enabled | fixed: GitHub offers private vulnerability reporting only for public repositories; all texts give the same release order (push to a private repository, make it public, enable the reporting at once), and `SECURITY.md` names a fallback until it is on (an issue that only asks for a private contact). P4 was resolved at publication (Section 8) |
+| F2 | `SECURITY.md`, Section 1 and P4 disagreed on when the private reporting channel can be enabled | fixed: GitHub offers private vulnerability reporting only for public repositories; after the fix all texts gave the same release order (push to a private repository, make it public, enable the reporting at once), and `SECURITY.md` named a fallback until it was on (an issue that only asks for a private contact). P4 was resolved at publication (Section 8); since 2026-12-01 `SECURITY.md` gives no release order and keeps the fallback for the case that *Report a vulnerability* is not shown |
 | F3 | R34 said that the axe/field-list screenshot pairs were no longer identical; two pairs are byte-identical | fixed: R34 corrected; both copies are kept because each is referenced by its own evidence file |
 | F4 | D9 quoted a T4 size of the 30 non-vendor shell files that is in no evidence file | fixed: D9 cites `before/tech_t4_pwa.json` (280,973 B) and `tech_t4_pwa.json` (282,738 B) |
 | F5 | `docs/ARCHITECTURE.md` gave 140 keys per text catalogue | fixed: 143 (`cards/summary.json`, `catalog_sizes`) |

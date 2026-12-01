@@ -4,11 +4,12 @@
 All notable changes to AgroDuet are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased] - review fixes, 2026-11-30
+## [Unreleased] - review fixes and publication, 2026-11-30 to 2026-12-01
 
-Independent reviewers checked v0.1.0 for honesty, correctness and repository hygiene. The fixes below were
-made on the same day; the version number is unchanged. The validation evidence affected by them was
-re-generated (see Section 8 of the validation report).
+Independent reviewers checked v0.1.0 for honesty, correctness and repository hygiene on 2026-11-30. The review
+fixes below were made on the same day; the version number is unchanged. The validation evidence affected by them
+was re-generated (see Section 8 of the validation report). The last section records the publication of the
+repository, the texts updated for it and the removal of a restricted value found after publication.
 
 ### Fixed - correctness
 
@@ -147,6 +148,21 @@ run once more after a second review (see the next section).
   headline reports all three stages; the cross-domain claim is backed by a replay search
   (`validation/integration/drought_decision_flips.py`); the TRL-4 self-assessment names the edge-data and
   decision-layer limits; `pwa/README.md` and `CITATION.cff` updated.
+
+### Changed - publication
+
+* The repository was published on GitHub on 2026-11-30; GitHub private vulnerability reporting was enabled
+  within three minutes of the first push (P4 resolved; validation report Section 8, updated on 2026-12-01).
+* On 2026-12-01 the texts that still described the unpublished repository were updated: `SECURITY.md` (the
+  release order for private vulnerability reporting and the advice for copies received before publication
+  removed, the way to the button simplified; an issue that only asks for a private contact remains the fallback
+  if *Report a vulnerability* is not shown), `CONTRIBUTING.md`, `docs/DATA_DICTIONARY.md` (contact point,
+  sensitivity level of DD-21), `docs/NOSTRADAMUS_INTEGRATION.md` (REQ-POS-01, REQ-POS-03, REQ-POS-05 and
+  REQ-PROG-08 now "done") and entry F2 of the validation report.
+* Validation report, S2: the detrended 2014 state wheat-yield anomaly, which had been in the text since the first
+  public push, was removed on 2026-12-01 from the text and from the branch history (the commits were rewritten).
+  Per-year values of the Statistisches Landesamt Sachsen-Anhalt yields and their detrended anomalies may not be
+  redistributed (NOTICE, DD-10).
 
 ## [0.1.0] - 2026-11-30
 

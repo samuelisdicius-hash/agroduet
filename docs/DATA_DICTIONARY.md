@@ -4,12 +4,12 @@
 This dictionary documents every dataset that AgroDuet v0.1.0 uses or produces, following the "Name Data
 Entry" template of the NOSTRADAMUS Data Dictionary (NOSTRADAMUS Open Call #1, Annex 1.1, Section 11.1).
 Section 3 gives the attribute tables of the two main structured outputs, `RiskCard` and `EdgeEvent`, as
-defined in `agroduet/models.py`. Status: 2026-11-30.
+defined in `agroduet/models.py`. Status: 2026-11-30; contact point and DD-21 updated on 2026-12-01.
 
 Conventions used in all entries:
 
-* **Contact point** for everything produced by AgroDuet: MB Synergius Lab, through the issue tracker of the
-  public repository once it is published. No personal contact data are given here.
+* **Contact point** for everything produced by AgroDuet: MB Synergius Lab, through the issue tracker of this
+  public repository (security problems: see `SECURITY.md`). No personal contact data are given here.
 * **MAP feedback:** no Multi-Actor Platform feedback has been collected for v0.1. The first MAP session at
   the DLG site is planned in Sprint 2.
 * Times are UTC unless stated otherwise; "local standard time" means a fixed offset without daylight saving
@@ -498,7 +498,7 @@ Conventions used in all entries:
 | Responsible Partner / Data Owner | MB Synergius Lab |
 | Contact Point | MB Synergius Lab |
 | Licensing / Access Rights | Repository licence; third-party derived values keep their attribution (NOTICE); DD-10 consent pending |
-| Data Sensitivity Level | Public after the clean-up items P1 (local paths in three test logs) and P2 (DD-10) of the validation report |
+| Data Sensitivity Level | Public; the clean-up items P1 (local paths in three test logs) and P2 (yield values in the per-season table and the figure, DD-10) of the validation report were resolved on 2026-11-30, before the first public push |
 | Accessibility | In the repository |
 | Units | Stated in each file |
 | Coordinate Reference System | As the source datasets |

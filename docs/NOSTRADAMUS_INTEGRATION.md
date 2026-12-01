@@ -3,7 +3,8 @@
 
 This document lists the NOSTRADAMUS interfaces, developer tools, EO datasets and external services AgroDuet
 depends on (requirement REQ-SA-01) and maps AgroDuet v0.1.0 against the requirements of NOSTRADAMUS Open Call
-#1, Annex 1.1 (Technical Specification). Status as of 2026-11-30.
+#1, Annex 1.1 (Technical Specification). Status as of 2026-11-30; the rows on publication and version control
+(REQ-POS-01, REQ-POS-03, REQ-POS-05, REQ-PROG-08) were updated on 2026-12-01, after the repository was published.
 
 AgroDuet is developed independently by MB Synergius Lab and is not part of the NOSTRADAMUS project. Access to
 the IoT Observatory, the DataHub / JupyterHub workspaces and the M1/M4 outputs is granted only at onboarding;
@@ -118,11 +119,11 @@ Sprints follow Annex 1.1 Section 5: S1 Training (M1-M2), S2 Design (M3-M4), S3 D
 
 | ID | Requirement (short) | Status v0.1 | Evidence (file / test) | Plan (Sprint) |
 |---|---|---|---|---|
-| REQ-POS-01 | Open source in a public, version-controlled repository | partial | Apache-2.0 (`LICENSE`, `NOTICE`), SPDX headers in source files; the folder was not yet a git repository and not yet public on 2026-11-30 | Publish the repository and enable GitHub private vulnerability reporting right after it is made public (open item P4, validation report Section 8; GitHub offers it only for public repositories; P3, the base-image digest, was pinned in the `Dockerfile` on 2026-11-30); commit future validation protocols before running the analysis |
+| REQ-POS-01 | Open source in a public, version-controlled repository | done | Apache-2.0 (`LICENSE`, `NOTICE`), SPDX headers in source files; public Git repository on GitHub since 2026-11-30, with GitHub private vulnerability reporting enabled right after the first push (`SECURITY.md`; P4 resolved, validation report Section 8) | Commit future validation protocols before running the analysis |
 | REQ-POS-02 | Documentation for understanding, reproduction and reuse: installation, deployment, dependencies, configuration, API, integration, licensing | done | `README.md`, `docs/DEPLOYMENT.md`, `docs/ARCHITECTURE.md`, `docs/CONTRACT.md`, OpenAPI at `/docs`, this file, `LICENSE`, `NOTICE`, `CITATION.cff` | Keep current; verify the container build (S1) |
-| REQ-POS-03 | "As open as possible": no personal data, confidential data, credentials or keys | partial | No credentials in the code (environment variables; `.gitignore` excludes `.env`, databases and caches); P1 resolved on 2026-11-30 (test logs with local paths deleted or anonymised; repeat the path grep before publishing); P2 resolved (third-party yield statistics no longer in the repository, only aggregate results) | Re-run the personal-data grep before the first public push |
+| REQ-POS-03 | "As open as possible": no personal data, confidential data, credentials or keys | done | No credentials in the code (environment variables; `.gitignore` excludes `.env`, databases and caches); P1 resolved on 2026-11-30 (test logs with local paths deleted or anonymised); P2 resolved (the per-year third-party yields and their detrended anomalies are not published, only aggregate results and the list of shortfall years; DD-10); before the first public push (2026-11-30), searches of all tracked files for personal data and for keys or tokens found none apart from test dummies; a wider audit on 2026-12-01 (the two commits published by then, image metadata included; local user name and paths, the team members' names, e-mail addresses, phone numbers, personal codes, IBANs, keys, tokens and third-party yields) confirmed this and found one detrended per-year yield anomaly (2014) in the validation report, which was removed from the files and from the branch history the same day | - |
 | REQ-POS-04 | Languages and frameworks that integrate with the architecture, AGE and APIs | done | Python 3, FastAPI with OpenAPI, pydantic, STAC, the official IoTO SDK; the PWA uses standard web APIs without a build step | S3: AGE formats for alert rules and widget |
-| REQ-POS-05 | Public repositories without personal data, confidential information or secrets | partial | As REQ-POS-03 | Before publication |
+| REQ-POS-05 | Public repositories without personal data, confidential information or secrets | done | As REQ-POS-03; the repository has been public since 2026-11-30 | - |
 | REQ-POS-06 | Comply with and document third-party licences | partial | `NOTICE` (Leaflet BSD-2-Clause, axe-core MPL-2.0, data licences with CC BY 4.0 links); Python dependencies in `requirements.txt` and exact versions in `constraints.txt`; no full licence inventory of the Python dependencies yet | S1: generate a licence inventory (SBOM) |
 
 ### Programming
@@ -130,7 +131,7 @@ Sprints follow Annex 1.1 Section 5: S1 Training (M1-M2), S2 Design (M3-M4), S3 D
 | ID | Requirement (short) | Status v0.1 | Evidence (file / test) | Plan (Sprint) |
 |---|---|---|---|---|
 | REQ-PROG-07 | Python or the AGE tools supported by the platform | done | Backend and edge in Python 3; GUI as a standards-based PWA | S3: AGE components |
-| REQ-PROG-08 | Code, configuration and workflows under version control | partial | Not yet under version control on 2026-11-30 | Initialise and publish the repository |
+| REQ-PROG-08 | Code, configuration and workflows under version control | done | Git repository, public on GitHub since 2026-11-30: source code, configuration (`agroduet/config.py`, `requirements.txt`, `constraints.txt`, `Dockerfile`), tests and fixtures, validation scripts and evidence files (`validation/`); caches, local databases and `.env` files are git-ignored; third-party input data beyond the committed test fixtures are downloaded at run time and cached locally, not versioned (validation report Section 11; the state yield statistics may not be redistributed, DD-10) | S1: as REQ-DEV-04 (version control in the platform's project workspace) |
 | REQ-PROG-09 | Tests demonstrating integration with the NOSTRADAMUS APIs, tools and datasets | partial | 442 tests passed (T1), including live STAC tests; T5 live STAC for both cubes; IoTO SDK, `dc.load` and M1/M4 only with mocks or fakes; the live IoTO test is skipped without credentials | S1: live IoTO, `dc.load` and real M1/M4 files; S3: integration tests on the DataHub |
 | REQ-PROG-10 | No proprietary or platform-specific dependencies that prevent integration | done | All Python dependencies are open source; Open-Meteo is an external service behind a replaceable data contract; signing uses the open-source `planetary-computer` client | - |
 

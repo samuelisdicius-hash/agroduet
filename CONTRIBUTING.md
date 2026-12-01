@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Contributing to AgroDuet
 
-AgroDuet is a lab prototype (TRL 4). Issues and pull requests are welcome once the repository is public.
+AgroDuet is a lab prototype (TRL 4). Issues and pull requests are welcome.
 Please keep changes small and include tests.
 
 ## Set up and test
